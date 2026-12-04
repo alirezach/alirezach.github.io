@@ -1,4 +1,4 @@
 outcome: failure
-sha: 4c2eb46146afa71bc6b8aceea358a71d07af38e8
+sha: ddf6c37ce7967874198832df2b944ca6da3fa9dc
 quarto: 1.10.19
-date: 2026-12-04T23:05:20Z
+date: 2026-12-04T23:43:02Z
