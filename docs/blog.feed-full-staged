@@ -10,27 +10,15 @@
 <atom:link href="https://alirezach.github.io/blog.xml" rel="self" type="application/rss+xml"/>
 <description>A passionate Data Analytics and AI enthusiast</description>
 <generator>quarto-1.10.19</generator>
-<lastBuildDate>Thu, 25 Jul 2024 20:30:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 26 Jul 2024 00:00:00 GMT</lastBuildDate>
 <item>
-  <title>Welcome To My Blog</title>
+  <title>{B4F502887207:/blog/2024-07-26-welcome/index.html}</title>
   <dc:creator>Alireza Chamanzar</dc:creator>
   <link>https://alirezach.github.io/blog/2024-07-26-welcome/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<p>This is the first and offcourse automate post in a My R+Quarto blog. Welcome!</p>
-<p><img src="https://alirezach.github.io/blog/2024-07-26-welcome/thumbnail.jpg" class="img-fluid"></p>
-
-
-
- ]]></description>
+  <description>{B4F502887207:/blog/2024-07-26-welcome/index.html}</description>
   <category>news</category>
   <guid>https://alirezach.github.io/blog/2024-07-26-welcome/</guid>
-  <pubDate>Thu, 25 Jul 2024 20:30:00 GMT</pubDate>
+  <pubDate>Fri, 26 Jul 2024 00:00:00 GMT</pubDate>
 </item>
 </channel>
 </rss>

@@ -1,0 +1,53 @@
+[1m[34m[1/5] about.qmd[39m[22m
+[33mWARN: Unable to perform code-link (code-link requires R packages rmarkdown, downlit, and xml2)[39m
+[1m[34m[2/5] index.qmd[39m[22m
+[1m[34m[3/5] blog.qmd[39m[22m
+[1m[34m[4/5] blog/2024-07-26-welcome/index.qmd[39m[22m
+[1m[34m[5/5] cv.qmd[39m[22m
+[1m[34m
+Rendering PDF[39m[22m
+[1m[34mrunning lualatex - 1[39m[22m
+  This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
+   restricted system commands enabled.
+  
+  luaotfload | db : Font names database not found, generating new one.
+  luaotfload | db : This can take several minutes; please be patient.
+[1m[34mupdating tlmgr[39m[22m
+
+[1m[34mupdating existing packages[39m[22m
+[1m[34mfinding package for isodate.sty[39m[22m
+[1m[34m> 1 package to install[39m[22m
+[1m[34m> installing isodate (1 of 1)[39m[22m
+  This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
+   restricted system commands enabled.
+  
+[1m[34mfinding package for substr.sty[39m[22m
+[1m[34m> 1 package to install[39m[22m
+[1m[34m> installing substr (1 of 1)[39m[22m
+  This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
+   restricted system commands enabled.
+  
+[1m[34mfinding package for blindtext.sty[39m[22m
+[1m[34m> 1 package to install[39m[22m
+[1m[34m> installing blindtext (1 of 1)[39m[22m
+  This is LuaHBTeX, Version 1.24.0 (TeX Live 2026) 
+   restricted system commands enabled.
+  
+[1m[34mfinding package for Roboto.sty[39m[22m
+[91mERROR: 
+compilation failed- no matching packages[39m
+LaTeX Error: File `Roboto.sty' not found.
+
+Type X to quit or <RETURN> to proceed,
+or enter new name. (Default extension: sty)
+
+Enter file name: 
+! Emergency stop.
+<read *> 
+   
+l.61 
+    
+
+
+see /home/runner/work/alirezach.github.io/alirezach.github.io/cv.log for more information.
+[33mWARN: Error encountered when rendering files[39m
