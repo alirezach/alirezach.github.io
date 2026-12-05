@@ -8,20 +8,48 @@ anchor-sections: false
 ---
 
 ::::: {.hero .wrap}
-:::: {.hero-text}
-# Data analyst and social policy researcher in Tehran.
+::: {.x-scene}
+:::
+
+::: {.hero-avatar}
+![](images/portrait.jpg){fig-alt="Portrait of Alireza Chamanzar" width="704" height="880"}
+:::
+
+:::: {.hero-main}
+# Alireza Chamanzar
+
+::: {.hero-role}
+Data analyst and social policy researcher
+:::
 
 ::: {.hero-lede}
-I'm Alireza Chamanzar. I work with household surveys and public statistics on welfare and poverty in Iran, publish open datasets and tools that make that data easier to find and check, and teach data literacy to NGOs, journalists and analysts.
+I work with household surveys and public statistics on welfare and poverty in Iran, publish open datasets and tools that make that data easier to find and check, and teach data literacy to NGOs, journalists and analysts.
 :::
 
 ::: {.hero-actions}
-[Selected projects](#selected-projects){.btn-solid} [CV](cv.qmd){.btn-line}
+[CV](cv.qmd){.btn-solid} [Selected projects](#selected-projects){.btn-line .no-external}
+:::
+
+::: {.hero-links}
+[GitHub](https://github.com/alirezach) [LinkedIn](https://www.linkedin.com/in/alirezachamanzar) [Bluesky](https://bsky.app/profile/alirezach.bsky.social) [Instagram](https://www.instagram.com/alirezach13/) [X](https://x.com/alirezach)
 :::
 ::::
 
-:::: {.hero-photo}
-![](images/portrait.jpg){fig-alt="Portrait of Alireza Chamanzar" width="704" height="880"}
+:::: {.hero-facts}
+Based in
+:   Tehran, Iran
+
+Works at
+:   Stats Minute, as a data analyst
+
+Teaches at
+:   [D-learn School](https://d-learn.ir)
+
+Edits
+:   [Engare](https://engare.net), the social science magazine I founded
+
+Studied
+:   Social Policy (MA), Allameh Tabataba'i University
 ::::
 :::::
 
@@ -31,7 +59,9 @@ I'm Alireza Chamanzar. I work with household surveys and public statistics on we
 ::: {.x-work show="home"}
 :::
 
+::: {#dollar}
 ::: {.x-usd}
+:::
 :::
 
 ::: {.more}

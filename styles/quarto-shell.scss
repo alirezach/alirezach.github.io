@@ -11,9 +11,7 @@
   padding-top: var(--pad-top, 0);
 }
 
-.hero {
-  --pad-top: clamp(2.5rem, 7vw, 6rem);
-}
+/* .hero sets its own --pad-top in styles/home.scss. */
 
 .band {
   --pad-top: clamp(2.25rem, 5vw, 4rem);
@@ -68,10 +66,6 @@ div.quarto-post .metadata {
    text around them instead (project names, row titles). */
 body a {
   font-weight: inherit;
-}
-
-.hero-actions .btn-text {
-  margin-left: 0;
 }
 
 .work-fa {

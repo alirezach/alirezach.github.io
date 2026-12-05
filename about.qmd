@@ -38,7 +38,7 @@ Mostly R (tidyverse, data.table), SQL and Excel with Power Query, plus Python (p
 ::: {.band .wrap}
 ## This site
 
-Built with [Quarto](https://quarto.org) and hosted on GitHub Pages. The [source](https://github.com/alirezach/alirezach.github.io) is public. Text is set in Vazirmatn so that Persian and English share one typeface. The exchange-rate chart on the home page is redrawn from my open dataset each time the site is built.
+Built with [Quarto](https://quarto.org) and hosted on GitHub Pages. The [source](https://github.com/alirezach/alirezach.github.io) is public. Text is set in Vazirmatn so that Persian and English share one typeface. The exchange-rate chart on the home page, and the hill in the picture above it, are redrawn from my open dataset each time the site is built.
 :::
 
 ::: {.band .wrap}
