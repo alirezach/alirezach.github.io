@@ -1,7 +1,7 @@
 workflow: v2
-commit: 14c367732df45b171b1f103d5d590b9867f52090
-run: 47512672375, attempt 1, push on redesign-2026
-when: 2026-12-05 11:07 UTC
+commit: 04f1d09926929243b491e73e039c4d322f94f882
+run: 47513802998, attempt 1, push on redesign-2026
+when: 2026-12-05 11:20 UTC
 quarto: 1.10.19
 html: success | retry without the data refresh: skipped
 pdf: success
@@ -64,7 +64,7 @@ cv pdf:
 
 data:
   data/live.json: 14981 bytes
-    {usd: {rows: 13154, first: {3 keys}, latest: {3 keys}, previous: {3 keys}, sources: [2 items, first ["bourseview"], last ["tgju"]], monthly: [544 items, first [[198109, 270]], last [[202612, 2953118]]]}, github: {9router-wp-connector: {2 keys}, alirezach.github.io: {2 keys}, awesome-iran-opendata: {2 keys}, bio-link-middle-server: {2 keys}, bio-link-wp-plugin: {2 keys}, cf-chat-app: {2 keys}, dataviz-asistant: {2 keys}, glossary-of-design: {2 keys}, Google-Dashboards: {2 keys}, iran-health-atlas: {2 keys}, persian: {2 keys}, Persian-Journalism-skills-for-AI: {2 keys}, R-handfully-code: {2 keys}, TrueCost: {2 keys}}, opendata: {government: 65, international: 21, independent: 10, platforms: 9, research: 7, datasets: 3}, generated: "2026-12-05T11:06:04.091Z", repos: [16 items, first [{"name": "alirezach.github.io", "description": "personal website and , last [{"name": "R-handfully-code", "description": "", "language": "R", "pus], blog: [15 items, first [{"title": "تعداد مدارس غیردولتی در سه دههٔ گذشته ۶۴ برابر شد", "url":, last [{"title": "به وبلاگ من خوش‌آمدید", "url": "https://alirezach.github.i]}
+    {usd: {rows: 13154, first: {3 keys}, latest: {3 keys}, previous: {3 keys}, sources: [2 items, first ["bourseview"], last ["tgju"]], monthly: [544 items, first [[198109, 270]], last [[202612, 2953118]]]}, github: {9router-wp-connector: {2 keys}, alirezach.github.io: {2 keys}, awesome-iran-opendata: {2 keys}, bio-link-middle-server: {2 keys}, bio-link-wp-plugin: {2 keys}, cf-chat-app: {2 keys}, dataviz-asistant: {2 keys}, glossary-of-design: {2 keys}, Google-Dashboards: {2 keys}, iran-health-atlas: {2 keys}, persian: {2 keys}, Persian-Journalism-skills-for-AI: {2 keys}, R-handfully-code: {2 keys}, TrueCost: {2 keys}}, opendata: {government: 65, international: 21, independent: 10, platforms: 9, research: 7, datasets: 3}, generated: "2026-12-05T11:19:08.101Z", repos: [16 items, first [{"name": "alirezach.github.io", "description": "personal website and , last [{"name": "R-handfully-code", "description": "", "language": "R", "pus], blog: [15 items, first [{"title": "تعداد مدارس غیردولتی در سه دههٔ گذشته ۶۴ برابر شد", "url":, last [{"title": "به وبلاگ من خوش‌آمدید", "url": "https://alirezach.github.i]}
     changed in this run: yes
 
 logs:
