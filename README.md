@@ -44,7 +44,7 @@ REFRESH_DATA=1 quarto render
 
 ## Fonts
 
-The pages load Vazirmatn and Roboto Mono from `fonts/` on this site, so a visit makes no request to a font service. To pick up a newer version of the fonts, run this from the project folder and render again:
+The pages load Vazirmatn and Roboto Mono from this site (the files in `fonts/`), so a visit makes no request to a font service. To pick up a newer version of the fonts, run this from the project folder and render again:
 
 ```sh
 quarto run scripts/fetch-fonts.ts

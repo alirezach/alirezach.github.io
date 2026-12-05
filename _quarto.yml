@@ -10,8 +10,8 @@ project:
   resources:
     - images/portrait.jpg
     - images/favicon.svg
-    # Web fonts and their licence texts, served by the site itself.
-    - "fonts/*.woff2"
+    # Licence texts of the web fonts. Quarto copies the font files themselves,
+    # because styles/fonts.scss refers to them.
     - "fonts/*.txt"
 
 execute:

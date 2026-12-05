@@ -34,7 +34,7 @@ jobs:
           version: 1.10.19
           tinytex: true
 
-      # Portrait crops, a portable CV template, leftover files: see the script.
+      # Portrait crops and a portable CV template: see the script.
       - name: Prepare
         run: |
           if python3 -m venv /tmp/venv && /tmp/venv/bin/pip install --quiet pillow pypdf; then

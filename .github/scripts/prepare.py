@@ -3,12 +3,9 @@
 1. Derives the two portrait crops from images/profile.jpg when they are missing.
 2. Makes the modern2-cv LaTeX template portable. Its original footer loads the
    Windows font "Segoe UI Emoji", so the PDF could only be built on Windows.
-3. Removes what the earlier design left behind: files that nothing refers to
-   any more, and frozen results of pages that no longer exist.
 """
 import pathlib
 import shutil
-import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 BACKSLASH = chr(92)
@@ -23,29 +20,6 @@ FOOTER = {
     "C": r"\fancyfoot[C]{\color{gray}\fontsize{8}{8}\selectfont $if(cvweb)$Web version: \href{https://$cvweb$}{$cvweb$}$endif$}",
     "R": r"\fancyfoot[R]{\color{gray}\fontsize{8}{8}\selectfont \thepage}",
 }
-
-# File to remove, and the text that would show it is still in use.
-STALE = {
-    "styles/english.scss": "english.scss",
-    "cv-updated-date.tex": "cv-updated-date",
-    # Styles and icons of the earlier home page.
-    "styles.css": "styles.css",
-    "styles/persian.css": "persian.css",
-    "styles/persian.scss": "persian.scss",
-    "images/blog.png": "images/blog.png",
-    "images/github.webp": "images/github.webp",
-    "images/home.jpeg": "images/home.jpeg",
-    "images/linkedin.webp": "images/linkedin.webp",
-    "images/mail.webp": "images/mail.webp",
-    "images/mastodon.png": "images/mastodon.png",
-    "images/x.webp": "images/x.webp",
-}
-# Intermediate files that a failed PDF build left at the top of the project.
-ARTEFACTS = ("cv.tex", "cv.log")
-STALE_DIRS = ("_freeze/cv", "_freeze/about")
-PAGE_TYPES = (".qmd", ".Rmd", ".rmd", ".ipynb", ".md")
-SKIP = {"docs", "_freeze", ".git", ".ci", ".github", ".quarto", "renv", "site_libs"}
-TEXT = {".qmd", ".md", ".yml", ".yaml", ".tex", ".lua", ".scss", ".css", ".ts", ".js", ".r", ".rmd"}
 
 
 def portraits():
@@ -122,76 +96,9 @@ def template():
     return "template: made portable (" + ", ".join(hits) + ")"
 
 
-def in_use(needle, target):
-    for path in ROOT.rglob("*"):
-        if path == target or not path.is_file() or path.suffix.lower() not in TEXT:
-            continue
-        if SKIP.intersection(path.relative_to(ROOT).parts):
-            continue
-        try:
-            if needle in path.read_text(encoding="utf-8", errors="ignore"):
-                return True
-        except OSError:
-            pass
-    return False
-
-
-def drop(name):
-    """Removes a file or a folder from the checkout and from the next commit."""
-    target = ROOT / name
-    subprocess.run(["git", "rm", "-r", "-q", "-f", "--ignore-unmatch", name], cwd=ROOT, check=False, capture_output=True)
-    if target.is_dir():
-        shutil.rmtree(target, ignore_errors=True)
-    elif target.exists():
-        target.unlink()
-
-
-def frozen():
-    """Frozen results of pages that no longer exist, then the libraries they used."""
-    freeze = ROOT / "_freeze"
-    if not freeze.is_dir():
-        return []
-    removed, kept = [], 0
-    for results in sorted(freeze.rglob("execute-results")):
-        page = results.parent.relative_to(freeze)
-        if page.parts[0] == "site_libs":
-            continue
-        source = ROOT / page
-        if any((source.parent / (source.name + kind)).exists() for kind in PAGE_TYPES):
-            kept += 1
-            continue
-        name = "_freeze/" + page.as_posix()
-        drop(name)
-        removed.append(name + "/")
-    if removed and not kept:
-        # Nothing frozen is left, so the copies of its JavaScript libraries go too.
-        drop("_freeze")
-        return ["_freeze/ (" + ", ".join(item[len("_freeze/"):] for item in removed) + ", site_libs/)"]
-    return removed
-
-
-def stale():
-    removed = []
-    for name, needle in STALE.items():
-        target = ROOT / name
-        if target.exists() and not in_use(needle, target):
-            drop(name)
-            removed.append(name)
-    for name in ARTEFACTS:
-        if (ROOT / name).exists():
-            drop(name)
-            removed.append(name)
-    for name in STALE_DIRS:
-        if (ROOT / name).exists():
-            drop(name)
-            removed.append(name + "/")
-    removed.extend(frozen())
-    return "removed: " + (", ".join(removed) if removed else "nothing")
-
-
 def main():
     notes = []
-    for step in (portraits, template, stale):
+    for step in (portraits, template):
         try:
             notes.append(step())
         except Exception as err:  # a failed step must not stop the render

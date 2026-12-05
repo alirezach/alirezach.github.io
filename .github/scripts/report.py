@@ -22,7 +22,7 @@ MARKS = ["hero", "band", "page-head", "work-row", "row", "mirror-row", "now-row"
 STYLE_CHECKS = (("components", ".work-row"), ("cv", ".cv-item"), ("Vazirmatn", "vazirmatn"), ("Roboto Mono", "roboto mono"), ("font import", "fonts.googleapis.com"), ("signal colour", "e39a1d"), ("dark paper", "15202b"))
 # Scripts, styles and fonts a page loads from another site.
 EXTERNAL = re.compile('<(?:script|link)[^>]+(?:src|href)="https?://([^/"]+)', re.I)
-FONT_URL = re.compile(r'url\(["\']?([.][.]/[.][.]/fonts/[^"\')]+)')
+FONT_URL = re.compile(r'url\(["\']?((?:[.][.]/)*fonts/[^"\')]+[.]woff2)')
 OWN_HOST = "alirezach.github.io"
 OWN = {"status.txt", "html.log", "pdf.log", "cv-pdf.txt"}
 out = []
@@ -133,7 +133,7 @@ def fonts():
     source = ROOT / "styles" / "fonts.scss"
     text = source.read_text(encoding="utf-8", errors="replace") if source.exists() else ""
     add("  styles/fonts.scss: " + str(text.count("@font-face")) + " font faces | Google import: " + yn("fonts.googleapis.com" in text))
-    for label, folder in (("fonts", ROOT / "fonts"), ("docs/fonts", DOCS / "fonts")):
+    for label, folder in (("fonts", ROOT / "fonts"), ("docs/site_libs/bootstrap/fonts", DOCS / "site_libs" / "bootstrap" / "fonts"), ("docs/fonts", DOCS / "fonts")):
         files = sorted(item for item in folder.iterdir() if item.is_file()) if folder.is_dir() else []
         add("  " + label + ": " + (", ".join(item.name + " " + str(item.stat().st_size) for item in files) or "no files"))
 
