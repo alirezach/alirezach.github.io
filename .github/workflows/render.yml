@@ -96,6 +96,18 @@ jobs:
           rm -rf docs
           git checkout origin/gh-pages -- docs || git checkout HEAD -- docs || true
 
+      # The picture that link previews show: the top of the home page, taken
+      # from the render above. It never fails the run; without it the previews
+      # show no picture.
+      - name: Make the link-preview picture
+        id: card
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          npm install --no-save --no-package-lock --silent playwright@1.49.1
+          npx --yes playwright@1.49.1 install --with-deps chromium
+          node scripts/social-card.mjs docs docs/images/social-card.png
+
       - name: Render the CV as PDF
         id: pdf
         continue-on-error: true
