@@ -1,14 +1,13 @@
 workflow: v2
-commit: 5ecd24fb91221aea3200cf3d9e3fa608ee0ea8b1
-run: 47507294664, attempt 1, push on redesign-2026
-when: 2026-12-05 10:04 UTC
+commit: c1499ca3dc29fd793973c1fe3fbd10a7be75fd1c
+run: 47512520805, attempt 1, push on redesign-2026
+when: 2026-12-05 11:04 UTC
 quarto: 1.10.19
-html: success | retry without the data refresh: skipped
-pdf: success
+html: skipped | retry without the data refresh: skipped
+pdf: skipped
 
 prepare:
-  portraits: present
-  template: already portable
+  no notes
 
 site:
   docs: 51 files | .nojekyll 404.html about.html blog-all.xml blog.html blog.xml blog/ cv.html cv.pdf fonts/ images/ index.html listings.json projects.html robots.txt search.json site_libs/ sitemap.xml
@@ -52,21 +51,19 @@ styles:
   bootstrap-icons.css: 99464 chars | components=no cv=no Vazirmatn=no Roboto Mono=no font import=no home=no signal colour=no dark paper=no | own font files: 0, missing: none
 
 fonts:
-  fetch step: success
-    fonts: already in the repository
+  fetch step: skipped
   styles/fonts.scss: 5 font faces | Google import: no
   fonts: OFL-roboto-mono.txt 4395, OFL-vazirmatn.txt 4391, roboto-mono-latin-ext.woff2 22916, roboto-mono-latin.woff2 32796, vazirmatn-arabic.woff2 46308, vazirmatn-latin-ext.woff2 21860, vazirmatn-latin.woff2 34524
   docs/site_libs/bootstrap/fonts: roboto-mono-latin-ext.woff2 22916, roboto-mono-latin.woff2 32796, vazirmatn-arabic.woff2 46308, vazirmatn-latin-ext.woff2 21860, vazirmatn-latin.woff2 34524
   docs/fonts: OFL-roboto-mono.txt 4395, OFL-vazirmatn.txt 4391
 
 cv pdf:
-  docs/cv.pdf: 219998 bytes | new | pages: 3 | text: 7390 chars, see .ci/cv-pdf.txt
+  docs/cv.pdf: 219998 bytes | new | not inspected (No module named 'pypdf')
 
 data:
   data/live.json: 14981 bytes
     {usd: {rows: 13154, first: {3 keys}, latest: {3 keys}, previous: {3 keys}, sources: [2 items, first ["bourseview"], last ["tgju"]], monthly: [544 items, first [[198109, 270]], last [[202612, 2953118]]]}, github: {9router-wp-connector: {2 keys}, alirezach.github.io: {2 keys}, awesome-iran-opendata: {2 keys}, bio-link-middle-server: {2 keys}, bio-link-wp-plugin: {2 keys}, cf-chat-app: {2 keys}, dataviz-asistant: {2 keys}, glossary-of-design: {2 keys}, Google-Dashboards: {2 keys}, iran-health-atlas: {2 keys}, persian: {2 keys}, Persian-Journalism-skills-for-AI: {2 keys}, R-handfully-code: {2 keys}, TrueCost: {2 keys}}, opendata: {government: 65, international: 21, independent: 10, platforms: 9, research: 7, datasets: 3}, generated: "2026-12-05T10:03:04.323Z", repos: [16 items, first [{"name": "alirezach.github.io", "description": "personal website and , last [{"name": "R-handfully-code", "description": "", "language": "R", "pus], blog: [15 items, first [{"title": "تعداد مدارس غیردولتی در سه دههٔ گذشته ۶۴ برابر شد", "url":, last [{"title": "به وبلاگ من خوش‌آمدید", "url": "https://alirezach.github.i]}
-    changed in this run: yes
+    changed in this run: no
 
 logs:
-  .ci/html.log: 15 lines | .ci/pdf.log: 87 lines
-  [pdf]   luaotfload | db : Font names database not found, generating new one.
+  .ci/html.log: 0 lines | .ci/pdf.log: 0 lines
