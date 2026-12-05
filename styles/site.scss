@@ -1,36 +1,44 @@
 /*-- scss:defaults --*/
 
 // Light theme. Colours and fonts match _brand.yml; these fill in the rest.
+// The palette: a warm paper white, graphite text, green-grey hairlines and
+// two blues. The same values are the tokens below.
 $font-size-root: 17px !default;
 $font-family-sans-serif: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !default;
 $font-family-monospace: "Roboto Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace !default;
-$body-bg: #ffffff !default;
-$body-color: #1f2a3d !default;
-$link-color: #1b3c73 !default;
-$navbar-bg: #ffffff !default;
-$navbar-fg: #3a475c !default;
-$navbar-hl: #1f2a3d !default;
-$footer-bg: #ffffff !default;
-$footer-fg: #5a6b85 !default;
+$body-bg: #fefffc !default;
+$body-color: #2c2c2c !default;
+$link-color: #0074ad !default;
+$navbar-bg: #fefffc !default;
+$navbar-fg: #444141 !default;
+$navbar-hl: #171717 !default;
+$footer-bg: #fefffc !default;
+$footer-fg: #646464 !default;
 $headings-font-weight: 700 !default;
 $border-radius: 3px !default;
-$code-color: #1b3c73 !default;
+$code-color: #0074ad !default;
 
 /*-- scss:rules --*/
 
 /* ------------------------------------------------------------- tokens -- */
 
+/* --blue is for text and links (dark enough to read on the paper),
+   --blue-soft for edges and marks. --plate is the one dark surface: the
+   filled button. */
+
 body {
-  --ink: #1f2a3d;
-  --ink-soft: #3a475c;
-  --muted: #5a6b85;
-  --paper: #ffffff;
-  --paper-soft: #f3f5f9;
-  --line: rgba(31, 42, 61, 0.14);
-  --line-strong: rgba(31, 42, 61, 0.34);
-  --blue: #1b3c73;
-  --blue-soft: #40679e;
+  --ink: #2c2c2c;
+  --ink-soft: #444141;
+  --muted: #646464;
+  --paper: #fefffc;
+  --paper-soft: #f4f6f1;
+  --line: #dee2de;
+  --line-strong: #b4b8b4;
+  --blue: #0074ad;
+  --blue-soft: #41a1cf;
   --signal: #e39a1d;
+  --plate: #1f1f29;
+  --plate-ink: #fefffc;
   --mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --wrap: 70rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);
@@ -43,16 +51,18 @@ body {
 }
 
 body.quarto-dark {
-  --ink: #e8eaed;
-  --ink-soft: #c7ced8;
-  --muted: #9aa7b8;
-  --paper: #15202b;
-  --paper-soft: #1c2936;
-  --line: rgba(232, 234, 237, 0.15);
-  --line-strong: rgba(232, 234, 237, 0.36);
-  --blue: #a9c8f5;
-  --blue-soft: #7fa6dc;
+  --ink: #f1f2ee;
+  --ink-soft: #cfd2cd;
+  --muted: #a2a6a6;
+  --paper: #1f1f29;
+  --paper-soft: #282834;
+  --line: rgba(254, 255, 252, 0.13);
+  --line-strong: rgba(254, 255, 252, 0.32);
+  --blue: #7cc3e6;
+  --blue-soft: #41a1cf;
   --signal: #f2b544;
+  --plate: #fefffc;
+  --plate-ink: #1f1f29;
 }
 
 [hidden] {
@@ -66,7 +76,7 @@ a {
 }
 
 a:hover {
-  color: var(--blue-soft);
+  color: var(--ink);
 }
 
 :focus-visible {
@@ -134,46 +144,61 @@ footer.footer a {
 
 /* ------------------------------------------------------------ buttons -- */
 
+/* Buttons have pixel corners: four hard shadows make the edge and leave
+   the corner squares out. The margin keeps room for them. */
+
 .btn-solid,
 .btn-line {
+  --edge: var(--plate);
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.68rem 1.1rem;
-  border: 1px solid var(--blue);
-  border-radius: 3px;
+  margin: 3px;
+  padding: 0.6rem 1.05rem;
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 -3px 0 0 var(--edge), 0 3px 0 0 var(--edge), -3px 0 0 0 var(--edge), 3px 0 0 0 var(--edge);
   font: inherit;
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease, transform 0.08s ease;
 }
 
 .btn-solid {
+  background: var(--plate);
+  color: var(--plate-ink);
+}
+
+.btn-solid:hover {
+  --edge: var(--blue);
   background: var(--blue);
   color: var(--paper);
 }
 
-.btn-solid:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
-}
-
 .btn-line {
+  --edge: var(--blue-soft);
   background: transparent;
-  border-color: var(--line-strong);
-  color: var(--ink);
+  color: var(--blue);
 }
 
 .btn-line:hover {
-  border-color: var(--ink);
-  color: var(--ink);
+  --edge: var(--blue);
+  background: var(--blue);
+  color: var(--paper);
+}
+
+.btn-solid:focus-visible,
+.btn-line:focus-visible {
+  outline-offset: 6px;
 }
 
 .btn-solid:active,
-.btn-line:active,
+.btn-line:active {
+  transform: translateY(2px);
+}
+
 .chip:active {
   transform: scale(0.97);
 }
@@ -198,65 +223,6 @@ footer.footer a {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--paper);
-}
-
-/* --------------------------------------------------------------- hero -- */
-
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
-  gap: clamp(2rem, 6vw, 5rem);
-  align-items: end;
-  padding-block: clamp(2.5rem, 7vw, 6rem) clamp(2.5rem, 6vw, 4.5rem);
-}
-
-.hero h1 {
-  margin: 0 0 1.5rem;
-  border: 0;
-  padding: 0;
-  font-size: clamp(2.3rem, 1.1rem + 4.4vw, 4.25rem);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.032em;
-  text-wrap: balance;
-}
-
-.hero-lede {
-  max-width: 39rem;
-  color: var(--ink-soft);
-  font-size: clamp(1.08rem, 1rem + 0.45vw, 1.3rem);
-  line-height: 1.5;
-}
-
-.hero-lede p {
-  margin: 0;
-}
-
-.hero-actions p {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1rem;
-  margin: 2rem 0 0;
-}
-
-.hero-actions .btn-text {
-  margin-left: 0.4rem;
-  color: var(--ink);
-}
-
-.hero-photo p {
-  margin: 0;
-}
-
-.hero-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 18%;
-  border-radius: 3px;
 }
 
 /* ----------------------------------------------------------- sections -- */
@@ -300,9 +266,22 @@ footer.footer a {
   border: 0;
   padding: 0;
   font-size: 1.35rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.25;
+}
+
+/* A small pixel flower marks the start of each section, and the site title. */
+.band > h2::before,
+.band > section > h2::before,
+.navbar .navbar-title::before {
+  display: inline-block;
+  width: 0.56em;
+  height: 0.56em;
+  margin-right: 0.6em;
+  background: linear-gradient(var(--signal), var(--signal)) center / 34% 34% no-repeat var(--blue-soft);
+  clip-path: polygon(33.4% 0, 66.6% 0, 66.6% 33.4%, 100% 33.4%, 100% 66.6%, 66.6% 66.6%, 66.6% 100%, 33.4% 100%, 33.4% 66.6%, 0 66.6%, 0 33.4%, 33.4% 33.4%);
+  content: "";
 }
 
 .band p {
@@ -336,13 +315,20 @@ footer.footer a {
   margin-bottom: 0.5rem;
 }
 
-/* The chart below the project rows (home page). */
-.work + .feature {
+/* The chart below the project rows (home page). There it sits in a div
+   with an id, the target of the link under the landscape. */
+.work + .feature,
+.work + div > .feature {
   margin-top: 2.75rem;
 }
 
-.work + .feature .usd {
+.work + .feature .usd,
+.work + div > .feature .usd {
   margin-bottom: 0;
+}
+
+#dollar {
+  scroll-margin-top: 5rem;
 }
 
 .feature-head {
@@ -1228,19 +1214,6 @@ main.content h2 {
     --rail: 4.25rem;
   }
 
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .hero-photo {
-    order: -1;
-    max-width: 7.5rem;
-  }
-
-  .hero-photo img {
-    aspect-ratio: 1;
-  }
-
   .work-row {
     grid-template-columns: var(--rail) minmax(0, 1fr);
     column-gap: 1rem;
@@ -1331,7 +1304,7 @@ main.content h2 {
     --paper-soft: #ffffff;
     --line: #cccccc;
     --line-strong: #888888;
-    --blue: #1b3c73;
+    --blue: #0074ad;
     --gutter: 0rem;
   }
 
