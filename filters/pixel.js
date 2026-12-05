@@ -268,10 +268,12 @@
     const ZOOM = 1.25;
     const RAMP = ["#1f1f29", "#17507a", "#0081c0", "#41a1cf", "#b9def0", "#fefffc"].map(rgb);
 
-    const paint = () => {
-      const w = img.naturalWidth;
-      const h = img.naturalHeight;
-      if (!w || !h) return;
+    // Draws the picture as pixels. Answers false only when the browser will
+    // not let the script read the picture.
+    const paint = (pic) => {
+      const w = pic.naturalWidth;
+      const h = pic.naturalHeight;
+      if (!w || !h) return true;
       const side = Math.min(w, h);
       const big = SIZE * FINE;
       const work = document.createElement("canvas");
@@ -281,13 +283,13 @@
       const part = side / ZOOM;
       const left = (w - side) / 2 + (side - part) * 0.5;
       const top = (h - side) * 0.18 + (side - part) * 0.24;
-      wctx.drawImage(img, left, top, part, part, 0, 0, big, big);
+      wctx.drawImage(pic, left, top, part, part, 0, 0, big, big);
 
       let source;
       try {
         source = wctx.getImageData(0, 0, big, big).data;
       } catch (err) {
-        return; // the photo stays as it is
+        return false;
       }
       const grey = new Float32Array(SIZE * SIZE);
       for (let y = 0; y < SIZE; y++) {
@@ -323,10 +325,23 @@
       }
       ctx.putImageData(image, 0, 0);
       img.parentNode.appendChild(canvas);
+      return true;
     };
 
-    if (img.complete && img.naturalWidth) paint();
-    else img.addEventListener("load", paint, { once: true });
+    // Some hosts hand the photo over from another address (a preview of a
+    // branch does), and the browser then keeps its pixels to itself. A second
+    // copy, asked for with permission to read it, is tried once. If that
+    // fails as well, the photo stays as it is.
+    const begin = () => {
+      if (paint(img)) return;
+      const copy = new Image();
+      copy.crossOrigin = "anonymous";
+      copy.addEventListener("load", () => paint(copy), { once: true });
+      copy.src = img.currentSrc || img.src;
+    };
+
+    if (img.complete && img.naturalWidth) begin();
+    else img.addEventListener("load", begin, { once: true });
     // A tap keeps the photo; another tap brings the pixels back.
     box.addEventListener("click", () => box.classList.toggle("is-photo"));
   }
