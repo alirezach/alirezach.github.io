@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Notes and articles by Alireza Chamanzar, in English and Persian.">
 
-<title>My journey to data analytic – Data Analytics by R and else</title>
+<title>Writing – Alireza Chamanzar</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,6 +27,7 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
 </style>
 
 
@@ -36,22 +38,22 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./images/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-listing/list.min.js"></script>
 <script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-5d7c4e320ef208f3af8500b34aa0bb4c.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-87571dd3c77658fa2492dde06ddf5309.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-5d7c4e320ef208f3af8500b34aa0bb4c.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c431a61cb85a8b1190e765303034a1dd.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-1bde689a0bc5c1e7cae5983fd474ca90.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c431a61cb85a8b1190e765303034a1dd.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c68b68ed4725bdf62188ed66fcc7ba03.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-977d06c45cf88c03366f2a85f59dd650.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-c68b68ed4725bdf62188ed66fcc7ba03.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d76c0964e52c006547e26fc94ab6b8ce.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-6b37a7ee640e4057d808e31b8095a21d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-d76c0964e52c006547e26fc94ab6b8ce.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -82,20 +84,20 @@ ul.task-list li input[type="checkbox"] {
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-listing .list');
+    const listingTargetEl = window.document.querySelector('#listing-posts .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
     }
 
     const options = {
-      valueNames: ['listing-date','listing-title','listing-author','listing-image','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-date','listing-title','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       
-      searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description","listing-categories"],
+      searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
+    window['quarto-listings']['listing-posts'] = new List('listing-posts', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -110,46 +112,22 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <style>html{ scroll-behavior: smooth; }</style>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
-
-<link rel="stylesheet" href="styles/english.scss">
-<link rel="alternate" type="application/rss+xml" title="Data Analytics by R and else" href="blog.xml" data-external="1"><meta property="og:title" content="My journey to data analytic – Data Analytics by R and else">
-<meta property="og:site_name" content="Data Analytics by R and else">
-<meta property="og:locale" content="en_US">
-<meta name="twitter:title" content="My journey to data analytic – Data Analytics by R and else">
+<link rel="alternate" type="application/rss+xml" title="Alireza Chamanzar" href="blog.xml" data-external="1"><meta property="og:title" content="Writing – Alireza Chamanzar">
+<meta property="og:description" content="Notes and articles by Alireza Chamanzar, in English and Persian.">
+<meta property="og:image" content="https://alirezach.github.io/images/portrait.jpg">
+<meta property="og:site_name" content="Alireza Chamanzar">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image:alt" content="Portrait of Alireza Chamanzar">
+<meta name="twitter:title" content="Writing – Alireza Chamanzar">
+<meta name="twitter:description" content="Notes and articles by Alireza Chamanzar, in English and Persian.">
+<meta name="twitter:image" content="https://alirezach.github.io/images/portrait.jpg">
 <meta name="twitter:creator" content="@alirezach">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image:alt" content="Portrait of Alireza Chamanzar">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -292,7 +270,8 @@ window.Quarto = {
       }
     };
     const authorPrefersDark = false;
-    const darkModeDefault = authorPrefersDark;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
       document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
       document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
     let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
@@ -305,6 +284,14 @@ window.Quarto = {
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
     };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
     // Switch to dark mode if need be
     if (hasAlternateSentinel()) {
       toggleColorMode(true);
@@ -317,6 +304,11 @@ window.Quarto = {
   <header id="quarto-header" class="headroom fixed-top">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Alireza Chamanzar</span>
+    </a>
+  </div>
             <div id="quarto-search" class="" title="Search"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
@@ -324,37 +316,29 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Home</span></a>
+    <a class="nav-link" href="./work.html"> 
+<span class="menu-text">Work</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./blog.html" aria-current="page"> 
-<span class="menu-text">Blog</span></a>
+<span class="menu-text">Writing</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="https://alirezach.github.io/persian"> 
+    <a class="nav-link" href="./cv.html"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://alirezach.github.io/persian/"> 
 <span class="menu-text">وبلاگ فارسی</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bi-github" role="link" data-bs-toggle="dropdown" aria-expanded="false">
-      <i class="bi bi-github" role="img">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/alirezach"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
- <span class="menu-text"></span>
-    </a>
-    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-bi-github">    
-        <li>
-    <a class="dropdown-item" href="https://github.com/alirezach/alirezach.github.io">
- <span class="dropdown-text">Source Code</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="https://github.com/alirezach.github.io/issues">
- <span class="dropdown-text">Report a Bug</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link" href="https://alirezach.github.io/cv.pdf"> 
-<span class="menu-text">CV</span></a>
+<span class="menu-text"></span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -365,74 +349,75 @@ window.Quarto = {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<div id="quarto-content" class="quarto-container page-layout-custom page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bmV3cw==">news <span class="quarto-category-count">(1)</span></div></div></div>
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">My journey to data analytic</h1>
-</div>
-
-
-
-<div class="quarto-title-meta column-page-left">
-
-    
-  
-    
-  </div>
-  
-
+<header id="title-block-header">
+<h1 class="title display-7">Writing</h1>
 
 </header>
 
 
-
-
-
-
-<div class="quarto-listing quarto-listing-container-default" id="listing-listing">
+<section id="writing" class="level1 page-head wrap">
+<h1>Writing</h1>
+<p>Most of what I write is in Persian: articles for D-mag and posts on my Persian blog. Notes in English come last.</p>
+</section>
+<section id="for-d-mag" class="level2 band wrap">
+<h2 data-anchor-id="for-d-mag">For D-mag</h2>
+<ul class="mirror" role="list">
+<li><a class="mirror-row" href="https://d-mag.ir/p25282/"><span class="mirror-date">Sep 2026</span><span class="mirror-en">A private school that costs more than a worker’s yearly pay</span><span class="mirror-fa" lang="fa" dir="rtl">مدرسه غیردولتی گران‌تر از حقوق یک سال کارگر</span></a></li>
+<li><a class="mirror-row" href="https://d-mag.ir/p23157/"><span class="mirror-date">Dec 2025</span><span class="mirror-en">The case for publishing public data in Iran</span><span class="mirror-fa" lang="fa" dir="rtl">ضرورت انتشار داده‌های عمومی در ایران</span></a></li>
+<li><a class="mirror-row" href="https://d-mag.ir/p21275/"><span class="mirror-date">Feb 2025</span><span class="mirror-en">Panel report: public data as a public good</span><span class="mirror-fa" lang="fa" dir="rtl">مشروح نشست «داده عمومی، کالای عمومی، خیر عمومی»</span></a></li>
+</ul>
+<div class="more">
+<p><a href="https://d-mag.ir/pauthor/alirezach/">All my articles at D-mag</a></p>
+</div>
+</section>
+<section id="persian-blog" class="level2 band wrap">
+<h2 data-anchor-id="persian-blog">Persian blog</h2>
+<ul class="mirror" role="list">
+<li><a class="mirror-row" href="https://alirezach.github.io/persian/posts/2024-10-09-ai-good-or-evil/"><span class="mirror-date">Oct 2024</span><span class="mirror-en">Artificial intelligence: good or evil?</span><span class="mirror-fa" lang="fa" dir="rtl">هوش مصنوعی؛ خیر یا شر؟</span></a></li>
+<li><a class="mirror-row" href="https://alirezach.github.io/persian/posts/2024-10-05-extract-table-from-pdf/"><span class="mirror-date">Oct 2024</span><span class="mirror-en">Extracting tables from PDFs without code</span><span class="mirror-fa" lang="fa" dir="rtl">استخراج داده‌های جداول از PDF بدون برنامه‌نویسی</span></a></li>
+<li><a class="mirror-row" href="https://alirezach.github.io/persian/posts/2024-08-05-Olympic-history/"><span class="mirror-date">Sep 2024</span><span class="mirror-en">The Olympics under a magnifying glass</span><span class="mirror-fa" lang="fa" dir="rtl">المپیک زیر ذره‌بین</span></a></li>
+<li><a class="mirror-row" href="https://alirezach.github.io/persian/posts/2024-08-03-bigdata-privacy-poverty/"><span class="mirror-date">Aug 2024</span><span class="mirror-en">Poverty, big data and privacy</span><span class="mirror-fa" lang="fa" dir="rtl">فقر، کلان داده و حریم خصوصی</span></a></li>
+</ul>
+<div class="more">
+<p><a href="https://alirezach.github.io/persian/">Open the Persian blog</a></p>
+</div>
+</section>
+<section id="in-english" class="level2 band wrap">
+<h2 data-anchor-id="in-english">In English</h2>
+<div id="listing-posts" class="quarto-listing quarto-listing-container-default">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="bmV3cw==" data-listing-date-sort="1721939400000" data-listing-file-modified-sort="1782716952877" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="14">
-<div class="thumbnail"><a href="./blog/2024-07-26-welcome/index.html" class="no-external">
-
-<p class="card-img-top"><img loading='lazy' src="blog\2024-07-26-welcome\thumbnail.jpg"  class="thumbnail-image card-img"/></p>
-
-</a></div>
+<div class="quarto-post image-right" data-index="0" data-categories="bmV3cw==" data-listing-date-sort="1721952000000" data-listing-file-modified-sort="1796436981250" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="16">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./blog/2024-07-26-welcome/index.html" class="no-external">Welcome To My Blog</a>
+<a href="./blog/2024-07-26-welcome/index.html" class="no-external">Welcome to my blog</a>
 </h3>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('bmV3cw=='); return false;">news</div>
-
-</div>
 <div class="delink listing-description"><a href="./blog/2024-07-26-welcome/index.html" class="no-external">
-<p>blog post description (appears underneath the title in smaller text) which is included on the listing page</p>
+<p>The first post: a short hello from a blog built with R and Quarto.</p>
 </a></div>
 </div>
 <div class="metadata">
 <a href="./blog/2024-07-26-welcome/index.html" class="no-external">
 <div class="listing-date">
-Jul 26, 2024
-</div>
-<div class="listing-author">
-Alireza Chamanzar
+Jul 2024
 </div>
 </a>
 </div>
 </div>
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
-</div></main> <!-- /main -->
+</div>
+</section>
+
+
+
+
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -448,13 +433,6 @@ Alireza Chamanzar
       window.document.body.appendChild(a);
     }
     setColorSchemeToggle(hasAlternateSentinel())
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -538,8 +516,6 @@ Alireza Chamanzar
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
-            // default icon
-            link.classList.add("external");
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -857,13 +833,13 @@ Alireza Chamanzar
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Made with ♥ by R and quarto.</p>
+<p>© 2024–2026 Alireza Chamanzar</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>© <a href="https://github.com/alirezach">Alireza Chamanzar</a> 2024~</p>
+<p>Made with R and <a href="https://quarto.org">Quarto</a> · <a href="https://github.com/alirezach/alirezach.github.io">Source</a> · <a href="https://github.com/alirezach/alirezach.github.io/issues">Report a problem</a></p>
 </div>
   </div>
 </footer>
@@ -872,4 +848,5 @@ Alireza Chamanzar
 
 
 <script src="site_libs/quarto-html/zenscroll-min.js"></script>
+<script src="site_libs/quarto-contrib/site-components-1.0.0/site.js"></script>
 </body></html>

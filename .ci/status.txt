@@ -1,76 +1,71 @@
 workflow: v2
-commit: 0e43f3dd42bcc1de65cfe0e1506717bdc96960a4
-run: 47465615772, attempt 1, push on redesign-2026
-when: 2026-12-05 02:08 UTC
+commit: 1d056de2db938367049259d46a5fb1e3d6647219
+run: 47466506596, attempt 1, push on redesign-2026
+when: 2026-12-05 02:18 UTC
 quarto: 1.10.19
-html: failure | retry without the data refresh: failure
+html: success | retry without the data refresh: skipped
 pdf: success
 
 prepare:
   portraits: present
   template: already portable
-  removed: styles.css, styles/persian.css, styles/persian.scss, images/blog.png, images/github.webp, images/home.jpeg, images/linkedin.webp, images/mail.webp, images/mastodon.png, images/x.webp, cv.tex, cv.log, _freeze/ (alirezach/, blog/2024-08-09-olympics/index/, cv2/, site_libs/)
 
 site:
-  docs: 156 files | .nojekyll 404.html about.html blog-all.xml blog.html blog.xml blog/ cv.html cv.pdf fonts/ images/ index.html listings.json robots.txt search.json site_libs/ sitemap.xml styles/
-  index.html: 32620 chars | title: Data Analytics by R and else | h1: Data Analytics by R and else
-    marks: quarto-color-scheme-toggle=1
-    placeholders left: none | site.js: no | chart: no | svg: 0 | img: 8
+  docs: 50 files | .nojekyll 404.html about.html blog-all.xml blog.html blog.xml blog/ cv.html cv.pdf fonts/ images/ index.html listings.json robots.txt search.json site_libs/ sitemap.xml work.html
+  index.html: 52144 chars | title: Data analyst and social policy researcher – Alireza Chamanzar | h1: Data analyst and social policy researcher
+    marks: hero=1 band=5 work-row=5 row=6 mirror-row=3 now-row=5 chip=2 quarto-color-scheme-toggle=1
+    placeholders left: none | site.js: yes | chart: yes | svg: 0 | img: 1
     loads from other sites: nothing
-    nav: Home / Blog / وبلاگ فارسی / CV
-    css: site_libs/quarto-html/tippy.css site_libs/quarto-html/quarto-syntax-highlighting-5d7c4e320ef208f3af8500b34aa0bb4c.css site_libs/quarto-html/quarto-syntax-highlighting-dark-87571dd3c77658fa2492dde06ddf5309.css site_libs/quarto-html/quarto-syntax-highlighting-5d7c4e320ef208f3af8500b34aa0bb4c.css site_libs/bootstrap/bootstrap-icons.css site_libs/bootstrap/bootstrap-c68b68ed4725bdf62188ed66fcc7ba03.mi
-  work.html: MISSING
-  blog.html: 34373 chars | title: My journey to data analytic – Data Analytics by R and else | h1: My journey to data analytic
-    marks: quarto-post=1 quarto-color-scheme-toggle=1
-    placeholders left: none | site.js: no | chart: no | svg: 0 | img: 1
-    loads from other sites: cdn.jsdelivr.net, cdnjs.cloudflare.com
-  about.html: 32289 chars | title: About – Data Analytics by R and else | h1: About
-    marks: quarto-color-scheme-toggle=1
+    nav: Work / Writing / CV / About / وبلاگ فارسی
+    css: site_libs/quarto-html/tippy.css site_libs/quarto-html/quarto-syntax-highlighting-c431a61cb85a8b1190e765303034a1dd.css site_libs/quarto-html/quarto-syntax-highlighting-dark-1bde689a0bc5c1e7cae5983fd474ca90.css site_libs/quarto-html/quarto-syntax-highlighting-c431a61cb85a8b1190e765303034a1dd.css site_libs/bootstrap/bootstrap-icons.css site_libs/bootstrap/bootstrap-d76c0964e52c006547e26fc94ab6b8ce.mi
+  work.html: 39847 chars | title: Work – Alireza Chamanzar | h1: Work
+    marks: band=3 page-head=1 work-row=9 quarto-color-scheme-toggle=1
+    placeholders left: none | site.js: yes | chart: no | svg: 0 | img: 0
+    loads from other sites: nothing
+  blog.html: 35869 chars | title: Writing – Alireza Chamanzar | h1: Writing
+    marks: band=3 page-head=1 mirror-row=7 quarto-post=1 quarto-color-scheme-toggle=1
+    placeholders left: none | site.js: yes | chart: no | svg: 0 | img: 0
+    loads from other sites: nothing
+  about.html: 33321 chars | title: About – Alireza Chamanzar | h1: About
+    marks: band=5 page-head=1 quarto-color-scheme-toggle=1
     placeholders left: none | site.js: no | chart: no | svg: 0 | img: 0
     loads from other sites: nothing
-  cv.html: 33273 chars | title: Alireza Chamanzar CV – Data Analytics by R and else | h1: Alireza Chamanzar CV
-    marks: quarto-color-scheme-toggle=1
-    placeholders left: none | site.js: no | chart: no | svg: 0 | img: 0
+  cv.html: 50293 chars | title: CV – Alireza Chamanzar | h1: CV
+    marks: cv-item=20 tl-row=10 cv-cert=7 chip=5 quarto-color-scheme-toggle=1
+    placeholders left: none | site.js: yes | chart: no | svg: 0 | img: 0
     loads from other sites: nothing
-  404.html: 31488 chars | title: Page not found – Alireza Chamanzar | h1: Page not found
+  404.html: 30602 chars | title: Page not found – Alireza Chamanzar | h1: Page not found
     marks: page-head=1 quarto-color-scheme-toggle=1
     placeholders left: none | site.js: no | chart: no | svg: 0 | img: 0
     loads from other sites: nothing
-  blog/2024-07-26-welcome/index.html: 32185 chars | title: Welcome To My Blog – Data Analytics by R and else | h1: Welcome To My Blog
+  blog/2024-07-26-welcome/index.html: 32030 chars | title: Welcome to my blog – Alireza Chamanzar | h1: Welcome to my blog
     marks: quarto-color-scheme-toggle=1
     placeholders left: none | site.js: no | chart: no | svg: 0 | img: 1
     loads from other sites: nothing
 
 styles:
-  bootstrap-c68b68ed4725bdf62188ed66fcc7ba03.min.css: 510106 chars | components=no cv=no Vazirmatn=yes Roboto Mono=yes font import=yes signal colour=no dark paper=yes
-  bootstrap-dark-977d06c45cf88c03366f2a85f59dd650.min.css: 511057 chars | components=no cv=no Vazirmatn=yes Roboto Mono=yes font import=yes signal colour=no dark paper=yes
+  bootstrap-ae60d16b8e4399d2f4ece4b917aa403a.min.css: 529580 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no signal colour=yes dark paper=yes | own font files: 5, missing: none
+  bootstrap-d76c0964e52c006547e26fc94ab6b8ce.min.css: 524455 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no signal colour=yes dark paper=yes | own font files: 5, missing: none
+  bootstrap-dark-6b37a7ee640e4057d808e31b8095a21d.min.css: 524580 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no signal colour=yes dark paper=yes | own font files: 5, missing: none
+  bootstrap-dark-d7c91b0593ea3cdd582db061d9f5d1eb.min.css: 529737 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no signal colour=yes dark paper=yes | own font files: 5, missing: none
   bootstrap-icons.css: 99464 chars | components=no cv=no Vazirmatn=no Roboto Mono=no font import=no signal colour=no dark paper=no | own font files: 0, missing: none
 
 fonts:
   fetch step: success
-    fonts/roboto-mono-latin-ext.woff2: 22916 bytes
-    fonts/roboto-mono-latin.woff2: 32796 bytes
-    fonts/vazirmatn-arabic.woff2: 46308 bytes
-    fonts/vazirmatn-latin-ext.woff2: 21860 bytes
-    fonts/vazirmatn-latin.woff2: 34524 bytes
-    fonts/OFL-vazirmatn.txt: 4391 characters
-    fonts/OFL-roboto-mono.txt: 4395 characters
-    styles/fonts.scss: 2680 characters
-    fonts: 5 font faces written
+    fonts: already in the repository
   styles/fonts.scss: 5 font faces | Google import: no
   fonts: OFL-roboto-mono.txt 4395, OFL-vazirmatn.txt 4391, roboto-mono-latin-ext.woff2 22916, roboto-mono-latin.woff2 32796, vazirmatn-arabic.woff2 46308, vazirmatn-latin-ext.woff2 21860, vazirmatn-latin.woff2 34524
-  docs/fonts: OFL-roboto-mono.txt 4395, OFL-vazirmatn.txt 4391, roboto-mono-latin-ext.woff2 22916, roboto-mono-latin.woff2 32796, vazirmatn-arabic.woff2 46308, vazirmatn-latin-ext.woff2 21860, vazirmatn-latin.woff2 34524
+  docs/site_libs/bootstrap/fonts: roboto-mono-latin-ext.woff2 22916, roboto-mono-latin.woff2 32796, vazirmatn-arabic.woff2 46308, vazirmatn-latin-ext.woff2 21860, vazirmatn-latin.woff2 34524
+  docs/fonts: OFL-roboto-mono.txt 4395, OFL-vazirmatn.txt 4391
 
 cv pdf:
   docs/cv.pdf: 219998 bytes | new | pages: 3 | text: 7404 chars, see .ci/cv-pdf.txt
 
 data:
   data/live.json: 8969 bytes
-    {usd: {rows: 13154, first: {3 keys}, latest: {3 keys}, previous: {3 keys}, sources: [2 items, first ["bourseview"], last ["tgju"]], monthly: [544 items, first [[198109, 270]], last [[202612, 2953118]]]}, github: {9router-wp-connector: {2 keys}, alirezach.github.io: {2 keys}, awesome-iran-opendata: {2 keys}, bio-link-middle-server: {2 keys}, bio-link-wp-plugin: {2 keys}, cf-chat-app: {2 keys}, dataviz-asistant: {2 keys}, glossary-of-design: {2 keys}, Google-Dashboards: {2 keys}, iran-health-atlas: {2 keys}, persian: {2 keys}, Persian-Journalism-skills-for-AI: {2 keys}, R-handfully-code: {2 keys}, TrueCost: {2 keys}}, opendata: {government: 65, international: 21, independent: 10, platforms: 9, research: 7, datasets: 3}, generated: "2026-12-05T02:07:55.689Z"}
+    {usd: {rows: 13154, first: {3 keys}, latest: {3 keys}, previous: {3 keys}, sources: [2 items, first ["bourseview"], last ["tgju"]], monthly: [544 items, first [[198109, 270]], last [[202612, 2953118]]]}, github: {9router-wp-connector: {2 keys}, alirezach.github.io: {2 keys}, awesome-iran-opendata: {2 keys}, bio-link-middle-server: {2 keys}, bio-link-wp-plugin: {2 keys}, cf-chat-app: {2 keys}, dataviz-asistant: {2 keys}, glossary-of-design: {2 keys}, Google-Dashboards: {2 keys}, iran-health-atlas: {2 keys}, persian: {2 keys}, Persian-Journalism-skills-for-AI: {2 keys}, R-handfully-code: {2 keys}, TrueCost: {2 keys}}, opendata: {government: 65, international: 21, independent: 10, platforms: 9, research: 7, datasets: 3}, generated: "2026-12-05T02:16:51.289Z"}
     changed in this run: yes
 
 logs:
-  .ci/html.log: 71 lines | .ci/pdf.log: 87 lines
-  [html] ERROR: NotFound: No such file or directory (os error 2): lstat '/home/runner/work/fonts/roboto-mono-latin-ext.woff2'
-  [html retry] ERROR: NotFound: No such file or directory (os error 2): lstat '/home/runner/work/fonts/roboto-mono-latin-ext.woff2'
+  .ci/html.log: 14 lines | .ci/pdf.log: 87 lines
   [pdf]   luaotfload | db : Font names database not found, generating new one.
