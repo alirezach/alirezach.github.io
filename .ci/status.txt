@@ -1,14 +1,13 @@
 workflow: v2
-commit: 52edbc48124115c693dca50e83061bd79362d32b
-run: 47494962351, attempt 1, push on redesign-2026
-when: 2026-12-05 07:38 UTC
+commit: 35bec84aed19f9719e0913636cf262e75f3030e0
+run: 47495304090, attempt 1, push on redesign-2026
+when: 2026-12-05 07:41 UTC
 quarto: 1.10.19
-html: success | retry without the data refresh: skipped
-pdf: success
+html: skipped | retry without the data refresh: skipped
+pdf: skipped
 
 prepare:
-  portraits: present
-  template: already portable
+  no notes
 
 site:
   docs: 50 files | .nojekyll 404.html about.html blog-all.xml blog.html blog.xml blog/ cv.html cv.pdf fonts/ images/ index.html listings.json robots.txt search.json site_libs/ sitemap.xml work.html
@@ -49,21 +48,19 @@ styles:
   bootstrap-icons.css: 99464 chars | components=no cv=no Vazirmatn=no Roboto Mono=no font import=no signal colour=no dark paper=no | own font files: 0, missing: none
 
 fonts:
-  fetch step: success
-    fonts: already in the repository
+  fetch step: skipped
   styles/fonts.scss: 5 font faces | Google import: no
   fonts: OFL-roboto-mono.txt 4395, OFL-vazirmatn.txt 4391, roboto-mono-latin-ext.woff2 22916, roboto-mono-latin.woff2 32796, vazirmatn-arabic.woff2 46308, vazirmatn-latin-ext.woff2 21860, vazirmatn-latin.woff2 34524
   docs/site_libs/bootstrap/fonts: roboto-mono-latin-ext.woff2 22916, roboto-mono-latin.woff2 32796, vazirmatn-arabic.woff2 46308, vazirmatn-latin-ext.woff2 21860, vazirmatn-latin.woff2 34524
   docs/fonts: OFL-roboto-mono.txt 4395, OFL-vazirmatn.txt 4391
 
 cv pdf:
-  docs/cv.pdf: 219998 bytes | new | pages: 3 | text: 7390 chars, see .ci/cv-pdf.txt
+  docs/cv.pdf: 219998 bytes | new | not inspected (No module named 'pypdf')
 
 data:
   data/live.json: 13177 bytes
     {usd: {rows: 13154, first: {3 keys}, latest: {3 keys}, previous: {3 keys}, sources: [2 items, first ["bourseview"], last ["tgju"]], monthly: [544 items, first [[198109, 270]], last [[202612, 2953118]]]}, github: {9router-wp-connector: {2 keys}, alirezach.github.io: {2 keys}, awesome-iran-opendata: {2 keys}, bio-link-middle-server: {2 keys}, bio-link-wp-plugin: {2 keys}, cf-chat-app: {2 keys}, dataviz-asistant: {2 keys}, glossary-of-design: {2 keys}, Google-Dashboards: {2 keys}, iran-health-atlas: {2 keys}, persian: {2 keys}, Persian-Journalism-skills-for-AI: {2 keys}, R-handfully-code: {2 keys}, TrueCost: {2 keys}}, opendata: {government: 65, international: 21, independent: 10, platforms: 9, research: 7, datasets: 3}, generated: "2026-12-05T07:37:39.992Z", repos: [16 items, first [{"name": "alirezach.github.io", "description": "personal website and , last [{"name": "R-handfully-code", "description": "", "language": "R", "pus], blog: [5 items, first [{"title": "هوش مصنوعی؛ خیر یا شر؟", "url": "https://alirezach.github., last [{"title": "به وبلاگ من خوش‌آمدید", "url": "https://alirezach.github.i]}
-    changed in this run: yes
+    changed in this run: no
 
 logs:
-  .ci/html.log: 15 lines | .ci/pdf.log: 87 lines
-  [pdf]   luaotfload | db : Font names database not found, generating new one.
+  .ci/html.log: 0 lines | .ci/pdf.log: 0 lines
