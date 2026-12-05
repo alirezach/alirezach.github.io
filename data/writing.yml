@@ -35,57 +35,50 @@ engare:
 #
 #   hide: true      keeps a post off this site
 #   pending: true   not published yet: shown only once the feed has the post
+#
+# The notes from Sep 2026 back to Feb 2025 are short summaries of pieces
+# published in Ghalamro Refah and D-mag, each with a link to the full text.
 blog_fa:
   - title_fa: تعداد مدارس غیردولتی در سه دههٔ گذشته ۶۴ برابر شد
     title_en: Private schools multiplied 64-fold in three decades
     date: Sep 2026
     url: https://alirezach.github.io/persian/posts/2026-09-22-private-schools-64-fold/
-    pending: true
   - title_fa: "توقف دقیقه ۲۲: وقتی گرما وارد تقویم رسمی فوتبال شد"
     title_en: "The 22nd-minute break: heat enters football's official calendar"
     date: Jul 2026
     url: https://alirezach.github.io/persian/posts/2026-07-12-heat-and-football/
-    pending: true
   - title_fa: تورم و بازتوزیع نابرابر رفاه
     title_en: Inflation and the unequal redistribution of welfare
     date: Jun 2026
     url: https://alirezach.github.io/persian/posts/2026-06-21-inflation-and-welfare/
-    pending: true
   - title_fa: سایۀ سنگین جغرافیا و طبقه بر آیندۀ انسان
     title_en: The long shadow of geography and class over a person's future
     date: Jun 2026
     url: https://alirezach.github.io/persian/posts/2026-06-03-geography-and-class/
-    pending: true
   - title_fa: جغرافیای فقر در شعاع جنگ
     title_en: The geography of poverty within range of war
     date: May 2026
     url: https://alirezach.github.io/persian/posts/2026-05-26-poverty-and-war/
-    pending: true
   - title_fa: سفره‌ای که یارانه و کالابرگ هم نجاتش نداد
     title_en: The table that neither cash transfers nor food vouchers could save
     date: May 2026
     url: https://alirezach.github.io/persian/posts/2026-05-12-food-basket-and-wage/
-    pending: true
   - title_fa: ثبات فریبنده در بازار کار جهان
     title_en: "A deceptive calm in the world's labour market"
     date: Feb 2026
     url: https://alirezach.github.io/persian/posts/2026-02-28-decent-work/
-    pending: true
   - title_fa: سراب توسعۀ علمی
     title_en: "The mirage of scientific development: PhD students in Iran"
     date: Feb 2026
     url: https://alirezach.github.io/persian/posts/2026-02-23-phd-students/
-    pending: true
   - title_fa: ضرورت انتشار داده‌های عمومی در ایران
     title_en: The case for publishing public data in Iran
     date: Dec 2025
     url: https://alirezach.github.io/persian/posts/2025-12-26-public-data-in-iran/
-    pending: true
   - title_fa: مشروح نشست «داده عمومی، کالای عمومی، خیر عمومی»
     title_en: "Panel report: public data as a public good"
     date: Feb 2025
     url: https://alirezach.github.io/persian/posts/2025-02-01-public-data-panel/
-    pending: true
   - title_fa: هوش مصنوعی؛ خیر یا شر؟
     title_en: "Artificial intelligence: good or evil?"
     date: Oct 2024
