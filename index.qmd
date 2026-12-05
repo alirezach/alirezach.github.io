@@ -59,9 +59,7 @@ Studied
 ::: {.x-work show="home"}
 :::
 
-::: {#dollar}
 ::: {.x-usd}
-:::
 :::
 
 ::: {.more}
