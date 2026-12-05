@@ -28,10 +28,10 @@ I'm Alireza Chamanzar. I work with household surveys and public statistics on we
 ::: {.band .wrap}
 ## Selected work
 
-::: {.x-usd}
+::: {.x-work show="home"}
 :::
 
-::: {.x-work show="featured"}
+::: {.x-usd}
 :::
 
 ::: {.more}

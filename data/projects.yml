@@ -1,6 +1,8 @@
-# Projects shown on the home page (featured: true) and on work.html (all of them).
-# Order here is the order on the page.
+# Projects on work.html (all of them, in this order) and on the home page.
 #
+#   home    position among the project rows on the home page (1 comes first);
+#           "chart" for the project shown as the chart below those rows.
+#           Leave it out to keep a project off the home page.
 #   kind    data | analysis | tools        (drives the filter buttons)
 #   repo    GitHub repository name; star counts are read from data/live.json
 #   live    public URL of the running thing, if there is one
@@ -14,7 +16,7 @@ projects:
     kind: data
     year: 2024 –
     repo: awesome-iran-opendata
-    featured: true
+    home: 1
     figure:
       value: "112"
       unit: sources listed
@@ -40,7 +42,7 @@ projects:
     repo: usd2Rials-tracker
     live: https://d-learn.ir/p/usd-price/
     live_label: Download page
-    featured: chart
+    home: chart
     figure:
       value: "13,153"
       unit: daily rates
@@ -57,7 +59,7 @@ projects:
     year: "2026"
     repo: glossary-of-design
     live: https://alirezach.github.io/glossary-of-design/
-    featured: true
+    home: 3
     figure:
       value: "531"
       unit: visual styles
@@ -72,7 +74,6 @@ projects:
     year: "2026"
     repo: iran-health-atlas
     live: https://alirezach.github.io/iran-health-atlas/
-    featured: true
     status: In progress
     figure:
       value: 1 km
@@ -90,7 +91,7 @@ projects:
     repo: TrueCost
     live: https://chromewebstore.google.com/detail/true-cost/icophkfcgelocckeklfbopgjikialcnc
     live_label: Chrome Web Store
-    featured: true
+    home: 2
     figure:
       value: "12"
       unit: shopping sites
@@ -105,7 +106,7 @@ projects:
     kind: tools
     year: "2026"
     repo: Persian-Journalism-skills-for-AI
-    featured: true
+    home: 5
     figure:
       value: "4"
       unit: of 10 skills released
@@ -121,6 +122,7 @@ projects:
     year: "2026"
     repo: dataviz-asistant
     live: https://alirezach.github.io/dataviz-asistant/
+    home: 4
     figure:
       value: "5"
       unit: chart previews

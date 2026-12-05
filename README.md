@@ -24,7 +24,7 @@ Personal site of Alireza Chamanzar: <https://alirezach.github.io>. Built with [Q
 ## Common changes
 
 - **New role, course or certificate:** add an entry to `data/cv.yml`. The web CV, the PDF and the home page pick it up.
-- **New project:** add an entry to `data/projects.yml`. Set `featured: true` to show it on the home page.
+- **New project:** add an entry to `data/projects.yml`. Give it `home: 3` (its position) to show it on the home page.
 - **New article elsewhere:** add it to `data/writing.yml`.
 - **New English post:** add a folder with an `index.qmd` under `blog/`.
 

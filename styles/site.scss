@@ -336,6 +336,15 @@ footer.footer a {
   margin-bottom: 0.5rem;
 }
 
+/* The chart below the project rows (home page). */
+.work + .feature {
+  margin-top: 2.75rem;
+}
+
+.work + .feature .usd {
+  margin-bottom: 0;
+}
+
 .feature-head {
   margin-bottom: 1.5rem;
 }

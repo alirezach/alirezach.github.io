@@ -3,7 +3,7 @@ site.lua: page components for alirezach.github.io
 
 Pages place an empty div with an "x-" class where a component should go:
 
-    ::: {.x-work show="featured"}
+    ::: {.x-work show="home"}
     :::
 
 The filter replaces it with HTML built from the YAML files in data/ (and, for
@@ -13,7 +13,7 @@ layout lives here, styling in styles/site.scss, behaviour in filters/site.js.
 Components
   x-now          current roles (data/cv.yml, entries that run to "present")
   x-usd          USD to rial chart (data/live.json, written by scripts/refresh-data.ts)
-  x-work         project rows (data/projects.yml); show="featured" or kind="data|analysis|tools"
+  x-work         project rows (data/projects.yml); show="home" or kind="data|analysis|tools"
   x-teaching     courses and workshops (data/cv.yml: training)
   x-writing      articles published elsewhere (data/writing.yml); group="dmag|blog_fa"
   x-cv-head      CV header with contact links and the PDF button
@@ -235,11 +235,11 @@ components['x-usd'] = function()
   local payload = pandoc.json.encode({ monthly = usd.monthly, latest = usd.latest, first = usd.first })
   payload = payload:gsub('</', '<\\/')
 
-  -- heading and links come from the project marked "featured: chart"
+  -- heading and links come from the project marked "home: chart"
   local head = {}
   local data = load_yaml('data/projects.yml')
   for _, p in ipairs(list(data and data.projects)) do
-    if text(p.featured) == 'chart' then
+    if text(p.home) == 'chart' then
       local links = { '<a href="' .. GITHUB .. esc(text(p.repo)) .. '">Code and data</a>' }
       if present(p.live) then
         table.insert(links, 1, '<a href="' .. esc(text(p.live)) .. '">' ..
@@ -309,78 +309,89 @@ components['x-work'] = function(div)
   local live = load_json('data/live.json')
   local show = div.attributes.show
   local kind = div.attributes.kind
-  local out = { '<ul class="work" role="list">' }
-  for _, p in ipairs(list(data.projects)) do
-    local featured = text(p.featured)
-    local keep = true
-    if show == 'featured' then keep = (p.featured == true or featured == 'true') end
+  -- The home page lists the projects that have a position (home: 1, 2, ...),
+  -- in that order. The other pages keep the order of the file.
+  local projects = {}
+  for i, p in ipairs(list(data.projects)) do
+    local position = tonumber(text(p.home))
+    local keep = show ~= 'home' or position ~= nil
     if kind then keep = keep and text(p.kind) == kind end
-    if keep then
-      local repo = text(p.repo)
-      local repo_url = GITHUB .. repo
-      local live_url = present(p.live) and text(p.live) or nil
-      local primary = live_url or repo_url
+    if keep then projects[#projects + 1] = { p = p, position = position or 0, index = i } end
+  end
+  if show == 'home' then
+    table.sort(projects, function(a, b)
+      if a.position ~= b.position then return a.position < b.position end
+      return a.index < b.index
+    end)
+  end
 
-      local meta = { '<span class="work-kind">' .. esc(KIND_LABELS[text(p.kind)] or text(p.kind)) .. '</span>' }
-      for _, s in ipairs(list(p.stack)) do meta[#meta + 1] = '<span>' .. html(s) .. '</span>' end
-      local gh = live and live.github and live.github[repo]
-      if gh and gh.stars and gh.stars >= 5 then
-        meta[#meta + 1] = '<span class="work-stars" title="GitHub stars">' .. commas(gh.stars) .. ' stars</span>'
-      end
+  local out = { '<ul class="work" role="list">' }
+  for _, entry in ipairs(projects) do
+    local p = entry.p
+    local repo = text(p.repo)
+    local repo_url = GITHUB .. repo
+    local live_url = present(p.live) and text(p.live) or nil
+    local primary = live_url or repo_url
 
-      local name = html(p.name)
-      if present(p.name_fa) then
-        name = name .. ' <span class="work-fa" lang="fa" dir="rtl">' .. html(p.name_fa) .. '</span>'
-      end
-      local status = present(p.status) and (' <span class="work-status">' .. html(p.status) .. '</span>') or ''
-
-      local links = {}
-      if live_url then
-        links[#links + 1] = '<a href="' .. esc(live_url) .. '">' ..
-          esc(present(p.live_label) and text(p.live_label) or 'Live site') .. '</a>'
-      end
-      links[#links + 1] = '<a href="' .. esc(repo_url) .. '">Code</a>'
-
-      local value, unit = project_figure(p, live)
-      local figure = '<p class="work-figure"></p>'
-      if value then
-        figure = '<p class="work-figure"><span class="work-num">' .. esc(value) ..
-          '</span> <span class="work-unit">' .. esc(unit) .. '</span></p>'
-      end
-
-      -- optional small bar chart (shares of the largest value)
-      local bars = ''
-      if p.breakdown then
-        local parts, top = {}, 0
-        for _, b in ipairs(list(p.breakdown)) do
-          local n = tonumber(text(b.value)) or 0
-          if live and live.opendata and live.opendata[text(b.key)] then n = live.opendata[text(b.key)] end
-          parts[#parts + 1] = { label = html(b.label), n = n }
-          top = math.max(top, n)
-        end
-        local li = {}
-        for _, b in ipairs(parts) do
-          li[#li + 1] = '<li><span>' .. b.label .. '</span><span class="work-bar" style="--share:' ..
-            string.format('%.1f', top > 0 and b.n / top * 100 or 0) .. '%"></span><span class="work-bar-value">' ..
-            commas(b.n) .. '</span></li>'
-        end
-        bars = '<ul class="work-bars" role="list">' .. table.concat(li, '') .. '</ul>'
-      end
-
-      out[#out + 1] = table.concat({
-        '<li class="work-row" id="work-' .. esc(text(p.id)) .. '" data-kind="' .. esc(text(p.kind)) .. '">',
-        '<span class="work-year">' .. html(p.year) .. '</span>',
-        '<div class="work-body">',
-        '<h3 class="work-name"><a class="work-link" href="' .. esc(primary) .. '">' .. name .. '</a>' .. status .. '</h3>',
-        '<p class="work-summary">' .. html(p.summary) .. '</p>',
-        bars,
-        '<p class="work-meta">' .. table.concat(meta, '') .. '</p>',
-        '</div>',
-        figure,
-        '<p class="work-links">' .. table.concat(links, '') .. '</p>',
-        '</li>',
-      }, '\n')
+    local meta = { '<span class="work-kind">' .. esc(KIND_LABELS[text(p.kind)] or text(p.kind)) .. '</span>' }
+    for _, s in ipairs(list(p.stack)) do meta[#meta + 1] = '<span>' .. html(s) .. '</span>' end
+    local gh = live and live.github and live.github[repo]
+    if gh and gh.stars and gh.stars >= 5 then
+      meta[#meta + 1] = '<span class="work-stars" title="GitHub stars">' .. commas(gh.stars) .. ' stars</span>'
     end
+
+    local name = html(p.name)
+    if present(p.name_fa) then
+      name = name .. ' <span class="work-fa" lang="fa" dir="rtl">' .. html(p.name_fa) .. '</span>'
+    end
+    local status = present(p.status) and (' <span class="work-status">' .. html(p.status) .. '</span>') or ''
+
+    local links = {}
+    if live_url then
+      links[#links + 1] = '<a href="' .. esc(live_url) .. '">' ..
+        esc(present(p.live_label) and text(p.live_label) or 'Live site') .. '</a>'
+    end
+    links[#links + 1] = '<a href="' .. esc(repo_url) .. '">Code</a>'
+
+    local value, unit = project_figure(p, live)
+    local figure = '<p class="work-figure"></p>'
+    if value then
+      figure = '<p class="work-figure"><span class="work-num">' .. esc(value) ..
+        '</span> <span class="work-unit">' .. esc(unit) .. '</span></p>'
+    end
+
+    -- optional small bar chart (shares of the largest value)
+    local bars = ''
+    if p.breakdown then
+      local parts, top = {}, 0
+      for _, b in ipairs(list(p.breakdown)) do
+        local n = tonumber(text(b.value)) or 0
+        if live and live.opendata and live.opendata[text(b.key)] then n = live.opendata[text(b.key)] end
+        parts[#parts + 1] = { label = html(b.label), n = n }
+        top = math.max(top, n)
+      end
+      local li = {}
+      for _, b in ipairs(parts) do
+        li[#li + 1] = '<li><span>' .. b.label .. '</span><span class="work-bar" style="--share:' ..
+          string.format('%.1f', top > 0 and b.n / top * 100 or 0) .. '%"></span><span class="work-bar-value">' ..
+          commas(b.n) .. '</span></li>'
+      end
+      bars = '<ul class="work-bars" role="list">' .. table.concat(li, '') .. '</ul>'
+    end
+
+    out[#out + 1] = table.concat({
+      '<li class="work-row" id="work-' .. esc(text(p.id)) .. '" data-kind="' .. esc(text(p.kind)) .. '">',
+      '<span class="work-year">' .. html(p.year) .. '</span>',
+      '<div class="work-body">',
+      '<h3 class="work-name"><a class="work-link" href="' .. esc(primary) .. '">' .. name .. '</a>' .. status .. '</h3>',
+      '<p class="work-summary">' .. html(p.summary) .. '</p>',
+      bars,
+      '<p class="work-meta">' .. table.concat(meta, '') .. '</p>',
+      '</div>',
+      figure,
+      '<p class="work-links">' .. table.concat(links, '') .. '</p>',
+      '</li>',
+    }, '\n')
   end
   out[#out + 1] = '</ul>'
   return raw_html(out)
