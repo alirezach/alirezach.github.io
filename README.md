@@ -13,7 +13,9 @@ Personal site of Alireza Chamanzar: <https://alirezach.github.io>. Built with [Q
 | `data/live.json` | What changes between builds: the exchange-rate series, GitHub stars, source counts, the list of public repositories and the posts in the Persian blog's feed. Written by `scripts/refresh-data.ts`; do not edit by hand. |
 | `filters/site.lua` | Turns the `x-...` placeholders in the pages into HTML (and LaTeX for the CV PDF). |
 | `filters/site.js` | The chart on the home page, the focus filter on the CV and the email link. |
-| `styles/site.scss`, `styles/site-dark.scss` | Layout and components, light and dark. Colours and font names are in `_brand.yml`. |
+| `filters/pixel.lua`, `filters/pixel.js` | The pixel landscape at the top of the home page (its hill is the exchange-rate series from `data/live.json`) and the pixel portrait. The colours of the drawing are at the top of `pixel.js`. |
+| `styles/site.scss`, `styles/site-dark.scss` | Layout and components, light and dark. The colours are the tokens at the top of `site.scss`; `_brand.yml` and `site-dark.scss` repeat them for Quarto's own parts (navbar, footer, links). |
+| `styles/home.scss` | The header of the home page: landscape, portrait, name and facts. |
 | `styles/quarto-shell.scss` | Adjustments to the page shell that Quarto builds: spacing, title block, post listing. |
 | `fonts/`, `styles/fonts.scss` | The web fonts (Vazirmatn, Roboto Mono) with their licence texts, and the rules that load them. Written by `scripts/fetch-fonts.ts`; do not edit by hand. |
 | `images/profile.jpg` | The original photo. `images/portrait.jpg` (web) and `images/profile-cv.jpg` (PDF sidebar) are crops of it. |

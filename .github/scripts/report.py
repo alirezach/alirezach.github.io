@@ -18,8 +18,8 @@ NL = chr(10)
 ANSI = re.compile(chr(27) + re.escape("[") + "[0-9;]*[A-Za-z]")
 NOTABLE = re.compile("ERROR|WARN|[Ee]rror:|rror running|not found|Undefined|Missing|cannot|Cannot")
 PAGES = ["index.html", "projects.html", "blog.html", "about.html", "cv.html", "404.html", "blog/2024-07-26-welcome/index.html"]
-MARKS = ["hero", "band", "page-head", "work-row", "row", "mirror-row", "now-row", "cv-item", "tl-row", "cv-cert", "chip", "quarto-post", "navbar-logo", "quarto-color-scheme-toggle"]
-STYLE_CHECKS = (("components", ".work-row"), ("cv", ".cv-item"), ("Vazirmatn", "vazirmatn"), ("Roboto Mono", "roboto mono"), ("font import", "fonts.googleapis.com"), ("signal colour", "e39a1d"), ("dark paper", "15202b"))
+MARKS = ["hero", "scene", "hero-facts", "band", "page-head", "work-row", "row", "mirror-row", "now-row", "cv-item", "tl-row", "cv-cert", "chip", "quarto-post", "navbar-logo", "quarto-color-scheme-toggle"]
+STYLE_CHECKS = (("components", ".work-row"), ("cv", ".cv-item"), ("Vazirmatn", "vazirmatn"), ("Roboto Mono", "roboto mono"), ("font import", "fonts.googleapis.com"), ("home", ".scene-frame"), ("signal colour", "e39a1d"), ("dark paper", "1f1f29"))
 # Scripts, styles and fonts a page loads from another site.
 EXTERNAL = re.compile('<(?:script|link)[^>]+(?:src|href)="https?://([^/"]+)', re.I)
 FONT_URL = re.compile(r'url\(["\']?((?:[.][.]/)*fonts/[^"\')]+[.]woff2)')
@@ -92,7 +92,7 @@ def page(name):
     heading = clean(re.search("<h1[^>]*>(.*?)</h1>", html, re.S))
     add("  " + name + ": " + str(len(html)) + " chars | title: " + title + " | h1: " + heading)
     add("    marks: " + marks)
-    add("    placeholders left: " + left + " | site.js: " + yn("site.js" in html) + " | chart: " + yn("data-usd-plot" in html) + " | svg: " + str(html.count("<svg")) + " | img: " + str(html.count("<img")))
+    add("    placeholders left: " + left + " | site.js: " + yn("site.js" in html) + " | pixel.js: " + yn("pixel.js" in html) + " | chart: " + yn("data-usd-plot" in html) + " | svg: " + str(html.count("<svg")) + " | img: " + str(html.count("<img")))
     hosts = sorted(set(host.lower() for host in EXTERNAL.findall(html)) - {OWN_HOST})
     add("    loads from other sites: " + (", ".join(hosts) or "nothing"))
     if name == "index.html":
