@@ -17,13 +17,15 @@ DOCS = ROOT / "docs"
 NL = chr(10)
 ANSI = re.compile(chr(27) + re.escape("[") + "[0-9;]*[A-Za-z]")
 NOTABLE = re.compile("ERROR|WARN|[Ee]rror:|rror running|not found|Undefined|Missing|cannot|Cannot")
-PAGES = ["index.html", "work.html", "blog.html", "about.html", "cv.html", "404.html", "blog/2024-07-26-welcome/index.html"]
+PAGES = ["index.html", "projects.html", "blog.html", "about.html", "cv.html", "404.html", "blog/2024-07-26-welcome/index.html"]
 MARKS = ["hero", "band", "page-head", "work-row", "row", "mirror-row", "now-row", "cv-item", "tl-row", "cv-cert", "chip", "quarto-post", "navbar-logo", "quarto-color-scheme-toggle"]
 STYLE_CHECKS = (("components", ".work-row"), ("cv", ".cv-item"), ("Vazirmatn", "vazirmatn"), ("Roboto Mono", "roboto mono"), ("font import", "fonts.googleapis.com"), ("signal colour", "e39a1d"), ("dark paper", "15202b"))
 # Scripts, styles and fonts a page loads from another site.
 EXTERNAL = re.compile('<(?:script|link)[^>]+(?:src|href)="https?://([^/"]+)', re.I)
 FONT_URL = re.compile(r'url\(["\']?((?:[.][.]/)*fonts/[^"\')]+[.]woff2)')
 OWN_HOST = "alirezach.github.io"
+# name@host.tld; the last part must be letters, so "package@2.11.8" is not one
+MAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:[.][A-Za-z0-9-]+)*[.][A-Za-z]{2,}")
 OWN = {"status.txt", "html.log", "pdf.log", "cv-pdf.txt"}
 out = []
 
@@ -108,6 +110,14 @@ def site():
     add("  docs: " + str(len(files)) + " files | " + " ".join(top)[:500])
     for name in PAGES:
         page(name)
+    # The email address must not be readable in what the site serves as text.
+    found = []
+    for path in files:
+        if "site_libs" not in path.parts and path.suffix.lower() in (".html", ".json", ".xml", ".js", ".css", ".txt"):
+            hits = set(MAIL.findall(path.read_text(encoding="utf-8", errors="replace")))
+            if hits:
+                found.append(str(path.relative_to(DOCS)) + " (" + str(len(hits)) + ")")
+    add("  email addresses readable in the pages: " + (", ".join(found[:12]) or "none"))
 
 
 def styles():
@@ -161,6 +171,7 @@ def pdf():
         gap = NL + NL + "----- page break -----" + NL + NL
         text = gap.join((sheet.extract_text() or "") for sheet in reader.pages)
         text = re.sub("[0-9]{9,}", "[number]", text)
+        text = MAIL.sub("[email]", text)
         (CI / "cv-pdf.txt").write_text(text[:12000] + NL, encoding="utf-8")
         line += " | pages: " + str(len(reader.pages)) + " | text: " + str(len(text)) + " chars, see .ci/cv-pdf.txt"
     except Exception as err:

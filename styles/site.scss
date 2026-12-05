@@ -729,6 +729,12 @@ footer.footer a {
   font-size: 0.9rem;
 }
 
+.row-lang {
+  margin-left: 0.5rem;
+  font: 400 0.76rem/1.7 var(--mono);
+  white-space: nowrap;
+}
+
 .mirror {
   margin-bottom: 1.5rem;
 }
@@ -763,6 +769,18 @@ footer.footer a {
   color: var(--ink-soft);
   line-height: 1.8;
   text-align: right;
+}
+
+/* A row without an English gloss: the Persian title takes the whole width. */
+.mirror-row.is-solo .mirror-fa {
+  grid-column: 2 / -1;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.mirror-row.is-solo:hover .mirror-fa {
+  color: var(--blue);
+  text-decoration: underline;
 }
 
 /* ------------------------------------------------------------ contact -- */

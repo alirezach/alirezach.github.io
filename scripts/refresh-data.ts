@@ -2,8 +2,10 @@
 //
 // Refreshes data/live.json with the numbers on the site that change over time:
 //   - the USD to rial series from alirezach/usd2Rials-tracker (monthly averages)
-//   - star and fork counts of the public repositories
+//   - the public repositories: star and fork counts, and the list behind
+//     "Only on GitHub" on the Projects page
 //   - how many sources each list in awesome-iran-opendata holds
+//   - the posts on the Persian blog, from its feed
 //
 // It must never break a render. Every source is fetched on its own with a
 // timeout; when one fails, the values already in data/live.json are kept.
@@ -22,6 +24,7 @@ const USER = "alirezach";
 const USD_CSV =
   `https://raw.githubusercontent.com/${USER}/usd2Rials-tracker/main/USD2Rials.csv`;
 const REPOS_API = `https://api.github.com/users/${USER}/repos?per_page=100`;
+const BLOG_FEED = `https://${USER}.github.io/persian/index.xml`;
 const OPENDATA_LISTS = [
   "government",
   "international",
@@ -36,11 +39,13 @@ const opendataCsv = (name: string) =>
 async function fetchText(url: string): Promise<string> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const headers: Record<string, string> = { "User-Agent": `${USER}.github.io build` };
+  // A build on GitHub passes a token (see the workflow). With it the API does
+  // not turn the request away when many builds share one address.
+  const token = process.env.GITHUB_TOKEN;
+  if (token && url.startsWith("https://api.github.com/")) headers.Authorization = `Bearer ${token}`;
   try {
-    const res = await fetch(url, {
-      signal: controller.signal,
-      headers: { "User-Agent": `${USER}.github.io build` },
-    });
+    const res = await fetch(url, { signal: controller.signal, headers });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.text();
   } finally {
@@ -222,15 +227,77 @@ function buildUsd(csv: string) {
   };
 }
 
+// Public repositories that are the author's own (no forks): the counts shown
+// next to the projects, and the list for "Only on GitHub", newest first.
 function buildGithub(json: string) {
-  const repos = JSON.parse(json);
-  if (!Array.isArray(repos) || repos.length === 0) throw new Error("no repositories returned");
-  const out: Record<string, { stars: number; forks: number }> = {};
-  for (const r of repos) {
+  const all = JSON.parse(json);
+  if (!Array.isArray(all) || all.length === 0) throw new Error("no repositories returned");
+  const counts: Record<string, { stars: number; forks: number }> = {};
+  const repos: {
+    name: string;
+    description: string;
+    language: string;
+    pushed: string;
+    homepage: string;
+    stars: number;
+  }[] = [];
+  for (const r of all) {
     if (r.fork || r.private) continue;
-    out[r.name] = { stars: r.stargazers_count || 0, forks: r.forks_count || 0 };
+    counts[r.name] = { stars: r.stargazers_count || 0, forks: r.forks_count || 0 };
+    if (r.archived) continue;
+    repos.push({
+      name: String(r.name),
+      description: String(r.description || "").trim(),
+      language: String(r.language || ""),
+      pushed: String(r.pushed_at || "").slice(0, 10),
+      homepage: String(r.homepage || "").trim(),
+      stars: r.stargazers_count || 0,
+    });
   }
-  return out;
+  repos.sort((a, b) => b.pushed.localeCompare(a.pushed) || a.name.localeCompare(b.name));
+  return { counts, repos };
+}
+
+const XML_ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
+
+function xmlText(value: string): string {
+  return value
+    .replace(/^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/, "$1")
+    .replace(/&(#x[0-9a-fA-F]+|#[0-9]+|[a-z]+);/g, (whole, name: string) => {
+      if (name[0] === "#") {
+        const code = name[1] === "x" ? parseInt(name.slice(2), 16) : parseInt(name.slice(1), 10);
+        return Number.isFinite(code) ? String.fromCodePoint(code) : whole;
+      }
+      return XML_ENTITIES[name] ?? whole;
+    })
+    .trim();
+}
+
+// Posts of the Persian blog from its RSS feed: title, address and day.
+function buildBlog(xml: string) {
+  const posts: { title: string; url: string; date: string }[] = [];
+  for (const match of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const pick = (tag: string) => {
+      const found = new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`).exec(match[1]);
+      return found ? xmlText(found[1]) : "";
+    };
+    const title = pick("title");
+    const url = pick("link");
+    const when = Date.parse(pick("pubDate"));
+    if (!title || !/^https?:\/\//.test(url) || Number.isNaN(when)) continue;
+    // A post is dated at midnight where it was written. Four and a half hours
+    // bring that moment back to the same calendar day for Tehran in any year,
+    // and leave a date written in UTC where it is.
+    const day = new Date(when + 4.5 * 36e5);
+    posts.push({
+      title,
+      url,
+      date: `${day.getUTCFullYear()}-${pad(day.getUTCMonth() + 1)}-${pad(day.getUTCDate())}`,
+    });
+  }
+  if (posts.length === 0) throw new Error("no posts in the feed");
+  posts.sort((a, b) => b.date.localeCompare(a.date));
+  return posts;
 }
 
 function countActive(csv: string): number {
@@ -276,8 +343,13 @@ async function main() {
   await step("USD series", async () => {
     live.usd = buildUsd(await fetchText(USD_CSV));
   });
-  await step("GitHub counts", async () => {
-    live.github = buildGithub(await fetchText(REPOS_API));
+  await step("GitHub repositories", async () => {
+    const github = buildGithub(await fetchText(REPOS_API));
+    live.github = github.counts;
+    live.repos = github.repos;
+  });
+  await step("Persian blog posts", async () => {
+    live.blog = buildBlog(await fetchText(BLOG_FEED));
   });
   await step("open data lists", async () => {
     const counts: Record<string, number> = {};
