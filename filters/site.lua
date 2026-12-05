@@ -116,7 +116,22 @@ local function write_inlines(v, format)
 end
 
 local function html(v) return write_inlines(v, 'html') end
-local function tex(v) return write_inlines(v, 'latex') end
+
+-- The CV template sets its text in 8-bit fonts, where these characters come
+-- out as other glyphs unless they are written as LaTeX commands.
+local TEX_SYMBOLS = {
+  ['×'] = '\\texttimes{}',
+  ['·'] = '\\textperiodcentered{}',
+  ['°'] = '\\textdegree{}',
+}
+
+local function tex(v)
+  local out = write_inlines(v, 'latex')
+  for symbol, command in pairs(TEX_SYMBOLS) do
+    out = out:gsub(symbol, command)
+  end
+  return out
+end
 
 -- A YAML value that may be one item or a list -> plain Lua array.
 local function list(v)
@@ -572,10 +587,47 @@ local function events_latex(items)
         details = tex(e.details)
       end
     end
-    out[#out + 1] = '\\cvevent{' .. tex(e.dates) .. '}{' .. tex(e.role) .. '}{' ..
-      table.concat(where, ' \\newline ') .. '}{' .. details .. '}'
+    local rest = '{' .. tex(e.role) .. '}{' .. table.concat(where, ' \\newline ') .. '}{' .. details .. '}'
+    if present(e.dates) then
+      out[#out + 1] = '\\cvevent{' .. tex(e.dates) .. '}' .. rest
+    else
+      -- no date: the template's entry without the date box
+      out[#out + 1] = '\\cvproj' .. rest
+    end
   end
   return pandoc.RawBlock('latex', table.concat(out, '\n\n\n'))
+end
+
+-- In the PDF a section heading must not be the last thing on a page. Before
+-- each heading this checks the room left and starts a new page when there is
+-- less than 5.5 cm (what \Needspace from the LaTeX needspace package does).
+local KEEP_WITH_NEXT = '\\par\\penalty-100\\ifdim\\dimexpr\\pagegoal-\\pagetotal\\relax<5.5cm\\vfil\\break\\fi'
+
+-- A heading is still a Header here, or already the \cvsection command when
+-- the template's own filter has run first.
+local function is_section_heading(block)
+  if block.t == 'Header' then return true end
+  if (block.t == 'Plain' or block.t == 'Para') and #block.content > 0 then
+    local first = block.content[1]
+    return first.t == 'RawInline' and first.text:match('^\\cvsection') ~= nil
+  end
+  return false
+end
+
+local function keep_headings_with_next(doc)
+  return doc:walk({
+    Blocks = function(blocks)
+      local out, changed = pandoc.Blocks({}), false
+      for _, block in ipairs(blocks) do
+        if is_section_heading(block) then
+          out:insert(pandoc.RawBlock('latex', KEEP_WITH_NEXT))
+          changed = true
+        end
+        out:insert(block)
+      end
+      if changed then return out end
+    end,
+  })
 end
 
 components['x-cv-events'] = function(div)
@@ -677,6 +729,7 @@ function Pandoc(doc)
       doc.meta.sidebar = cv.sidebar
       doc.meta['cv-updated'] = cv.updated
     end
+    doc = keep_headings_with_next(doc)
   end
 
   if used and IS_HTML and quarto and quarto.doc and quarto.doc.add_html_dependency then

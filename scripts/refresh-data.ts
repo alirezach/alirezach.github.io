@@ -109,6 +109,45 @@ function parseGregorian(value: string): [number, number, number] | null {
   return [y, m, d];
 }
 
+// "1405/09/11" -> [year, month, day] in the Persian calendar
+function parseJalali(value: string): [number, number, number] | null {
+  const p = value.trim().split("/").map(Number);
+  if (p.length !== 3) return null;
+  const [y, m, d] = p;
+  if (!(y >= 1300 && y <= 1500 && m >= 1 && m <= 12 && d >= 1 && d <= 31)) return null;
+  return [y, m, d];
+}
+
+// Persian calendar date -> Gregorian, with the 33-year leap cycle. It agrees
+// with the official calendar for every day the archive covers.
+function jalaliToGregorian(jy: number, jm: number, jd: number): [number, number, number] {
+  jy += 1595;
+  let days = -355668 + 365 * jy + Math.floor(jy / 33) * 8 + Math.floor(((jy % 33) + 3) / 4) +
+    jd + (jm < 7 ? (jm - 1) * 31 : (jm - 7) * 30 + 186);
+  let gy = 400 * Math.floor(days / 146097);
+  days %= 146097;
+  if (days > 36524) {
+    days -= 1;
+    gy += 100 * Math.floor(days / 36524);
+    days %= 36524;
+    if (days >= 365) days += 1;
+  }
+  gy += 4 * Math.floor(days / 1461);
+  days %= 1461;
+  if (days > 365) {
+    gy += Math.floor((days - 1) / 365);
+    days = (days - 1) % 365;
+  }
+  const leap = (gy % 4 === 0 && gy % 100 !== 0) || gy % 400 === 0;
+  const lengths = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  let gm = 0;
+  let gd = days + 1;
+  while (gm < 11 && gd > lengths[gm]) gd -= lengths[gm++];
+  return [gy, gm + 1, gd];
+}
+
+const dayNumber = (d: [number, number, number]) => Date.UTC(d[0], d[1] - 1, d[2]) / 864e5;
+
 const pad = (n: number) => String(n).padStart(2, "0");
 
 function buildUsd(csv: string) {
@@ -123,19 +162,39 @@ function buildUsd(csv: string) {
   type Day = { t: number; date: string; date_fa: string; value: number };
   const days: Day[] = [];
   const sources = new Set<string>();
+  let shifted = 0;
+  let firstShifted = "";
   for (const r of rows.slice(1)) {
-    const g = parseGregorian(r[iGr] || "");
+    let g = parseGregorian(r[iGr] || "");
     const value = Number(String(r[iVal] || "").replace(/[, ]/g, ""));
     if (!g || !(value > 0)) continue;
+    const dateFa = iPr >= 0 ? (r[iPr] || "").trim() : "";
+    // The tracker copies the Persian date from its source and works out the
+    // Gregorian one. Rows added since May 2026 carry a Gregorian date one day
+    // early; those take the date their Persian date stands for.
+    const j = parseJalali(dateFa);
+    if (j) {
+      const fromJalali = jalaliToGregorian(j[0], j[1], j[2]);
+      if (dayNumber(fromJalali) - dayNumber(g) === 1) {
+        g = fromJalali;
+        shifted += 1;
+        if (!firstShifted) firstShifted = dateFa;
+      }
+    }
     days.push({
       t: g[0] * 10000 + g[1] * 100 + g[2],
       date: `${g[0]}-${pad(g[1])}-${pad(g[2])}`,
-      date_fa: iPr >= 0 ? (r[iPr] || "").trim() : "",
+      date_fa: dateFa,
       value,
     });
     if (iSrc >= 0 && r[iSrc]) sources.add(r[iSrc].trim());
   }
   if (days.length < 1000) throw new Error(`only ${days.length} usable rows`);
+  if (shifted > 0) {
+    console.log(
+      `live data: ${shifted} USD rows dated from their Persian date, from ${firstShifted} on (Gregorian column one day early)`,
+    );
+  }
   days.sort((a, b) => a.t - b.t);
 
   // Monthly averages keyed by YYYYMM.
