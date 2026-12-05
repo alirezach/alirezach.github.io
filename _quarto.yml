@@ -10,6 +10,9 @@ project:
   resources:
     - images/portrait.jpg
     - images/favicon.svg
+    # Web fonts and their licence texts, served by the site itself.
+    - "fonts/*.woff2"
+    - "fonts/*.txt"
 
 execute:
   freeze: auto
@@ -56,17 +59,12 @@ filters:
 
 format:
   html:
-    # Colours and fonts: _brand.yml. Layout and components: styles/site.scss.
-    # Fixes for Quarto's own page shell: styles/quarto-shell.scss.
+    # Colours and font names: _brand.yml. Font files: styles/fonts.scss.
+    # Layout and components: styles/site.scss. Fixes for Quarto's own page
+    # shell: styles/quarto-shell.scss.
     theme:
-      light: [default, styles/site.scss, styles/quarto-shell.scss]
-      dark: [default, styles/site.scss, styles/quarto-shell.scss, styles/site-dark.scss]
-    # Loads the web fonts in both colour modes.
-    include-in-header:
-      - text: |
-          <link rel="preconnect" href="https://fonts.googleapis.com">
-          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap">
+      light: [default, styles/fonts.scss, styles/site.scss, styles/quarto-shell.scss]
+      dark: [default, styles/fonts.scss, styles/site.scss, styles/quarto-shell.scss, styles/site-dark.scss]
     respect-user-color-scheme: true
     toc: false
     link-external-icon: false

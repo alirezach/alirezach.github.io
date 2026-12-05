@@ -20,6 +20,10 @@ NOTABLE = re.compile("ERROR|WARN|[Ee]rror:|rror running|not found|Undefined|Miss
 PAGES = ["index.html", "work.html", "blog.html", "about.html", "cv.html", "404.html", "blog/2024-07-26-welcome/index.html"]
 MARKS = ["hero", "band", "page-head", "work-row", "row", "mirror-row", "now-row", "cv-item", "tl-row", "cv-cert", "chip", "quarto-post", "navbar-logo", "quarto-color-scheme-toggle"]
 STYLE_CHECKS = (("components", ".work-row"), ("cv", ".cv-item"), ("Vazirmatn", "vazirmatn"), ("Roboto Mono", "roboto mono"), ("font import", "fonts.googleapis.com"), ("signal colour", "e39a1d"), ("dark paper", "15202b"))
+# Scripts, styles and fonts a page loads from another site.
+EXTERNAL = re.compile('<(?:script|link)[^>]+(?:src|href)="https?://([^/"]+)', re.I)
+FONT_URL = re.compile(r'url\(["\']?([.][.]/[.][.]/fonts/[^"\')]+)')
+OWN_HOST = "alirezach.github.io"
 OWN = {"status.txt", "html.log", "pdf.log", "cv-pdf.txt"}
 out = []
 
@@ -87,6 +91,8 @@ def page(name):
     add("  " + name + ": " + str(len(html)) + " chars | title: " + title + " | h1: " + heading)
     add("    marks: " + marks)
     add("    placeholders left: " + left + " | site.js: " + yn("site.js" in html) + " | chart: " + yn("data-usd-plot" in html) + " | svg: " + str(html.count("<svg")) + " | img: " + str(html.count("<img")))
+    hosts = sorted(set(host.lower() for host in EXTERNAL.findall(html)) - {OWN_HOST})
+    add("    loads from other sites: " + (", ".join(hosts) or "nothing"))
     if name == "index.html":
         nav = [clean(match) for match in re.finditer('<a class="nav-link[^>]*>(.*?)</a>', html, re.S)]
         add("    nav: " + " / ".join(item for item in nav if item != "-")[:240])
@@ -110,8 +116,26 @@ def styles():
     if not sheets:
         add("  no theme CSS in docs/site_libs/bootstrap")
     for sheet in sheets:
-        css = sheet.read_text(encoding="utf-8", errors="replace").lower()
-        add("  " + sheet.name + ": " + str(len(css)) + " chars | " + " ".join(label + "=" + yn(needle in css) for label, needle in STYLE_CHECKS))
+        raw = sheet.read_text(encoding="utf-8", errors="replace")
+        css = raw.lower()
+        line = "  " + sheet.name + ": " + str(len(css)) + " chars | " + " ".join(label + "=" + yn(needle in css) for label, needle in STYLE_CHECKS)
+        wanted = sorted(set(FONT_URL.findall(raw)))
+        if wanted or "@font-face" in css:
+            missing = [url for url in wanted if not (sheet.parent / url).exists()]
+            line += " | own font files: " + str(len(wanted)) + ", missing: " + (", ".join(missing) or "none")
+        add(line)
+
+
+def fonts():
+    add("  fetch step: " + os.environ.get("FONTS_OUTCOME", "?"))
+    for line in read_log("/tmp/fonts.log")[-14:]:
+        add("    " + line[:200])
+    source = ROOT / "styles" / "fonts.scss"
+    text = source.read_text(encoding="utf-8", errors="replace") if source.exists() else ""
+    add("  styles/fonts.scss: " + str(text.count("@font-face")) + " font faces | Google import: " + yn("fonts.googleapis.com" in text))
+    for label, folder in (("fonts", ROOT / "fonts"), ("docs/fonts", DOCS / "fonts")):
+        files = sorted(item for item in folder.iterdir() if item.is_file()) if folder.is_dir() else []
+        add("  " + label + ": " + (", ".join(item.name + " " + str(item.stat().st_size) for item in files) or "no files"))
 
 
 def pdf():
@@ -198,7 +222,7 @@ def main():
     for line in notes.read_text(encoding="utf-8").splitlines() if notes.exists() else ["no notes"]:
         add("  " + line)
     add()
-    for title, step in (("site", site), ("styles", styles), ("cv pdf", pdf), ("data", live), ("logs", logs)):
+    for title, step in (("site", site), ("styles", styles), ("fonts", fonts), ("cv pdf", pdf), ("data", live), ("logs", logs)):
         add(title + ":")
         try:
             step()

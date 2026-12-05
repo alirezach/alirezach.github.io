@@ -13,7 +13,9 @@ Personal site of Alireza Chamanzar: <https://alirezach.github.io>. Built with [Q
 | `data/live.json` | Numbers that change (exchange-rate series, GitHub stars, source counts). Written by `scripts/refresh-data.ts`; do not edit by hand. |
 | `filters/site.lua` | Turns the `x-...` placeholders in the pages into HTML (and LaTeX for the CV PDF). |
 | `filters/site.js` | The chart on the home page and the focus filter on the CV. |
-| `styles/site.scss`, `styles/site-dark.scss` | Layout and components, light and dark. Colours and fonts are in `_brand.yml`. |
+| `styles/site.scss`, `styles/site-dark.scss` | Layout and components, light and dark. Colours and font names are in `_brand.yml`. |
+| `styles/quarto-shell.scss` | Adjustments to the page shell that Quarto builds: spacing, title block, post listing. |
+| `fonts/`, `styles/fonts.scss` | The web fonts (Vazirmatn, Roboto Mono) with their licence texts, and the rules that load them. Written by `scripts/fetch-fonts.ts`; do not edit by hand. |
 | `images/profile.jpg` | The original photo. `images/portrait.jpg` (web) and `images/profile-cv.jpg` (PDF sidebar) are crops of it. |
 | `_extensions/schochastics/modern2-cv` | LaTeX template of the PDF CV. |
 | `blog/` | English posts. |
@@ -40,6 +42,16 @@ The render starts with `scripts/refresh-data.ts`, which updates `data/live.json`
 REFRESH_DATA=1 quarto render
 ```
 
+## Fonts
+
+The pages load Vazirmatn and Roboto Mono from `fonts/` on this site, so a visit makes no request to a font service. To pick up a newer version of the fonts, run this from the project folder and render again:
+
+```sh
+quarto run scripts/fetch-fonts.ts
+```
+
+Both fonts are published under the SIL Open Font License. The licence texts are in `fonts/` and are published with the site.
+
 ## The CV in two formats
 
 `cv.qmd` renders twice: as a web page with a focus filter (`cv.html#teaching`, `#analysis`, `#publishing`, `#research` link straight to a filtered view) and as a PDF with the modern2-cv template. Both read `data/cv.yml`, so they cannot drift apart. The phone number is marked `web: false` and appears only in the PDF.
@@ -48,4 +60,4 @@ REFRESH_DATA=1 quarto render
 
 `.github/workflows/render.yml` renders the site on GitHub and commits `docs/` to the branch it ran on, with a short report in `.ci/status.txt`. Start it by hand from the Actions tab. It also runs on pushes to the `redesign-2026` branch, and never on pushes to `gh-pages`, so rendering locally and pushing `docs/` keeps working as before.
 
-Before the render, `.github/scripts/prepare.py` creates the two portrait crops if they are missing.
+Before the render, `.github/scripts/prepare.py` creates the two portrait crops if they are missing, and the workflow downloads the web fonts if `fonts/` is empty.

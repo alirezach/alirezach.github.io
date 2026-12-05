@@ -1,4 +1,4 @@
-# Brand definition shared by the English site and the Persian blog.
+# Brand definition of this site: colours and font names.
 # Colors match the CV palette (main: 1B3C73, accent: 40679E).
 meta:
   name: Alireza Chamanzar
@@ -27,16 +27,13 @@ color:
   dark: paper-dark
 
 typography:
+  # The font files are in fonts/ and styles/fonts.scss loads them. "system"
+  # keeps Quarto from adding a font service of its own to every page.
   fonts:
     - family: Vazirmatn
-      source: google
-      weight: [400, 500, 600, 700]
-    - family: Roboto
-      source: google
-      weight: [400, 500, 700]
+      source: system
     - family: Roboto Mono
-      source: google
-      weight: [400, 500, 700]
+      source: system
 
   base:
     family: Vazirmatn

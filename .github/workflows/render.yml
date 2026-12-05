@@ -34,7 +34,7 @@ jobs:
           version: 1.10.19
           tinytex: true
 
-      # Portrait crops, a portable CV template, stale files: see the script.
+      # Portrait crops, a portable CV template, leftover files: see the script.
       - name: Prepare
         run: |
           if python3 -m venv /tmp/venv && /tmp/venv/bin/pip install --quiet pillow pypdf; then
@@ -45,6 +45,18 @@ jobs:
           fi
           git fetch --quiet --depth=1 origin gh-pages:refs/remotes/origin/gh-pages || true
           "$(cat /tmp/python-path)" .github/scripts/prepare.py || true
+
+      # The site serves its own web fonts. They are downloaded once, here, and
+      # then stay in the repository (fonts/ and styles/fonts.scss).
+      - name: Fetch the web fonts if they are missing
+        id: fonts
+        continue-on-error: true
+        run: |
+          if grep -q "@font-face" styles/fonts.scss 2>/dev/null && ls fonts/*.woff2 >/dev/null 2>&1; then
+            echo "fonts: already in the repository" | tee /tmp/fonts.log
+          else
+            quarto run scripts/fetch-fonts.ts 2>&1 | tee /tmp/fonts.log
+          fi
 
       - name: Render the site
         id: html
@@ -87,6 +99,7 @@ jobs:
       - name: Report and commit
         if: always()
         env:
+          FONTS_OUTCOME: ${{ steps.fonts.outcome }}
           HTML_OUTCOME: ${{ steps.html.outcome }}
           HTML_RETRY_OUTCOME: ${{ steps.html2.outcome }}
           PDF_OUTCOME: ${{ steps.pdf.outcome }}
@@ -95,7 +108,7 @@ jobs:
           "$(cat /tmp/python-path 2>/dev/null || echo python3)" .github/scripts/report.py || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for path in docs .ci images/portrait.jpg images/profile-cv.jpg data/live.json _extensions/schochastics/modern2-cv/template.tex; do
+          for path in docs .ci fonts styles/fonts.scss images/portrait.jpg images/profile-cv.jpg data/live.json _extensions/schochastics/modern2-cv/template.tex; do
             if [ -e "$path" ]; then git add -A "$path"; fi
           done
           if git diff --cached --quiet; then
