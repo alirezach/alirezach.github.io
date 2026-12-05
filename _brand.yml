@@ -10,6 +10,7 @@ color:
   palette:
     main: "#1B3C73"
     accent: "#40679E"
+    signal: "#E39A1D"     # data highlight: chart end point, active marks
     # Neutrals tuned for each mode
     ink: "#1F2A3D"        # dark blue-gray text on light background
     paper: "#FFFFFF"      # light mode background
@@ -29,13 +30,13 @@ typography:
   fonts:
     - family: Vazirmatn
       source: google
-      weight: [400, 700]
+      weight: [400, 500, 600, 700]
     - family: Roboto
       source: google
       weight: [400, 500, 700]
     - family: Roboto Mono
       source: google
-      weight: [400, 700]
+      weight: [400, 500, 700]
 
   base:
     family: Vazirmatn

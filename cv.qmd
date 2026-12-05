@@ -1,241 +1,78 @@
 ---
-title: Alireza Chamanzar CV
-format:
-  modern2-cv-pdf: default
+title: "CV"
+description: "Curriculum vitae of Alireza Chamanzar: data analyst, data and AI instructor, social policy researcher."
 author: Alireza Chamanzar
-cvfont: Roboto #texlive fonts like raleway,fetamont,gillius,comfortaa
-cvcolor: 
-  main: 1B3C73
-  accent: 40679E
-include-in-header: cv-updated-date.tex
 jobtitle: Data Analyst | Data and AI Instructor | Social Policy Researcher
-sidebar:
-  image: images/profile.jpg
-  bullets:
-    - Tehran
-    - Completed Military Service
-  sections:
-    - name: Contact
-      items:
-        - icon: phone
-          text: "09303302400"
-        - icon: envelope
-          text: alirezach70@Gmail.com
-          href: mailto:alirezach70@gmail.com
-        - icon: linkedin
-          text: AlirezaChamanzar
-          href: https://www.linkedin.com/in/alirezachamanzar
-        - icon: home
-          text: Alirezach.Github.io/persian
-          href: https://alirezach.github.io/persian
-        - icon: github
-          text: Alirezach
-          href: https://github.com/alirezach
-    - name: Skills
-      items:
-        - text: Data Analysis
-          exp: 
-            num: 0.9
-        - text: Statistical Analysis & Survey Data
-          exp: 
-            num: 0.85
-        - text: Data Visualization
-          exp: 
-            num: 0.9
-        - text: Data Storytelling
-          exp: 
-            num: 0.85
-        - text: Data Cleaning & Validation
-          exp: 
-            num: 0.9
-        - text: Data Extraction (PDF & Web)
-          exp: 
-            num: 0.8
-        - text: Data Management & Quality
-          exp: 
-            num: 0.85
-        - text: Dashboard Development & Reporting
-          exp: 
-            num: 0.8
-        - text: R (tidyverse, data.table)
-          exp: 
-            num: 0.9
-        - text: SQL
-          exp: 
-            num: 0.8
-        - text: Python (pandas)
-          exp: 
-            num: 0.6
-        - text: Microsoft Excel (Power Query, PivotTables)
-          exp: 
-            num: 0.9
-        - text: Power BI
-          exp: 
-            num: 0.8
-        - text: Questionnaire Design
-          exp: 
-            num: 0.75
-        - text: Poverty & Welfare Analysis
-          exp: 
-            num: 0.85
-        - text: Market Analysis
-          exp: 
-            num: 0.75
-        - text: Training & Capacity Building
-          exp: 
-            num: 0.9
-        - text: Git
-          exp: 
-            num: 0.7
-    - name: Tools
-      items:
-        - RStudio
-        - VS Code
-        - Gephi
-        - Microsoft Excel
-        - microsoft PowerPoint
-        - Git/Github
-        - AI tools
-    - name: Soft skills
-      items:
-        - Critical Thinking
-        - Problem Solving
-        - Team Working
-        - Communication
-        - Negotiation
-        - Adaptability
-    - name: Language
-      items:
-        - English (fluent)
-        - Persian (native)
-        - French (learning)
-execute: 
-  echo: false
+# All entries, skills and contact details live in this file. The page below
+# only decides the order of the sections.
+cv-data: data/cv.yml
+format:
+  html:
+    page-layout: custom
+    title-block-style: none
+    toc: false
+    anchor-sections: false
+    shift-heading-level-by: 1
+    format-links: false
+  modern2-cv-pdf:
+    cvfont: roboto # texlive fonts like raleway, fetamont, gillius, comfortaa
+    cvcolor:
+      main: 1B3C73
+      accent: 40679E
+    cvweb: alirezach.github.io/cv
 ---
 
-```{r}
-#| label: cvevents
-cvevents <- function(tbl, when, what, where, descr) {
+::::::: {.cv .wrap}
 
-    command_start <- "\\cvevent"
-    tbl[[where]] <- gsub("\n", " \\\\newline ", tbl[[where]])
-    # Multi-line descriptions become LaTeX itemize lists; single lines stay inline
-    is_list <- grepl("\n", tbl[[descr]])
-    tbl[[descr]] <- ifelse(
-        is_list,
-        paste0(
-            "\\begin{itemize}[itemsep=1pt, parsep=0pt, topsep=2pt, leftmargin=1.2em]\n",
-            gsub("\n", "\n  \\\\item ", paste0("\\item ", tbl[[descr]])),
-            "\n\\end{itemize}"
-        ),
-        tbl[[descr]]
-    )
-    res <- paste0(
-        command_start, "{", tbl[[when]], "}",
-        "{", tbl[[what]], "}",
-        "{", tbl[[where]], "}",
-        "{", tbl[[descr]], "}"
-        )
+::: {.x-cv-head}
+:::
 
-    cat(res, sep = "\n\n\n")
-}
+::: {.x-cv-focus}
+:::
 
-cvproj <- function(tbl,what,role,items){
-    command_start <- "\\cvproj"
-    res <- paste0(
-        command_start, "{", tbl[[what]], "}",
-        "{", tbl[[role]], "}",
-        "{", sapply(tbl[[items]], function(x)paste0(x,collapse = ", ")), "}"
-    )
-
-    cat(res, sep = "\n\n\n")
-}
-```
+:::::: {.cv-grid}
+::::: {.cv-main}
 
 # Summary
 
 Data analyst and social policy researcher working with quantitative data on welfare, poverty, markets and public services in Iran since 2018. I collect, clean, validate and analyse datasets from surveys, administrative records and national statistics, and turn them into dashboards, reports and data stories for decision-makers. This includes leading a data literacy course for NGOs and organising a project-based workshop on Household Income and Expenditure Survey data. Skilled in R (tidyverse, data.table), Python, SQL and advanced Excel, with dashboards in R or with other tools. I hold an MA in Social Policy from Allameh Tabataba'i University and teach data literacy, data management and applied AI to analysts, journalists and organisational staff. Fluent in Persian and English.
 
+::: {.x-cv-timeline}
+:::
+
 # Experience
 
-```{r}
-#| label: experience
-#| output: asis
-tibble::tribble(
-    ~role, ~company, ~dates, ~details,
-    "Data Analyst", "Stats Minute", "Oct 2024~", "Support public-interest data projects on household welfare and poverty using national datasets such as HIES.\nReproducible cleaning pipelines in R, Python and SQL.\nRun descriptive and inferential statistical analyses and produce estimates using predefined models.\nApply data quality checks (completeness, consistency, duplicates, outliers) and document data workflows.",
-    "Instructor", "D-learn School", "Oct 2024~", "Design and deliver project-based courses on Excel, data management, data visualisation and workplace AI for analysts, journalists and administrative staff.\nDevelop curricula, exercise banks and teaching guides tailored to organisational needs.\nLead instructor of \"Data Literacy for Non-profit Organisations\" with the Moin Charity Institute (Dec 2024): designed and taught the full 12-hour programme on data literacy, data collection and management, Excel analysis and AI for NGO staff.\nLead organiser and facilitator of a one-day HIES-based data analysis workshop with the Iranian Sociological Association, University of Tehran (Dec 2025).\nAuthored the online course \"Data Processing with data.table in R\" (5 hours).\nDelivered webinars on data extraction from PDFs and websites (Jan 2025) and on moving from social science to data analysis (Jul 2024); guest trainer at the Lifeweb and Tabnak Data Journalism School (2024).",
-    "Editorial", "d-mag.ir", "Oct 2024~", "",
-    "Executive Team Member and Secretary", "d-award.ir", "Oct 2024~", "The \"D-Award\" is the first award in Iran dedicated to data analysis and storytelling within the public sphere for Persian-language works. Established to encourage data analysts, researchers, and journalists, the prize aims to enhance the quality of analytical content in the public sphere by promoting compelling and methodical analyses.",
-    "Data Analyst", "Department of Sales and Marketing\nAshkan tejarat Aram", "2023-2024", "Analysed sales, pricing and market data to identify trends, seasonality and growth opportunities.\nCleaned and consolidated sales datasets from multiple sources; produced recurring reports and visual summaries for management.\nDelivered data-driven recommendations to sales and marketing teams.",
-    "Founder and Editor in chief", "Engare.net (Online Magazine)", "2016~", "Founded and run a social science magazine with 30K+ social media followers.\nEdit and publish data-driven articles on welfare, inequality and social policy based on national and international statistics (SCI, ILO, World Bank).",
-    "chief technology officer", "Bina co", "2012 - 2016", "I oversaw the integration of hardware and software for surveillance and alarm systems and conducted market research to expand services and products.",
-    "Expert Technician", "Department of Network and Security\nBina co", "2010-2012", "My expertise involved software and hardware tasks, as well as configuring network infrastructure and software systems."
-) |>
-    cvevents(when = "dates", what = "role", where = "company", descr = "details")
-```
+::: {.x-cv-events section="experience"}
+:::
 
 # Education
 
-```{r}
-#| label: Education
-#| output: asis
-tibble::tribble(
-    ~role, ~institution, ~dates, ~details,
-    "Master of Social policy", "Faculty of Social Sciences\n Allameh Tabataba’i University", "2020 - 2024", "",
-    "Bachelore of Social Science", "Faculty of Social Sciences\n Allameh Tabataba’i University", "2016-2020", ""
-) |>
-    cvevents(when = "dates", what = "role", where = "institution", descr = "details")
-```
+::: {.x-cv-events section="education"}
+:::
 
 # Certification
 
-\begin{itemize}
-  \item Google Data Analytics Professional | Coursera | April 2024 | \href{https://coursera.org/account/accomplishments/verify/RBA8YAMZQR4D}{link}
-  \item Google Business Intelligence Specialization | Coursera | May 2024
-  \item Practical Statistics for Data Analysis | Maktabkhoone | December 2023 | \href{https://maktabkhooneh.org/certificates/MK-830QQM}{link}
-  \item Advanced Data Visualization | Maktabkhoone | December 2023 | \href{https://maktabkhooneh.org/certificates/MK-8APQL1}{link}
-  \item Introduction to Data Analysis with R | Maktabkhoone | December 2023 | \href{https://maktabkhooneh.org/certificates/MK-UU2RUZ}{link}
-  \item Story telling with data \& data Journalism | D-learn | June 2021 | \href{https://d-learn.ir/?cert_hash=8241398f60973c19}{link}
-  \item Visualization with Excel | D-learn | August 2022 | \href{https://d-learn.ir/?cert_hash=8241398f60973c17}{link}
-\end{itemize}
+::: {.x-cv-certs}
+:::
 
 # Training and Workshops
 
-```{r}
-#| label: training
-#| output: asis
-tibble::tribble(
-    ~role, ~institution, ~dates, ~details,
-    "Lead instructor, \"Data Literacy for Non-profit Organisations\" (4 sessions x 3 hours, online)", "Dlearn in partnership with Dr.Mojtaba Moin Charity Institute", "Dec 2024", "Data literacy and data-driven culture, data collection and data management, analysis and reporting in Excel, and AI for daily NGO work; preceded by a free data literacy webinar for civil society. Recordings released free to NGOs in October 2025.",
-    "Lead organiser and facilitator, \"Data Analysis and its Applications in Social Sciences\"", "Iranian Sociological Association (Social Policy Group) and University of Tehran Faculty of Social Sciences", "Dec 2025", "",
-    "Webinar, \"Extracting Data from PDFs, Images and Websites without Programming\"", "D-Award 2025, with ATU Sociology Association", "Jan 2025", "",
-    "Webinar, \"From Social Sciences to Data Analysis\"", "Dlearn", "Jul 2024", "",
-    "Online course author, \"Data Processing with data.table in R\" (5 hours)", "Dlearn", "", "",
-    "Data journalism training", "Lifeweb and Tabnak Data Journalism School", "2024", ""
-) |>
-    cvevents(when = "dates", what = "role", where = "institution", descr = "details")
-```
+::: {.x-cv-events section="training"}
+:::
 
 # Writing and Publications
 
-I write and publish articles on data analysis on my \href{https://alirezach.github.io/persian/}{blog}.
+I write and publish articles on data analysis on my [blog](https://alirezach.github.io/persian/).
 
-```{r}
-#| label: writing
-#| output: asis
-tibble::tribble(
-    ~role, ~institution, ~dates, ~details,
-    "Policy and administrative reports on cooperative development", "MENTA\nIran Cooperative Innovation and Development Center(MCLS)", "2020", "",
-    "Evaluation of the performance of NGOs during the 2019 Nowruz floods", "Social Security Organization Research Institute", "2019", "",
-    "Measuring and monitoring customer satisfaction and rights compliance in the Social Security Organization", "Social Security Organization Research Institute", "2018", "",
-    "The lack of social policy discourse in universities", "Social Symposium\nScientific Association's union of social sciences", "2018", ""
-) |>
-    cvevents(when = "dates", what = "role", where = "institution", descr = "details")
-```
+::: {.x-cv-events section="publications"}
+:::
 
-```{=html}
-<!-- # Awards
-- First place in the best social article | Titer12 (National festival), Ministry of Health, Treatment and Medical Education and Ministry of Science, Research and Technology, 2024
--->
-```
+:::::
+::::: {.cv-aside}
+
+::: {.x-cv-aside}
+:::
+
+:::::
+::::::
+:::::::

@@ -1,9 +1,48 @@
 ---
 title: "About"
+description: "About Alireza Chamanzar, data analyst and social policy researcher in Tehran."
+page-layout: custom
+title-block-style: none
+toc: false
+anchor-sections: false
 ---
 
-About this site
+::: {.page-head .wrap}
+# About
 
-```{r}
-1 + 1
-```
+I'm a data analyst and social policy researcher in Tehran. Since 2018 I have worked with data on welfare, poverty, markets and public services in Iran.
+:::
+
+::: {.band .wrap}
+## What I do
+
+At Stats Minute I work on public-interest data projects about household welfare and poverty, using national datasets such as the Household Income and Expenditure Survey (HIES): cleaning and validating the data, running the analysis and documenting how it was done.
+
+At [D-learn School](https://d-learn.ir) I design and teach project-based courses on Excel, data management, data visualisation and AI at work, for analysts, journalists, NGO staff and administrative teams.
+
+I am on the editorial team of [D-mag](https://d-mag.ir) and on the executive team of the [D-Award](https://d-award.ir), a prize for Persian-language data analysis and data storytelling in the public sphere.
+:::
+
+::: {.band .wrap}
+## Background
+
+I founded [Engare](https://engare.net), an online social science magazine, in 2016 and still edit it. I studied at Allameh Tabataba'i University: a BA in Social Science, then an MA in Social Policy. Before that I spent six years working on network security and surveillance systems at Bina Co.
+:::
+
+::: {.band .wrap}
+## Tools
+
+Mostly R (tidyverse, data.table), SQL and Excel with Power Query, plus Python (pandas). Quarto and Power BI for dashboards and reports.
+:::
+
+::: {.band .wrap}
+## This site
+
+Built with [Quarto](https://quarto.org) and hosted on GitHub Pages. The [source](https://github.com/alirezach/alirezach.github.io) is public. Text is set in Vazirmatn so that Persian and English share one typeface. The exchange-rate chart on the home page is redrawn from my open dataset each time the site is built.
+:::
+
+::: {.band .wrap}
+## Contact
+
+Email is the best way to reach me: [alirezach70@gmail.com](mailto:alirezach70@gmail.com). I am also on [GitHub](https://github.com/alirezach), [LinkedIn](https://www.linkedin.com/in/alirezachamanzar), [Mastodon](https://masto.ai/@alirezach) and [X](https://x.com/alirezach). The full record is in the [CV](cv.qmd).
+:::

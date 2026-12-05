@@ -1,26 +1,89 @@
 ---
-title: "Data Analytics by R and else"
-page-layout: full
+title: "Data analyst and social policy researcher"
+description: "Alireza Chamanzar works with household surveys and public statistics on welfare and poverty in Iran, publishes open datasets and tools, and teaches data literacy."
+page-layout: custom
+title-block-style: none
+toc: false
+anchor-sections: false
 ---
 
-:::::: columns
-::: {.column width="40%"}
-![](images/home.jpeg)
+::::: {.hero .wrap}
+:::: {.hero-text}
+# Data analyst and social policy researcher in Tehran.
+
+::: {.hero-lede}
+I'm Alireza Chamanzar. I work with household surveys and public statistics on welfare and poverty in Iran, publish open datasets and tools that make that data easier to find and check, and teach data literacy to NGOs, journalists and analysts.
 :::
 
-:::: {.column width="60%"}
-# Welcome
-
-Hello! I'm Alireza Chamanzar, a passionate Data Analytics and AI enthusiast with a keen interest in unraveling the complexities of social policy and societal inequality.
-
-Professionally, I thrive in the dynamic fields of Data Analytics and Business Intelligence. My journey has equipped me with a robust skill set, including expertise in R (my programming language of choice), SQL, and a solid grounding in Python. My love for data doesn't stop there; I am also highly proficient in Microsoft Excel and Google Sheets, and I have hands-on experience with powerful visualization tools like Tableau and Power BI.
-
-Curiosity drives me to continuously explore new ways to harness the power of data to create meaningful insights and solutions. Whether I'm diving deep into datasets, developing innovative AI models, or crafting visual stories with data, I am always excited about the next challenge and the potential impact my work can have on making the world a fairer place.
-
-Currently In Social policy field, I'm immersed in academic studies focused on poverty and education, while simultaneously dedicating my research to understanding and addressing inequality in society.
-
-::: social-links
-[![GitHub](images/github.webp){width="32" height="32"}](https://github.com/alirezach) [![LinkedIn](images/linkedin.webp){width="32" height="32"}](https://linkedin.com/in/alirezachamanzar) [![Mastodon](images/mastodon.png){width="32" height="32"}](https://masto.ai/@alirezach) [![X](images/x.webp){width="32" height="32"}](https://x.com/alirezach) [![Email](images/mail.webp){width="32" height="32"}](mailto:alirezach70@gmail.com) [![Blog](images/blog.png){width="32" height="32"}](/blog) [![Persian Blog](images/blog.png){width="32" height="32"}](/persian)
+::: {.hero-actions}
+[Selected work](#selected-work){.btn-solid} [CV](cv.qmd){.btn-line} [alirezach70@gmail.com](mailto:alirezach70@gmail.com){.btn-text}
 :::
 ::::
-::::::
+
+:::: {.hero-photo}
+![](images/portrait.jpg){fig-alt="Portrait of Alireza Chamanzar" width="704" height="880"}
+::::
+:::::
+
+::: {.band .wrap}
+## Selected work
+
+::: {.x-usd}
+:::
+
+::: {.x-work show="featured"}
+:::
+
+::: {.more}
+[All work](work.qmd)
+:::
+:::
+
+::: {.band .wrap}
+## Teaching
+
+::: {.lead-note}
+Project-based courses and workshops on data literacy, Excel, data management and AI at work, for NGOs, journalists and analysts. Most of them run at [D-learn School](https://d-learn.ir).
+:::
+
+::: {.x-teaching}
+:::
+:::
+
+::: {.band .wrap}
+## Writing
+
+::: {.lead-note}
+Most of my writing is in Persian: analysis for [D-mag](https://d-mag.ir/pauthor/alirezach/), notes on my [Persian blog](https://alirezach.github.io/persian/), and editing at [Engare](https://engare.net), the social science magazine I founded.
+:::
+
+::: {.x-writing group="dmag"}
+:::
+
+::: {.more}
+[All writing](blog.qmd)
+:::
+:::
+
+::: {.band .wrap}
+## Currently
+
+::: {.x-now}
+:::
+
+::: {.more}
+[Full CV](cv.qmd) · [About me](about.qmd)
+:::
+:::
+
+::: {.band .wrap}
+## Contact
+
+::: {.contact-mail}
+[alirezach70@gmail.com](mailto:alirezach70@gmail.com)
+:::
+
+::: {.contact-links}
+[GitHub](https://github.com/alirezach) [LinkedIn](https://www.linkedin.com/in/alirezachamanzar) [Mastodon](https://masto.ai/@alirezach){rel="me"} [X](https://x.com/alirezach)
+:::
+:::

@@ -1,13 +1,54 @@
 ---
-title: "My journey to data analytic"
+title: "Writing"
+description: "Notes and articles by Alireza Chamanzar, in English and Persian."
+page-layout: custom
+title-block-style: none
+toc: false
+anchor-sections: false
 listing:
+  id: posts
   contents: blog
   sort: "date desc"
   type: default
-  categories: true
+  fields: [date, title, description]
+  categories: false
   sort-ui: false
   filter-ui: false
-  feed: 
+  feed:
     categories: ["all"]
-page-layout: full
 ---
+
+::: {.page-head .wrap}
+# Writing
+
+Notes in English are listed first. Most of what I write is in Persian, for D-mag and on my Persian blog.
+:::
+
+::: {.band .wrap}
+## In English
+
+::: {#posts}
+:::
+:::
+
+::: {.band .wrap}
+## For D-mag
+
+::: {.x-writing group="dmag"}
+:::
+
+::: {.more}
+[All my articles at D-mag](https://d-mag.ir/pauthor/alirezach/)
+:::
+:::
+
+::: {.band .wrap}
+## Persian blog
+
+::: {.x-writing group="blog_fa"}
+:::
+
+::: {.more}
+[Open the Persian blog](https://alirezach.github.io/persian/)
+:::
+:::

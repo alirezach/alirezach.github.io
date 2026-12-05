@@ -1,0 +1,376 @@
+# CV data. One source for three places:
+#   - the web CV          (cv.html)
+#   - the PDF CV          (cv.pdf, modern2-cv template)
+#   - the "Currently" and "Teaching" lists on the home page
+# Edit here, then run `quarto render`.
+#
+# Notes
+#   - Text is read as Markdown, so [links](https://example.com) work.
+#   - Wrap text that contains ": " in quotes, or use a ">-" block as below.
+#   - tags drive the focus filter on the web CV:
+#       analysis | teaching | publishing | research | tech
+#   - from / to ("YYYY-MM" or "present") position the bar on the web timeline.
+#   - web: false keeps an item out of the web page (it stays in the PDF).
+#   - training: "sort" orders the list on the home page (newest first); the CV
+#     keeps the order written here. "short" and "kind" are the home page labels.
+
+updated: 5 December 2026
+
+sidebar:
+  image: images/profile-cv.jpg   # PDF sidebar photo (square)
+  bullets:
+    - Tehran
+    - Completed Military Service
+  sections:
+    - name: Contact
+      items:
+        - icon: phone
+          text: "09303302400"
+          web: false
+        - icon: envelope
+          text: alirezach70@gmail.com
+          href: mailto:alirezach70@gmail.com
+        - icon: linkedin
+          text: AlirezaChamanzar
+          href: https://www.linkedin.com/in/alirezachamanzar
+        - icon: home
+          text: alirezach.github.io
+          href: https://alirezach.github.io
+        - icon: github
+          text: alirezach
+          href: https://github.com/alirezach
+    - name: Skills
+      items:
+        - text: Data Analysis
+          group: Analysis
+          exp:
+            num: 0.9
+        - text: Statistical Analysis & Survey Data
+          group: Analysis
+          exp:
+            num: 0.85
+        - text: Data Visualization
+          group: Communication
+          exp:
+            num: 0.9
+        - text: Data Storytelling
+          group: Communication
+          exp:
+            num: 0.85
+        - text: Data Cleaning & Validation
+          group: Analysis
+          exp:
+            num: 0.9
+        - text: Data Extraction (PDF & Web)
+          group: Analysis
+          exp:
+            num: 0.8
+        - text: Data Management & Quality
+          group: Analysis
+          exp:
+            num: 0.85
+        - text: Dashboard Development & Reporting
+          group: Communication
+          exp:
+            num: 0.8
+        - text: R (tidyverse, data.table)
+          group: Languages and tools
+          exp:
+            num: 0.9
+        - text: SQL
+          group: Languages and tools
+          exp:
+            num: 0.8
+        - text: Python (pandas)
+          group: Languages and tools
+          exp:
+            num: 0.6
+        - text: Microsoft Excel (Power Query, PivotTables)
+          group: Languages and tools
+          exp:
+            num: 0.9
+        - text: Power BI
+          group: Languages and tools
+          exp:
+            num: 0.8
+        - text: Questionnaire Design
+          group: Analysis
+          exp:
+            num: 0.75
+        - text: Poverty & Welfare Analysis
+          group: Analysis
+          exp:
+            num: 0.85
+        - text: Market Analysis
+          group: Analysis
+          exp:
+            num: 0.75
+        - text: Training & Capacity Building
+          group: Communication
+          exp:
+            num: 0.9
+        - text: Git
+          group: Languages and tools
+          exp:
+            num: 0.7
+    - name: Tools
+      items:
+        - RStudio
+        - VS Code
+        - Gephi
+        - Microsoft Excel
+        - Microsoft PowerPoint
+        - Git/GitHub
+        - AI tools
+    - name: Soft skills
+      items:
+        - Critical Thinking
+        - Problem Solving
+        - Teamwork
+        - Communication
+        - Negotiation
+        - Adaptability
+    - name: Language
+      items:
+        - English (fluent)
+        - Persian (native)
+        - French (learning)
+
+experience:
+  - role: Data Analyst
+    org: Stats Minute
+    dates: Oct 2024 – present
+    from: "2024-10"
+    to: present
+    tags: [analysis]
+    details:
+      - Support public-interest data projects on household welfare and poverty using national datasets such as HIES.
+      - Build reproducible cleaning pipelines in R, Python and SQL.
+      - Run descriptive and inferential statistical analyses and produce estimates using predefined models.
+      - Apply data quality checks (completeness, consistency, duplicates, outliers) and document data workflows.
+
+  - role: Instructor
+    org: D-learn School
+    url: https://d-learn.ir
+    dates: Oct 2024 – present
+    from: "2024-10"
+    to: present
+    tags: [teaching]
+    details:
+      - Design and deliver project-based courses on Excel, data management, data visualisation and workplace AI for analysts, journalists and administrative staff.
+      - Develop curricula, exercise banks and teaching guides tailored to organisational needs.
+      - >-
+        Lead instructor of "Data Literacy for Non-profit Organisations" with the Moin Charity Institute
+        (Dec 2024): designed and taught the full 12-hour programme on data literacy, data collection and
+        management, Excel analysis and AI for NGO staff.
+      - Lead organiser and facilitator of a one-day HIES-based data analysis workshop with the Iranian Sociological Association, University of Tehran (Dec 2025).
+      - Authored the online course "Data Processing with data.table in R" (5 hours).
+      - >-
+        Delivered webinars on data extraction from PDFs and websites (Jan 2025) and on moving from social
+        science to data analysis (Jul 2024); guest trainer at the Lifeweb and Tabnak Data Journalism School (2024).
+
+  - role: Editorial team member
+    org: d-mag.ir
+    url: https://d-mag.ir
+    dates: Oct 2024 – present
+    from: "2024-10"
+    to: present
+    tags: [publishing]
+
+  - role: Executive Team Member and Secretary
+    org: d-award.ir
+    url: https://d-award.ir
+    dates: Oct 2024 – present
+    from: "2024-10"
+    to: present
+    tags: [publishing]
+    details: >-
+      The "D-Award" is the first award in Iran dedicated to data analysis and storytelling within the
+      public sphere for Persian-language works. Established to encourage data analysts, researchers,
+      and journalists, the prize aims to enhance the quality of analytical content in the public sphere
+      by promoting compelling and methodical analyses.
+
+  - role: Data Analyst
+    org:
+      - Department of Sales and Marketing
+      - Ashkan Tejarat Aram
+    dates: 2023 – 2024
+    from: "2023-01"
+    to: "2024-09"
+    tags: [analysis]
+    details:
+      - Analysed sales, pricing and market data to identify trends, seasonality and growth opportunities.
+      - Cleaned and consolidated sales datasets from multiple sources; produced recurring reports and visual summaries for management.
+      - Delivered data-driven recommendations to sales and marketing teams.
+
+  - role: Founder and Editor-in-Chief
+    org: Engare.net (online magazine)
+    url: https://engare.net
+    dates: 2016 – present
+    from: "2016-01"
+    to: present
+    tags: [publishing]
+    details:
+      - Founded and run a social science magazine with 30K+ social media followers.
+      - Edit and publish data-driven articles on welfare, inequality and social policy based on national and international statistics (SCI, ILO, World Bank).
+
+  - role: Chief Technology Officer
+    org: Bina Co.
+    dates: 2012 – 2016
+    from: "2012-01"
+    to: "2016-01"
+    tags: [tech]
+    details: >-
+      I oversaw the integration of hardware and software for surveillance and alarm systems and
+      conducted market research to expand services and products.
+
+  - role: Expert Technician
+    org:
+      - Department of Network and Security
+      - Bina Co.
+    dates: 2010 – 2012
+    from: "2010-01"
+    to: "2012-01"
+    tags: [tech]
+    details: >-
+      My expertise involved software and hardware tasks, as well as configuring network
+      infrastructure and software systems.
+
+education:
+  - role: Master of Social Policy
+    org:
+      - Faculty of Social Sciences
+      - Allameh Tabataba'i University
+    dates: 2020 – 2024
+    from: "2020-09"
+    to: "2024-09"
+    tags: [study]
+
+  - role: Bachelor of Social Science
+    org:
+      - Faculty of Social Sciences
+      - Allameh Tabataba'i University
+    dates: 2016 – 2020
+    from: "2016-09"
+    to: "2020-09"
+    tags: [study]
+
+certifications:
+  - name: Google Data Analytics Professional
+    issuer: Coursera
+    date: April 2024
+    url: https://coursera.org/account/accomplishments/verify/RBA8YAMZQR4D
+  - name: Google Business Intelligence Specialization
+    issuer: Coursera
+    date: May 2024
+  - name: Practical Statistics for Data Analysis
+    issuer: Maktabkhooneh
+    date: December 2023
+    url: https://maktabkhooneh.org/certificates/MK-830QQM
+  - name: Advanced Data Visualization
+    issuer: Maktabkhooneh
+    date: December 2023
+    url: https://maktabkhooneh.org/certificates/MK-8APQL1
+  - name: Introduction to Data Analysis with R
+    issuer: Maktabkhooneh
+    date: December 2023
+    url: https://maktabkhooneh.org/certificates/MK-UU2RUZ
+  - name: Visualization with Excel
+    issuer: D-learn
+    date: August 2022
+    url: https://d-learn.ir/?cert_hash=8241398f60973c17
+  - name: Storytelling with Data and Data Journalism
+    issuer: D-learn
+    date: June 2021
+    url: https://d-learn.ir/?cert_hash=8241398f60973c19
+
+training:
+  - role: >-
+      Lead instructor, "Data Literacy for Non-profit Organisations" (4 sessions × 3 hours, online)
+    short: Data Literacy for Non-profit Organisations
+    kind: Course, 12 hours
+    org: D-learn in partnership with Dr. Mojtaba Moin Charity Institute
+    dates: Dec 2024
+    sort: "2024-12"
+    url: https://d-learn.ir/dl4npo/
+    tags: [teaching]
+    details: >-
+      Data literacy and data-driven culture, data collection and data management, analysis and
+      reporting in Excel, and AI for daily NGO work; preceded by a free data literacy webinar for
+      civil society. Recordings released free to NGOs in October 2025.
+
+  - role: >-
+      Lead organiser and facilitator, "Data Analysis and its Applications in Social Sciences"
+    short: Data Analysis and its Applications in Social Sciences
+    kind: Workshop, 1 day
+    org: Iranian Sociological Association (Social Policy Group) and University of Tehran Faculty of Social Sciences
+    dates: Dec 2025
+    sort: "2025-12"
+    url: https://d-learn.ir/da4ss/
+    tags: [teaching]
+
+  - role: >-
+      Webinar, "Extracting Data from PDFs, Images and Websites without Programming"
+    short: Extracting Data from PDFs, Images and Websites without Programming
+    kind: Webinar
+    org: D-Award 2025, with ATU Sociology Association
+    dates: Jan 2025
+    sort: "2025-01"
+    url: https://d-learn.ir/denp/
+    tags: [teaching]
+
+  - role: >-
+      Webinar, "From Social Sciences to Data Analysis"
+    short: From Social Sciences to Data Analysis
+    kind: Webinar
+    org: D-learn
+    dates: Jul 2024
+    sort: "2024-07"
+    url: https://d-learn.ir/data-analyst-career-for-social-scientists/
+    tags: [teaching]
+
+  - role: >-
+      Online course author, "Data Processing with data.table in R" (5 hours)
+    short: Data Processing with data.table in R
+    kind: Online course, 5 hours
+    org: D-learn
+    dates: ""
+    dates_web: On demand
+    sort: "2024-00"
+    url: https://d-learn.ir/courses/datatable
+    tags: [teaching]
+
+  - role: Data journalism training
+    short: Data journalism training
+    kind: Guest trainer
+    org: Lifeweb and Tabnak Data Journalism School
+    dates: "2024"
+    sort: "2024-01"
+    tags: [teaching]
+
+publications:
+  - role: Policy and administrative reports on cooperative development
+    org:
+      - MENTA
+      - Iran Cooperative Innovation and Development Center (MCLS)
+    dates: "2020"
+    tags: [research]
+  - role: Evaluation of the performance of NGOs during the 2019 Nowruz floods
+    org: Social Security Organization Research Institute
+    dates: "2019"
+    tags: [research]
+  - role: Measuring and monitoring customer satisfaction and rights compliance in the Social Security Organization
+    org: Social Security Organization Research Institute
+    dates: "2018"
+    tags: [research]
+  - role: The lack of social policy discourse in universities
+    org:
+      - Social Symposium
+      - Scientific Association's union of social sciences
+    dates: "2018"
+    tags: [research]
+
+# Not shown yet. Move under a key the pages read to publish it.
+# awards:
+#   - First place in the best social article | Titer12 (National festival), Ministry of Health,
+#     Treatment and Medical Education and Ministry of Science, Research and Technology, 2024

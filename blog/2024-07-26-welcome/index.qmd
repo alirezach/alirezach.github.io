@@ -1,11 +1,11 @@
 ---
-title: "Welcome To My Blog"
-description: "blog post description (appears underneath the title in smaller text) which is included on the listing page"
+title: "Welcome to my blog"
+description: "The first post: a short hello from a blog built with R and Quarto."
 author: "Alireza Chamanzar"
 date: "2024-07-26"
 categories: [news]
 ---
 
-This is the first and offcourse automate post in a My R+Quarto blog. Welcome!
+This is the first (and, of course, automated) post on my R and Quarto blog. Welcome!
 
 ![](thumbnail.jpg)

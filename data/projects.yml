@@ -1,0 +1,155 @@
+# Projects shown on the home page (featured: true) and on work.html (all of them).
+# Order here is the order on the page.
+#
+#   kind    data | analysis | tools        (drives the filter buttons)
+#   repo    GitHub repository name; star counts are read from data/live.json
+#   live    public URL of the running thing, if there is one
+#   figure  one number worth showing next to the project; "auto" values are
+#           replaced with fresh numbers from data/live.json when they exist
+#   status  optional short note, e.g. "In progress"
+
+projects:
+  - id: opendata
+    name: Awesome Iran Open Data
+    kind: data
+    year: 2024 –
+    repo: awesome-iran-opendata
+    featured: true
+    figure:
+      value: "112"
+      unit: sources listed
+      auto: opendata-sources
+    stack: [CSV, Python, GitHub Actions]
+    # Small bar chart under the summary. Counts are refreshed from the
+    # repository when the site is built; these are the fallback values.
+    breakdown:
+      - {key: government, label: Government, value: 65}
+      - {key: international, label: International, value: 21}
+      - {key: independent, label: Independent, value: 10}
+      - {key: platforms, label: Platforms, value: 9}
+      - {key: research, label: Research, value: 7}
+    summary: >-
+      A Persian-language catalogue of places to find data on Iran: government bodies, research
+      centres, international organisations, independent projects and data platforms. Built for
+      journalists and researchers.
+
+  - id: usd
+    name: USD to rial archive
+    kind: data
+    year: 2025 –
+    repo: usd2Rials-tracker
+    live: https://d-learn.ir/p/usd-price/
+    live_label: Download page
+    featured: chart
+    figure:
+      value: "13,153"
+      unit: daily rates
+      auto: usd-rows
+    stack: [Python, GitHub Actions]
+    summary: >-
+      The free-market US dollar rate in Iran for every recorded day since 29 September 1981, in
+      rials. A scheduled job adds the latest rate each day and publishes the series as CSV and JSON.
+
+  - id: glossary
+    name: Glossary of Design
+    name_fa: واژه‌نامهٔ طراحی
+    kind: tools
+    year: "2026"
+    repo: glossary-of-design
+    live: https://alirezach.github.io/glossary-of-design/
+    featured: true
+    figure:
+      value: "531"
+      unit: visual styles
+    stack: [HTML, CSS, JavaScript]
+    summary: >-
+      A Persian-first visual directory for writing image and video prompts: 531 visual styles with
+      sample images and English prompt keywords, plus 247 design terms explained in Persian.
+
+  - id: health-atlas
+    name: Iran Health Accessibility Atlas
+    kind: analysis
+    year: "2026"
+    repo: iran-health-atlas
+    live: https://alirezach.github.io/iran-health-atlas/
+    featured: true
+    status: In progress
+    figure:
+      value: 1 km
+      unit: grid cells
+    stack: [R, targets, Quarto]
+    summary: >-
+      A reproducible R pipeline and Quarto dashboard that estimates the drive time from every
+      populated 1 km cell in Iran to the nearest hospital, using OpenStreetMap roads, WorldPop
+      population and geoBoundaries. National results are not published yet.
+
+  - id: truecost
+    name: TrueCost
+    kind: tools
+    year: "2026"
+    repo: TrueCost
+    live: https://chromewebstore.google.com/detail/true-cost/icophkfcgelocckeklfbopgjikialcnc
+    live_label: Chrome Web Store
+    featured: true
+    figure:
+      value: "12"
+      unit: shopping sites
+    stack: [JavaScript, Chrome extension]
+    summary: >-
+      A Chrome extension that shows prices on Iranian shopping sites as hours, days or months of
+      work at your own wage. At the 1405 minimum wage, 800,000 tomans is about ten and a half
+      hours of work.
+
+  - id: persian-skills
+    name: Persian journalism skills for AI
+    kind: tools
+    year: "2026"
+    repo: Persian-Journalism-skills-for-AI
+    featured: true
+    figure:
+      value: "4"
+      unit: of 10 skills released
+    stack: [Markdown, Python]
+    summary: >-
+      Reusable instruction sets that teach AI assistants to edit Persian text, translate
+      humanities writing, check sources and facts, and work with data. Four of the ten planned
+      skills are out as experimental releases.
+
+  - id: dataviz-assistant
+    name: DataViz Assistant
+    kind: tools
+    year: "2026"
+    repo: dataviz-asistant
+    live: https://alirezach.github.io/dataviz-asistant/
+    figure:
+      value: "5"
+      unit: chart previews
+    stack: [React, TypeScript]
+    summary: >-
+      A browser tool for building colour palettes for charts and maps. It simulates four types of
+      colour-vision deficiency and previews each palette on five chart types.
+
+  - id: google-removals
+    name: Google removal requests dashboard
+    kind: analysis
+    year: "2024"
+    repo: Google-Dashboards
+    live: https://alirezach.github.io/Google-Dashboards/
+    stack: [R, Quarto]
+    summary: >-
+      A Quarto dashboard in R on government requests to remove content from Google products, by
+      country, product and reason, with the data available to download.
+
+  - id: website-monitor
+    name: Statistics website monitor
+    kind: data
+    year: "2025"
+    repo: website-monitor
+    live: https://alirezach.github.io/website-monitor/
+    figure:
+      value: "8"
+      unit: sites watched
+    stack: [JavaScript]
+    summary: >-
+      A status page that checks, from a server outside Iran, whether eight Iranian government
+      statistics websites can be reached.

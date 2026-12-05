@@ -1,0 +1,34 @@
+# Writing published elsewhere, listed on the home page and on blog.html.
+# title_fa is the original title, title_en a plain English gloss.
+
+dmag:
+  - title_fa: مدرسه غیردولتی گران‌تر از حقوق یک سال کارگر
+    title_en: A private school that costs more than a worker's yearly pay
+    date: Sep 2026
+    url: https://d-mag.ir/p25282/
+  - title_fa: ضرورت انتشار داده‌های عمومی در ایران
+    title_en: The case for publishing public data in Iran
+    date: Dec 2025
+    url: https://d-mag.ir/p23157/
+  - title_fa: مشروح نشست «داده عمومی، کالای عمومی، خیر عمومی»
+    title_en: "Panel report: public data as a public good"
+    date: Feb 2025
+    url: https://d-mag.ir/p21275/
+
+blog_fa:
+  - title_fa: هوش مصنوعی؛ خیر یا شر؟
+    title_en: "Artificial intelligence: good or evil?"
+    date: Oct 2024
+    url: https://alirezach.github.io/persian/posts/2024-10-09-ai-good-or-evil/
+  - title_fa: استخراج داده‌های جداول از PDF بدون برنامه‌نویسی
+    title_en: Extracting tables from PDFs without code
+    date: Oct 2024
+    url: https://alirezach.github.io/persian/posts/2024-10-05-extract-table-from-pdf/
+  - title_fa: المپیک زیر ذره‌بین
+    title_en: The Olympics under a magnifying glass
+    date: Sep 2024
+    url: https://alirezach.github.io/persian/posts/2024-08-05-Olympic-history/
+  - title_fa: فقر، کلان داده و حریم خصوصی
+    title_en: Poverty, big data and privacy
+    date: Aug 2024
+    url: https://alirezach.github.io/persian/posts/2024-08-03-bigdata-privacy-poverty/
