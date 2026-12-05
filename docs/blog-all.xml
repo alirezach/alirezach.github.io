@@ -5,16 +5,11 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/" 
       version="2.0">
 <channel>
-<title>Alireza Chamanzar</title>
+<title>Data Analytics by R and else</title>
 <link>https://alirezach.github.io/blog.html#category=all</link>
 <atom:link href="https://alirezach.github.io/blog-all.xml" rel="self" type="application/rss+xml"/>
-<description>Notes and articles by Alireza Chamanzar, in English and Persian.</description>
-<image>
-<url>https://alirezach.github.io/images/portrait.jpg</url>
-<title>Alireza Chamanzar</title>
-<link>https://alirezach.github.io/blog.html#category=all</link>
-</image>
+<description>A passionate Data Analytics and AI enthusiast</description>
 <generator>quarto-1.10.19</generator>
-<lastBuildDate>Sat, 05 Dec 2026 02:05:10 GMT</lastBuildDate>
+<lastBuildDate>Sat, 24 Oct 2026 16:32:53 GMT</lastBuildDate>
 </channel>
 </rss>

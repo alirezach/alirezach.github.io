@@ -1,14 +1,71 @@
-== quarto render --to html: 13 lines, last 13 kept
+== quarto render --to html: 37 lines, last 37 kept
 Running script 'scripts/refresh-data.ts'
 live data: 148 USD rows dated from their Persian date, from 1405/02/31 on (Gregorian column one day early)
 live data: USD series refreshed
 live data: GitHub counts refreshed
 live data: open data lists refreshed
 [1/7] 404.qmd
-[2/7] about.qmd
-[3/7] blog.qmd
-[4/7] blog/2024-07-26-welcome/index.qmd
-[5/7] cv.qmd
-[6/7] index.qmd
-[7/7] work.qmd
-Output created: docs/index.html
+ERROR: NotFound: No such file or directory (os error 2): lstat '/home/runner/work/fonts/roboto-mono-latin-ext.woff2'
+Stack trace:
+    at Object.lstatSync (ext:deno_fs/30_fs.js:422:3)
+    at copyTo (file:///opt/quarto/bin/quarto.js:77487:24)
+    at doCopy (file:///opt/quarto/bin/quarto.js:77528:5)
+    at copyFileIfNewer (file:///opt/quarto/bin/quarto.js:77545:5)
+    at copyDependencyFile (file:///opt/quarto/bin/quarto.js:128165:3)
+    at copyFile3 (file:///opt/quarto/bin/quarto.js:128078:7)
+    at file:///opt/quarto/bin/quarto.js:128156:50
+    at Array.forEach (<anonymous>)
+    at processHtmlDependencies (file:///opt/quarto/bin/quarto.js:128156:28)
+    at readAndInjectDependencies (file:///opt/quarto/bin/quarto.js:127981:23)
+    at file:///opt/quarto/bin/quarto.js:130099:27
+    at withTiming (file:///opt/quarto/bin/quarto.js:15986:21)
+    at htmlDependenciesPostProcesor (file:///opt/quarto/bin/quarto.js:130097:14)
+    at file:///opt/quarto/bin/quarto.js:131472:31
+    at async withTimingAsync (file:///opt/quarto/bin/quarto.js:15995:21)
+    at async runHtmlPostprocessors (file:///opt/quarto/bin/quarto.js:131465:5)
+    at async Object.complete (file:///opt/quarto/bin/quarto.js:131240:37)
+    at async Object.onPostProcess (file:///opt/quarto/bin/quarto.js:137299:28)
+    at async renderFileInternal (file:///opt/quarto/bin/quarto.js:137283:3)
+    at async renderFiles (file:///opt/quarto/bin/quarto.js:136987:9)
+    at async renderProject (file:///opt/quarto/bin/quarto.js:137571:23)
+    at async _Command.actionHandler (file:///opt/quarto/bin/quarto.js:142901:24)
+    at async _Command.execute (file:///opt/quarto/bin/quarto.js:102249:7)
+    at async _Command.parseCommand (file:///opt/quarto/bin/quarto.js:102126:14)
+    at async quarto4 (file:///opt/quarto/bin/quarto.js:188304:5)
+    at async file:///opt/quarto/bin/quarto.js:188333:5
+    at async file:///opt/quarto/bin/quarto.js:188187:14
+    at async mainRunner (file:///opt/quarto/bin/quarto.js:188189:5)
+    at async file:///opt/quarto/bin/quarto.js:188326:3
+== retry without the data refresh: 32 lines, last 32 kept
+[1/7] 404.qmd
+ERROR: NotFound: No such file or directory (os error 2): lstat '/home/runner/work/fonts/roboto-mono-latin-ext.woff2'
+Stack trace:
+    at Object.lstatSync (ext:deno_fs/30_fs.js:422:3)
+    at copyTo (file:///opt/quarto/bin/quarto.js:77487:24)
+    at doCopy (file:///opt/quarto/bin/quarto.js:77528:5)
+    at copyFileIfNewer (file:///opt/quarto/bin/quarto.js:77545:5)
+    at copyDependencyFile (file:///opt/quarto/bin/quarto.js:128165:3)
+    at copyFile3 (file:///opt/quarto/bin/quarto.js:128078:7)
+    at file:///opt/quarto/bin/quarto.js:128156:50
+    at Array.forEach (<anonymous>)
+    at processHtmlDependencies (file:///opt/quarto/bin/quarto.js:128156:28)
+    at readAndInjectDependencies (file:///opt/quarto/bin/quarto.js:127981:23)
+    at file:///opt/quarto/bin/quarto.js:130099:27
+    at withTiming (file:///opt/quarto/bin/quarto.js:15986:21)
+    at htmlDependenciesPostProcesor (file:///opt/quarto/bin/quarto.js:130097:14)
+    at file:///opt/quarto/bin/quarto.js:131472:31
+    at async withTimingAsync (file:///opt/quarto/bin/quarto.js:15995:21)
+    at async runHtmlPostprocessors (file:///opt/quarto/bin/quarto.js:131465:5)
+    at async Object.complete (file:///opt/quarto/bin/quarto.js:131240:37)
+    at async Object.onPostProcess (file:///opt/quarto/bin/quarto.js:137299:28)
+    at async renderFileInternal (file:///opt/quarto/bin/quarto.js:137283:3)
+    at async renderFiles (file:///opt/quarto/bin/quarto.js:136987:9)
+    at async renderProject (file:///opt/quarto/bin/quarto.js:137571:23)
+    at async _Command.actionHandler (file:///opt/quarto/bin/quarto.js:142901:24)
+    at async _Command.execute (file:///opt/quarto/bin/quarto.js:102249:7)
+    at async _Command.parseCommand (file:///opt/quarto/bin/quarto.js:102126:14)
+    at async quarto4 (file:///opt/quarto/bin/quarto.js:188304:5)
+    at async file:///opt/quarto/bin/quarto.js:188333:5
+    at async file:///opt/quarto/bin/quarto.js:188187:14
+    at async mainRunner (file:///opt/quarto/bin/quarto.js:188189:5)
+    at async file:///opt/quarto/bin/quarto.js:188326:3
