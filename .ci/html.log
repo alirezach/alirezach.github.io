@@ -1,5 +1,6 @@
-== quarto render --to html: 12 lines, last 12 kept
+== quarto render --to html: 13 lines, last 13 kept
 Running script 'scripts/refresh-data.ts'
+live data: 148 USD rows dated from their Persian date, from 1405/02/31 on (Gregorian column one day early)
 live data: USD series refreshed
 live data: GitHub counts refreshed
 live data: open data lists refreshed

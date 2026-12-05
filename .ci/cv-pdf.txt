@@ -141,15 +141,15 @@ Certification
 • Introduction to Data Analysis with R | Maktabkhooneh | December 2023 | link
 • Visualization with Excel | D-learn | August 2022 | link
 • Storytelling with Data and Data Journalism | D-learn | June 2021 | link
-Training and Workshops
 Updated: 5 December 2026 Web version: alirezach.github.io/cv 2
 
 ----- page break -----
 
 Caret-right Persian (native)
 Caret-right French (learning)
+Training and Workshops
 Lead instructor, “Data Literacy for Non-profit Or-
-ganisations” (4 sessions Œ 3 hours, online)
+ganisations” (4 sessions × 3 hours, online)
 Dec 2024
 D-learn in partnership with Dr. Mojtaba Moin Charity
 Institute

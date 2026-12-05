@@ -1,7 +1,7 @@
 workflow: v2
-commit: af9ffeb66623a953847bc864bfbe3a7d3a031f98
-run: 47457293538, attempt 1, push on redesign-2026
-when: 2026-12-05 00:52 UTC
+commit: 034ce22ee5607115702810a843b9a5ca15e96aae
+run: 47465315745, attempt 1, push on redesign-2026
+when: 2026-12-05 02:06 UTC
 quarto: 1.10.19
 html: success | retry without the data refresh: skipped
 pdf: success
@@ -45,13 +45,13 @@ styles:
   bootstrap-icons.css: 99464 chars | components=no cv=no Vazirmatn=no Roboto Mono=no font import=no signal colour=no dark paper=no
 
 cv pdf:
-  docs/cv.pdf: 219492 bytes | new | pages: 3 | text: 7404 chars, see .ci/cv-pdf.txt
+  docs/cv.pdf: 219998 bytes | new | pages: 3 | text: 7404 chars, see .ci/cv-pdf.txt
 
 data:
   data/live.json: 8969 bytes
-    {usd: {rows: 13153, first: {3 keys}, latest: {3 keys}, previous: {3 keys}, sources: [2 items, first ["bourseview"], last ["tgju"]], monthly: [544 items, first [[198109, 270]], last [[202612, 2969000]]]}, github: {9router-wp-connector: {2 keys}, alirezach.github.io: {2 keys}, awesome-iran-opendata: {2 keys}, bio-link-middle-server: {2 keys}, bio-link-wp-plugin: {2 keys}, cf-chat-app: {2 keys}, dataviz-asistant: {2 keys}, glossary-of-design: {2 keys}, Google-Dashboards: {2 keys}, iran-health-atlas: {2 keys}, persian: {2 keys}, Persian-Journalism-skills-for-AI: {2 keys}, R-handfully-code: {2 keys}, TrueCost: {2 keys}}, opendata: {government: 65, international: 21, independent: 10, platforms: 9, research: 7, datasets: 3}, generated: "2026-12-05T00:51:20.960Z"}
+    {usd: {rows: 13154, first: {3 keys}, latest: {3 keys}, previous: {3 keys}, sources: [2 items, first ["bourseview"], last ["tgju"]], monthly: [544 items, first [[198109, 270]], last [[202612, 2953118]]]}, github: {9router-wp-connector: {2 keys}, alirezach.github.io: {2 keys}, awesome-iran-opendata: {2 keys}, bio-link-middle-server: {2 keys}, bio-link-wp-plugin: {2 keys}, cf-chat-app: {2 keys}, dataviz-asistant: {2 keys}, glossary-of-design: {2 keys}, Google-Dashboards: {2 keys}, iran-health-atlas: {2 keys}, persian: {2 keys}, Persian-Journalism-skills-for-AI: {2 keys}, R-handfully-code: {2 keys}, TrueCost: {2 keys}}, opendata: {government: 65, international: 21, independent: 10, platforms: 9, research: 7, datasets: 3}, generated: "2026-12-05T02:05:06.519Z"}
     changed in this run: yes
 
 logs:
-  .ci/html.log: 13 lines | .ci/pdf.log: 87 lines
+  .ci/html.log: 14 lines | .ci/pdf.log: 87 lines
   [pdf]   luaotfload | db : Font names database not found, generating new one.
