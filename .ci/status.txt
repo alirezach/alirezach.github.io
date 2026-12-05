@@ -1,0 +1,72 @@
+workflow: v2
+commit: 04f1d09926929243b491e73e039c4d322f94f882
+run: 47513802998, attempt 1, push on redesign-2026
+when: 2026-12-05 11:20 UTC
+quarto: 1.10.19
+html: success | retry without the data refresh: skipped
+pdf: success
+
+prepare:
+  portraits: present
+  template: already portable
+
+site:
+  docs: 51 files | .nojekyll 404.html about.html blog-all.xml blog.html blog.xml blog/ cv.html cv.pdf fonts/ images/ index.html listings.json projects.html robots.txt search.json site_libs/ sitemap.xml
+  index.html: 53524 chars | title: Data analyst and social policy researcher – Alireza Chamanzar | h1: Data analyst and social policy researcher
+    marks: hero=1 scene=1 hero-facts=1 band=5 work-row=5 row=6 mirror-row=4 now-row=5 chip=2 quarto-color-scheme-toggle=1
+    placeholders left: none | site.js: yes | pixel.js: yes | chart: yes | svg: 1 | img: 1
+    loads from other sites: nothing
+    nav: Projects / Writing / CV / About / وبلاگ فارسی
+    css: site_libs/quarto-html/tippy.css site_libs/quarto-html/quarto-syntax-highlighting-c431a61cb85a8b1190e765303034a1dd.css site_libs/quarto-html/quarto-syntax-highlighting-dark-1bde689a0bc5c1e7cae5983fd474ca90.css site_libs/quarto-html/quarto-syntax-highlighting-c431a61cb85a8b1190e765303034a1dd.css site_libs/bootstrap/bootstrap-icons.css site_libs/bootstrap/bootstrap-6adb4c62cac574ca0b857cefef7a4d97.mi
+  projects.html: 41760 chars | title: Projects – Alireza Chamanzar | h1: Projects
+    marks: band=4 page-head=1 work-row=9 row=4 quarto-color-scheme-toggle=1
+    placeholders left: none | site.js: yes | pixel.js: no | chart: no | svg: 0 | img: 0
+    loads from other sites: nothing
+  blog.html: 40241 chars | title: Writing – Alireza Chamanzar | h1: Writing
+    marks: band=3 page-head=1 mirror-row=20 quarto-post=1 quarto-color-scheme-toggle=1
+    placeholders left: none | site.js: yes | pixel.js: no | chart: no | svg: 0 | img: 0
+    loads from other sites: nothing
+  about.html: 33366 chars | title: About – Alireza Chamanzar | h1: About
+    marks: band=5 page-head=1 quarto-color-scheme-toggle=1
+    placeholders left: none | site.js: no | pixel.js: no | chart: no | svg: 0 | img: 0
+    loads from other sites: nothing
+  cv.html: 50378 chars | title: CV – Alireza Chamanzar | h1: CV
+    marks: cv-item=20 tl-row=10 cv-cert=7 chip=5 quarto-color-scheme-toggle=1
+    placeholders left: none | site.js: yes | pixel.js: no | chart: no | svg: 0 | img: 0
+    loads from other sites: nothing
+  404.html: 30617 chars | title: Page not found – Alireza Chamanzar | h1: Page not found
+    marks: page-head=1 quarto-color-scheme-toggle=1
+    placeholders left: none | site.js: no | pixel.js: no | chart: no | svg: 0 | img: 0
+    loads from other sites: nothing
+  blog/2024-07-26-welcome/index.html: 32038 chars | title: Welcome to my blog – Alireza Chamanzar | h1: Welcome to my blog
+    marks: quarto-color-scheme-toggle=1
+    placeholders left: none | site.js: no | pixel.js: no | chart: no | svg: 0 | img: 1
+    loads from other sites: nothing
+  email addresses readable in the pages: none
+
+styles:
+  bootstrap-105740dc1c70f2b1a2c693b2db4566f3.min.css: 533614 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no home=yes signal colour=yes dark paper=yes | own font files: 5, missing: none
+  bootstrap-6adb4c62cac574ca0b857cefef7a4d97.min.css: 528474 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no home=yes signal colour=yes dark paper=yes | own font files: 5, missing: none
+  bootstrap-dark-9ddb632c298f860331bbe00ff053fc22.min.css: 528628 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no home=yes signal colour=yes dark paper=yes | own font files: 5, missing: none
+  bootstrap-dark-bf7b009cb1f235199b16870c285ca78b.min.css: 533772 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no home=yes signal colour=yes dark paper=yes | own font files: 5, missing: none
+  bootstrap-icons.css: 99464 chars | components=no cv=no Vazirmatn=no Roboto Mono=no font import=no home=no signal colour=no dark paper=no | own font files: 0, missing: none
+
+fonts:
+  fetch step: success
+    fonts: already in the repository
+  styles/fonts.scss: 5 font faces | Google import: no
+  fonts: OFL-roboto-mono.txt 4395, OFL-vazirmatn.txt 4391, roboto-mono-latin-ext.woff2 22916, roboto-mono-latin.woff2 32796, vazirmatn-arabic.woff2 46308, vazirmatn-latin-ext.woff2 21860, vazirmatn-latin.woff2 34524
+  docs/site_libs/bootstrap/fonts: roboto-mono-latin-ext.woff2 22916, roboto-mono-latin.woff2 32796, vazirmatn-arabic.woff2 46308, vazirmatn-latin-ext.woff2 21860, vazirmatn-latin.woff2 34524
+  docs/fonts: OFL-roboto-mono.txt 4395, OFL-vazirmatn.txt 4391
+
+cv pdf:
+  docs/cv.pdf: 219998 bytes | new | pages: 3 | text: 7390 chars, see .ci/cv-pdf.txt
+
+data:
+  data/live.json: 14981 bytes
+    {usd: {rows: 13154, first: {3 keys}, latest: {3 keys}, previous: {3 keys}, sources: [2 items, first ["bourseview"], last ["tgju"]], monthly: [544 items, first [[198109, 270]], last [[202612, 2953118]]]}, github: {9router-wp-connector: {2 keys}, alirezach.github.io: {2 keys}, awesome-iran-opendata: {2 keys}, bio-link-middle-server: {2 keys}, bio-link-wp-plugin: {2 keys}, cf-chat-app: {2 keys}, dataviz-asistant: {2 keys}, glossary-of-design: {2 keys}, Google-Dashboards: {2 keys}, iran-health-atlas: {2 keys}, persian: {2 keys}, Persian-Journalism-skills-for-AI: {2 keys}, R-handfully-code: {2 keys}, TrueCost: {2 keys}}, opendata: {government: 65, international: 21, independent: 10, platforms: 9, research: 7, datasets: 3}, generated: "2026-12-05T11:19:08.101Z", repos: [16 items, first [{"name": "alirezach.github.io", "description": "personal website and , last [{"name": "R-handfully-code", "description": "", "language": "R", "pus], blog: [15 items, first [{"title": "تعداد مدارس غیردولتی در سه دههٔ گذشته ۶۴ برابر شد", "url":, last [{"title": "به وبلاگ من خوش‌آمدید", "url": "https://alirezach.github.i]}
+    changed in this run: yes
+
+logs:
+  .ci/html.log: 15 lines | .ci/pdf.log: 87 lines
+  [pdf]   luaotfload | db : Font names database not found, generating new one.

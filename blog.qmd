@@ -1,13 +1,65 @@
 ---
-title: "My journey to data analytic"
+title: "Writing"
+description: "Notes and articles by Alireza Chamanzar, in English and Persian."
+page-layout: custom
+title-block-style: none
+toc: false
+anchor-sections: false
+# A page with a listing loads MathJax by default. This page has no formulas.
+html-math-method: plain
 listing:
+  id: posts
   contents: blog
   sort: "date desc"
   type: default
-  categories: true
+  fields: [date, title, description]
+  date-format: "MMM YYYY"
+  categories: false
   sort-ui: false
   filter-ui: false
-  feed: 
+  feed:
     categories: ["all"]
-page-layout: full
 ---
+
+::: {.page-head .wrap}
+# Writing
+
+Most of what I write is in Persian: longer pieces at Engare and shorter notes on my Persian blog. Notes in English come last.
+:::
+
+::: {.band .wrap}
+## Engare
+
+::: {.lead-note}
+[Engare](https://engare.net) (انگاره) is the online social science magazine I founded and still edit. These are the pieces I wrote or translated for it.
+:::
+
+::: {.x-writing group="engare"}
+:::
+
+::: {.more}
+[Everything under my name at Engare](https://engare.net/author/a-chamanzar/)
+:::
+:::
+
+::: {.band .wrap}
+## Persian blog
+
+::: {.lead-note}
+Notes on data analysis, and short summaries of the articles I publish in other outlets, each with a link to the full text.
+:::
+
+::: {.x-writing group="blog_fa"}
+:::
+
+::: {.more}
+[Open the Persian blog](https://alirezach.github.io/persian/)
+:::
+:::
+
+::: {.band .wrap}
+## In English
+
+::: {#posts}
+:::
+:::

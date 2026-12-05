@@ -1,0 +1,196 @@
+Alireza Chamanzar
+Data Analyst | Data and AI Instructor
+| Social Policy Researcher
+Caret-right Tehran
+Caret-right Completed Military Service
+Contact
+Phone [number]
+Envelope [email]
+LINKEDIN AlirezaChamanzar
+HOME alirezach.github.io
+Github alirezach
+Skills
+Data Analysis
+Statistical Analysis &
+Survey Data
+Data Visualization
+Data Storytelling
+Data Cleaning & Valida-
+tion
+Data Extraction (PDF
+& Web)
+Data Management &
+Quality
+Dashboard Develop-
+ment & Reporting
+Summary
+Data analyst and social policy researcher working with quantitative data on welfare,
+poverty, markets and public services in Iran since 2018. I collect, clean, validate
+and analyse datasets from surveys, administrative records and national statistics,
+and turn them into dashboards, reports and data stories for decision-makers. This
+includes leading a data literacy course for NGOs and organising a project-based
+workshop on Household Income and Expenditure Survey data. Skilled in R (tidy-
+verse, data.table), Python, SQL and advanced Excel, with dashboards in R or with
+other tools. I hold an MA in Social Policy from Allameh Tabataba’i University
+and teach data literacy, data management and applied AI to analysts, journalists
+and organisational staff. Fluent in Persian and English.
+Experience
+Data Analyst Oct 2024 – present
+Stats Minute
+• Support public-interest data projects on household welfare and poverty using
+national datasets such as HIES.
+• Build reproducible cleaning pipelines in R, Python and SQL.
+• Run descriptive and inferential statistical analyses and produce estimates using
+predefined models.
+• Apply data quality checks (completeness, consistency, duplicates, outliers) and
+document data workflows.
+Instructor Oct 2024 – present
+D-learn School
+• Design and deliver project-based courses on Excel, data management, data
+visualisation and workplace AI for analysts, journalists and administrative staff.
+• Develop curricula, exercise banks and teaching guides tailored to organisa-
+tional needs.
+• Lead instructor of “Data Literacy for Non-profit Organisations” with the Moin
+Charity Institute (Dec 2024): designed and taught the full 12-hour programme
+on data literacy, data collection and management, Excel analysis and AI for
+NGO staff.
+• Lead organiser and facilitator of a one-day HIES-based data analysis workshop
+with the Iranian Sociological Association, University of Tehran (Dec 2025).
+• Authored the online course “Data Processing with data.table in R” (5 hours).
+• Delivered webinars on data extraction from PDFs and websites (Jan 2025)
+and on moving from social science to data analysis (Jul 2024); guest trainer
+at the Lifeweb and Tabnak Data Journalism School (2024).
+Editorial team member Oct 2024 – present
+d-mag.ir
+Executive Team Member and Secretary Oct 2024 – present
+d-award.ir
+The “D-Award” is the first award in Iran dedicated to data analysis and sto-
+rytelling within the public sphere for Persian-language works. Established to
+encourage data analysts, researchers, and journalists, the prize aims to enhance
+the quality of analytical content in the public sphere by promoting compelling
+and methodical analyses.
+Updated: 5 December 2026 Web version: alirezach.github.io/cv 1
+
+----- page break -----
+
+R (tidyverse, data.ta-
+ble)
+SQL
+Python (pandas)
+Microsoft Excel (Power
+Query, PivotTables)
+Power BI
+Questionnaire Design
+Poverty & Welfare Anal-
+ysis
+Market Analysis
+Training & Capacity
+Building
+Git
+Tools
+Caret-right RStudio
+Caret-right VS Code
+Caret-right Gephi
+Caret-right Microsoft Excel
+Caret-right Microsoft PowerPoint
+Caret-right Git/GitHub
+Caret-right AI tools
+Soft skills
+Caret-right Critical Thinking
+Caret-right Problem Solving
+Caret-right Teamwork
+Caret-right Communication
+Caret-right Negotiation
+Caret-right Adaptability
+Language
+Caret-right English (fluent)
+Data Analyst 2023 – 2024
+Department of Sales and Marketing
+Ashkan Tejarat Aram
+• Analysed sales, pricing and market data to identify trends, seasonality and
+growth opportunities.
+• Cleaned and consolidated sales datasets from multiple sources; produced re-
+curring reports and visual summaries for management.
+• Delivered data-driven recommendations to sales and marketing teams.
+Founder and Editor-in-Chief 2016 – present
+Engare.net (online magazine)
+• Founded and run a social science magazine with 30K+ social media followers.
+• Edit and publish data-driven articles on welfare, inequality and social policy
+based on national and international statistics (SCI, ILO, World Bank).
+Chief Technology Officer 2012 – 2016
+Bina Co.
+I oversaw the integration of hardware and software for surveillance and alarm
+systems and conducted market research to expand services and products.
+Expert Technician 2010 – 2012
+Department of Network and Security
+Bina Co.
+My expertise involved software and hardware tasks, as well as configuring network
+infrastructure and software systems.
+Education
+Master of Social Policy 2020 – 2024
+Faculty of Social Sciences
+Allameh Tabataba’i University
+Bachelor of Social Science 2016 – 2020
+Faculty of Social Sciences
+Allameh Tabataba’i University
+Certification
+• Google Data Analytics Professional | Coursera | April 2024 | link
+• Google Business Intelligence Specialization | Coursera | May 2024
+• Practical Statistics for Data Analysis | Maktabkhooneh | December 2023 | link
+• Advanced Data Visualization | Maktabkhooneh | December 2023 | link
+• Introduction to Data Analysis with R | Maktabkhooneh | December 2023 | link
+• Visualization with Excel | D-learn | August 2022 | link
+• Storytelling with Data and Data Journalism | D-learn | June 2021 | link
+Updated: 5 December 2026 Web version: alirezach.github.io/cv 2
+
+----- page break -----
+
+Caret-right Persian (native)
+Caret-right French (learning)
+Training and Workshops
+Lead instructor, “Data Literacy for Non-profit Or-
+ganisations” (4 sessions × 3 hours, online)
+Dec 2024
+D-learn in partnership with Dr. Mojtaba Moin Charity
+Institute
+Data literacy and data-driven culture, data collection and data management,
+analysis and reporting in Excel, and AI for daily NGO work; preceded by a free
+data literacy webinar for civil society. Recordings released free to NGOs in Oc-
+tober 2025.
+Lead organiser and facilitator, “Data Analysis and
+its Applications in Social Sciences”
+Dec 2025
+Iranian Sociological Association (Social Policy Group)
+and University of Tehran Faculty of Social Sciences
+Webinar, “Extracting Data from PDFs, Images
+and Websites without Programming”
+Jan 2025
+D-Award 2025, with ATU Sociology Association
+Webinar, “From Social Sciences to Data Analysis” Jul 2024
+D-learn
+Online course author, “Data Processing with
+data.table in R” (5 hours)
+D-learn
+Data journalism training 2024
+Lifeweb and Tabnak Data Journalism School
+Writing and Publications
+I write and publish articles on data analysis on my blog.
+Policy and administrative reports on cooperative
+development
+2020
+MENTA
+Iran Cooperative Innovation and Development Center
+(MCLS)
+Evaluation of the performance of NGOs during the
+2019 Nowruz floods
+2019
+Social Security Organization Research Institute
+Measuring and monitoring customer satisfaction
+and rights compliance in the Social Security Or-
+ganization
+2018
+Social Security Organization Research Institute
+The lack of social policy discourse in universities 2018
+Social Symposium
+Scientific Association’s union of social sciences
+Updated: 5 December 2026 Web version: alirezach.github.io/cv 3

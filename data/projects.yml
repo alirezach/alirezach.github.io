@@ -1,0 +1,173 @@
+# Projects on projects.html (all of them, in this order) and on the home page.
+#
+#   home    position among the project rows on the home page (1 comes first);
+#           "chart" for the project shown as the chart below those rows.
+#           Leave it out to keep a project off the home page.
+#   kind    data | analysis | tools        (drives the filter buttons)
+#   repo    GitHub repository name; star counts are read from data/live.json
+#   live    public URL of the running thing, if there is one
+#   figure  one number worth showing next to the project; "auto" values are
+#           replaced with fresh numbers from data/live.json when they exist
+#   status  optional short note, e.g. "In progress"
+
+projects:
+  - id: opendata
+    name: Awesome Iran Open Data
+    kind: data
+    year: 2024 –
+    repo: awesome-iran-opendata
+    home: 1
+    figure:
+      value: "112"
+      unit: sources listed
+      auto: opendata-sources
+    stack: [CSV, Python, GitHub Actions]
+    # Small bar chart under the summary. Counts are refreshed from the
+    # repository when the site is built; these are the fallback values.
+    breakdown:
+      - {key: government, label: Government, value: 65}
+      - {key: international, label: International, value: 21}
+      - {key: independent, label: Independent, value: 10}
+      - {key: platforms, label: Platforms, value: 9}
+      - {key: research, label: Research, value: 7}
+    summary: >-
+      A Persian-language catalogue of places to find data on Iran: government bodies, research
+      centres, international organisations, independent projects and data platforms. Built for
+      journalists and researchers.
+
+  - id: usd
+    name: USD to rial archive
+    kind: data
+    year: 2025 –
+    repo: usd2Rials-tracker
+    live: https://d-learn.ir/p/usd-price/
+    live_label: Download page
+    home: chart
+    figure:
+      value: "13,153"
+      unit: daily rates
+      auto: usd-rows
+    stack: [Python, GitHub Actions]
+    summary: >-
+      The free-market US dollar rate in Iran for every recorded day since 29 September 1981, in
+      rials. A scheduled job adds the latest rate each day and publishes the series as CSV and JSON.
+
+  - id: glossary
+    name: Glossary of Design
+    name_fa: واژه‌نامهٔ طراحی
+    kind: tools
+    year: "2026"
+    repo: glossary-of-design
+    live: https://alirezach.github.io/glossary-of-design/
+    home: 3
+    figure:
+      value: "531"
+      unit: visual styles
+    stack: [HTML, CSS, JavaScript]
+    summary: >-
+      A Persian-first visual directory for writing image and video prompts: 531 visual styles with
+      sample images and English prompt keywords, plus 247 design terms explained in Persian.
+
+  - id: health-atlas
+    name: Iran Health Accessibility Atlas
+    kind: analysis
+    year: "2026"
+    repo: iran-health-atlas
+    live: https://alirezach.github.io/iran-health-atlas/
+    status: In progress
+    figure:
+      value: 1 km
+      unit: grid cells
+    stack: [R, targets, Quarto]
+    summary: >-
+      A reproducible R pipeline and Quarto dashboard that estimates the drive time from every
+      populated 1 km cell in Iran to the nearest hospital, using OpenStreetMap roads, WorldPop
+      population and geoBoundaries. National results are not published yet.
+
+  - id: truecost
+    name: TrueCost
+    kind: tools
+    year: "2026"
+    repo: TrueCost
+    live: https://chromewebstore.google.com/detail/true-cost/icophkfcgelocckeklfbopgjikialcnc
+    live_label: Chrome Web Store
+    home: 2
+    figure:
+      value: "12"
+      unit: shopping sites
+    stack: [JavaScript, Chrome extension]
+    summary: >-
+      A Chrome extension that shows prices on Iranian shopping sites as hours, days or months of
+      work at your own wage. At the 1405 minimum wage, 800,000 tomans is about ten and a half
+      hours of work.
+
+  - id: persian-skills
+    name: Persian journalism skills for AI
+    kind: tools
+    year: "2026"
+    repo: Persian-Journalism-skills-for-AI
+    home: 5
+    figure:
+      value: "4"
+      unit: of 10 skills released
+    stack: [Markdown, Python]
+    summary: >-
+      Reusable instruction sets that teach AI assistants to edit Persian text, translate
+      humanities writing, check sources and facts, and work with data. Four of the ten planned
+      skills are out as experimental releases.
+
+  - id: dataviz-assistant
+    name: DataViz Assistant
+    kind: tools
+    year: "2026"
+    repo: dataviz-asistant
+    live: https://alirezach.github.io/dataviz-asistant/
+    home: 4
+    figure:
+      value: "5"
+      unit: chart previews
+    stack: [React, TypeScript]
+    summary: >-
+      A browser tool for building colour palettes for charts and maps. It simulates four types of
+      colour-vision deficiency and previews each palette on five chart types.
+
+  - id: google-removals
+    name: Google removal requests dashboard
+    kind: analysis
+    year: "2024"
+    repo: Google-Dashboards
+    live: https://alirezach.github.io/Google-Dashboards/
+    stack: [R, Quarto]
+    summary: >-
+      A Quarto dashboard in R on government requests to remove content from Google products, by
+      country, product and reason, with the data available to download.
+
+  - id: website-monitor
+    name: Statistics website monitor
+    kind: data
+    year: "2025"
+    repo: website-monitor
+    live: https://alirezach.github.io/website-monitor/
+    figure:
+      value: "8"
+      unit: sites watched
+    stack: [JavaScript]
+    summary: >-
+      A status page that checks, from a server outside Iran, whether eight Iranian government
+      statistics websites can be reached.
+
+# "Only on GitHub" on projects.html: every public repository of the account
+# that is not a fork, is not archived and is not listed above. The list comes
+# from GitHub when the site is built (data/live.json), newest first, with the
+# description the repository has on GitHub.
+#
+#   skip    repositories that should never appear there
+#   notes   a description to show instead of (or in the absence of) GitHub's
+github_only:
+  skip:
+    - alirezach.github.io   # this site
+    - persian               # the Persian blog, linked from the Writing page
+    - cf-chat-app           # Cloudflare's chat template, deployed unchanged
+  notes:
+    9router-wp-connector: A WordPress plugin that connects a site to a self-hosted 9Router server (an OpenAI-compatible API) and registers it as an AI provider.
+    R-handfully-code: R snippets I keep for reuse.

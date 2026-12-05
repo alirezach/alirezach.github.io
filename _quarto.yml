@@ -1,59 +1,80 @@
 project:
   type: website
   output-dir: docs
+  # Refreshes data/live.json (exchange-rate series, GitHub repositories, posts on
+  # the Persian blog). Never fails
+  # the render: without a network connection the existing file is kept.
+  pre-render: scripts/refresh-data.ts
+  render:
+    - "*.qmd"
+    - "blog/**/*.qmd"
+  resources:
+    - images/portrait.jpg
+    - images/favicon.svg
+    # Licence texts of the web fonts. Quarto copies the font files themselves,
+    # because styles/fonts.scss refers to them.
+    - "fonts/*.txt"
+
 execute:
   freeze: auto
 
 website:
-  title: "Data Analytics by R and else"
-#  favicon: images/favicon.png
+  title: "Alireza Chamanzar"
+  description: "Data analyst and social policy researcher in Tehran. Open data on Iran, household survey analysis and data literacy teaching."
   site-url: https://alirezach.github.io
-  description: "A passionate Data Analytics and AI enthusiast"
+  repo-url: https://github.com/alirezach/alirezach.github.io
+  favicon: images/favicon.svg
+  image: images/portrait.jpg
+  image-alt: "Portrait of Alireza Chamanzar"
   open-graph:
-    locale: en_US
+    locale: en_GB
+    site-name: Alireza Chamanzar
   twitter-card:
     creator: "@alirezach"
+    card-style: summary
   navbar:
-#    logo: images/logo-light.png
-    logo-alt: "Alireza Chamanzar"
-    title: false
+    title: "Alireza Chamanzar"
     right:
-      - text: Home
-        href: index.qmd
-      - text: Blog
+      - text: Projects
+        href: projects.qmd
+      - text: Writing
         href: blog.qmd
-#      - text: About
-#        href: about.qmd
-      - text: وبلاگ فارسی
-        href: https://alirezach.github.io/persian
-      - icon: github
-        menu:
-          - text: Source Code
-            url:  https://github.com/alirezach/alirezach.github.io
-          - text: Report a Bug
-            url:  https://github.com/alirezach.github.io/issues
       - text: CV
-        href: https://alirezach.github.io/cv.pdf
+        href: cv.qmd
+      - text: About
+        href: about.qmd
+      - text: وبلاگ فارسی
+        href: https://alirezach.github.io/persian/
+      - icon: github
+        href: https://github.com/alirezach
+        aria-label: GitHub
   page-footer:
     border: false
-    right: "© [Alireza Chamanzar](https://github.com/alirezach) 2024~"
-    left: "Made with ♥ by R and quarto."
+    left: "© 2024–2026 Alireza Chamanzar"
+    right: "Made with R and [Quarto](https://quarto.org) · [Source](https://github.com/alirezach/alirezach.github.io) · [Report a problem](https://github.com/alirezach/alirezach.github.io/issues)"
+
+# Page components (project rows, chart, CV entries) are built by site.lua
+# from the YAML files in data/. pixel.lua builds the landscape at the top of
+# the home page.
+filters:
+  - filters/site.lua
+  - filters/pixel.lua
 
 format:
   html:
-    # Light = stock sandstone using brand colors; Dark = darkly layered on sandstone
+    # Colours and font names: _brand.yml. Font files: styles/fonts.scss.
+    # Layout and components: styles/site.scss. Fixes for Quarto's own page
+    # shell: styles/quarto-shell.scss. Home page header: styles/home.scss.
     theme:
-      light: sandstone
-      dark: [sandstone, darkly]
-    css: styles/english.scss
-    toc: true
-    code-link: true
-    link-external-icon: true
+      light: [default, styles/fonts.scss, styles/site.scss, styles/quarto-shell.scss, styles/home.scss]
+      dark: [default, styles/fonts.scss, styles/site.scss, styles/quarto-shell.scss, styles/home.scss, styles/site-dark.scss]
+    respect-user-color-scheme: true
+    toc: false
+    link-external-icon: false
     link-external-newwindow: true
     smooth-scroll: true
     highlight-style:
       light: pygments
       dark: gruvbox
-    df-print: kable
 
 editor: visual

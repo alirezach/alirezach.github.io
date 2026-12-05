@@ -1,0 +1,138 @@
+name: Render site
+
+# Renders the site on GitHub and commits docs/ to the branch it ran on, with a
+# short report in .ci/status.txt. Start it by hand from the Actions tab. It
+# also runs on pushes to the redesign branch while that branch is under review,
+# and never on pushes to gh-pages, so rendering locally and pushing docs/ keeps
+# working as before.
+on:
+  workflow_dispatch:
+  push:
+    branches: [redesign-2026]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      # The downloads in this step sometimes fail when several runs start
+      # close together, so it gets a second try.
+      - name: Set up Quarto and TinyTeX
+        id: setup
+        continue-on-error: true
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.10.19
+          tinytex: true
+
+      - name: Set up Quarto and TinyTeX, second try
+        if: steps.setup.outcome == 'failure'
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.10.19
+          tinytex: true
+
+      # Portrait crops and a portable CV template: see the script.
+      - name: Prepare
+        run: |
+          if python3 -m venv /tmp/venv && /tmp/venv/bin/pip install --quiet pillow pypdf; then
+            echo /tmp/venv/bin/python > /tmp/python-path
+          else
+            python3 -m pip install --quiet --user pillow pypdf || true
+            echo python3 > /tmp/python-path
+          fi
+          git fetch --quiet --depth=1 origin gh-pages:refs/remotes/origin/gh-pages || true
+          "$(cat /tmp/python-path)" .github/scripts/prepare.py || true
+
+      # The site serves its own web fonts. They are downloaded once, here, and
+      # then stay in the repository (fonts/ and styles/fonts.scss).
+      - name: Fetch the web fonts if they are missing
+        id: fonts
+        continue-on-error: true
+        run: |
+          if grep -q "@font-face" styles/fonts.scss 2>/dev/null && ls fonts/*.woff2 >/dev/null 2>&1; then
+            echo "fonts: already in the repository" | tee /tmp/fonts.log
+          else
+            quarto run scripts/fetch-fonts.ts 2>&1 | tee /tmp/fonts.log
+          fi
+
+      - name: Render the site
+        id: html
+        continue-on-error: true
+        env:
+          REFRESH_DATA: "1"
+          GITHUB_TOKEN: ${{ github.token }}
+        run: quarto render --to html 2>&1 | tee /tmp/html.log
+
+      # The data refresh needs the network. If that is why the render failed,
+      # the site still renders from the data/live.json in the repository.
+      - name: Render the site again without the data refresh
+        id: html2
+        if: steps.html.outcome == 'failure'
+        continue-on-error: true
+        run: |
+          sed -i '/^  pre-render:/d' _quarto.yml
+          status=0
+          quarto render --to html 2>&1 | tee /tmp/html2.log || status=$?
+          git checkout -- _quarto.yml
+          exit $status
+
+      - name: Keep the published site if the render failed
+        if: steps.html.outcome != 'success' && steps.html2.outcome != 'success'
+        run: |
+          rm -rf docs
+          git checkout origin/gh-pages -- docs || git checkout HEAD -- docs || true
+
+      - name: Render the CV as PDF
+        id: pdf
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          sed -i '/^  pre-render:/d' _quarto.yml
+          status=0
+          quarto render cv.qmd --to modern2-cv-pdf 2>&1 | tee /tmp/pdf.log || status=$?
+          git checkout -- _quarto.yml
+          exit $status
+
+      # A run that a newer push cancelled commits nothing: its docs/ would be
+      # the old ones.
+      - name: Report and commit
+        if: ${{ !cancelled() }}
+        env:
+          FONTS_OUTCOME: ${{ steps.fonts.outcome }}
+          HTML_OUTCOME: ${{ steps.html.outcome }}
+          HTML_RETRY_OUTCOME: ${{ steps.html2.outcome }}
+          PDF_OUTCOME: ${{ steps.pdf.outcome }}
+        run: |
+          git checkout -- _quarto.yml || true
+          "$(cat /tmp/python-path 2>/dev/null || echo python3)" .github/scripts/report.py || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for path in docs .ci fonts styles/fonts.scss images/portrait.jpg images/profile-cv.jpg data/live.json _extensions/schochastics/modern2-cv/template.tex; do
+            if [ -e "$path" ]; then git add -A "$path"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit --quiet -m "CI render for ${GITHUB_SHA::7}"
+            git push origin "HEAD:${GITHUB_REF_NAME}" || { git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; }
+          fi
+
+      # Runs started by hand end red when something did not render. Pushes to
+      # the review branch stay green: the report says what happened.
+      - name: Fail a manual run if something did not render
+        if: github.event_name == 'workflow_dispatch' && ((steps.html.outcome != 'success' && steps.html2.outcome != 'success') || steps.pdf.outcome != 'success')
+        run: exit 1

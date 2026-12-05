@@ -1,0 +1,100 @@
+# Writing published elsewhere, listed on the home page and on blog.html.
+# title_fa is the original title, title_en a plain English gloss.
+
+# Pieces written or translated for Engare (engare.net), newest first.
+engare:
+  - title_fa: سفیدشویی تکنولوژیک و سیاست فاشیستی
+    title_en: Techwashing and fascist politics (translation)
+    date: May 2026
+    url: https://engare.net/techwashing-and-fascist-politics/
+  - title_fa: شهروندیِ گمشده
+    title_en: The lost citizenship
+    date: Oct 2022
+    url: https://engare.net/lost-citizenship/
+  - title_fa: بازارِ دانشگاه
+    title_en: The university as a market
+    date: Mar 2020
+    url: https://engare.net/university-market/
+  - title_fa: پوپولیسم (عوام‌گرایی)
+    title_en: "Populism: a primer"
+    date: Aug 2019
+    url: https://engare.net/populism/
+  - title_fa: سیاست‌گذاری اجتماعی چیست؟
+    title_en: What is social policy?
+    date: Nov 2018
+    url: https://engare.net/whats-social-policy/
+  - title_fa: ناسیونالیست‌های فاشیست
+    title_en: "Fascist nationalists: why nationalist movements turn fascist"
+    date: Aug 2018
+    url: https://engare.net/nationalism-fascism/
+
+# Posts on the Persian blog. When the site is built it reads the blog's feed
+# (data/live.json), so a new post appears here by itself, newest first, with
+# its Persian title. An entry below adds the English gloss to the post with the
+# same url. Without the feed, the entries below are the list.
+#
+#   hide: true      keeps a post off this site
+#   pending: true   not published yet: shown only once the feed has the post
+#
+# The notes from Sep 2026 back to Feb 2025 are short summaries of pieces
+# published in Ghalamro Refah and D-mag, each with a link to the full text.
+blog_fa:
+  - title_fa: تعداد مدارس غیردولتی در سه دههٔ گذشته ۶۴ برابر شد
+    title_en: Private schools multiplied 64-fold in three decades
+    date: Sep 2026
+    url: https://alirezach.github.io/persian/posts/2026-09-22-private-schools-64-fold/
+  - title_fa: "توقف دقیقه ۲۲: وقتی گرما وارد تقویم رسمی فوتبال شد"
+    title_en: "The 22nd-minute break: heat enters football's official calendar"
+    date: Jul 2026
+    url: https://alirezach.github.io/persian/posts/2026-07-12-heat-and-football/
+  - title_fa: تورم و بازتوزیع نابرابر رفاه
+    title_en: Inflation and the unequal redistribution of welfare
+    date: Jun 2026
+    url: https://alirezach.github.io/persian/posts/2026-06-21-inflation-and-welfare/
+  - title_fa: سایۀ سنگین جغرافیا و طبقه بر آیندۀ انسان
+    title_en: The long shadow of geography and class over a person's future
+    date: Jun 2026
+    url: https://alirezach.github.io/persian/posts/2026-06-03-geography-and-class/
+  - title_fa: جغرافیای فقر در شعاع جنگ
+    title_en: The geography of poverty within range of war
+    date: May 2026
+    url: https://alirezach.github.io/persian/posts/2026-05-26-poverty-and-war/
+  - title_fa: سفره‌ای که یارانه و کالابرگ هم نجاتش نداد
+    title_en: The table that neither cash transfers nor food vouchers could save
+    date: May 2026
+    url: https://alirezach.github.io/persian/posts/2026-05-12-food-basket-and-wage/
+  - title_fa: ثبات فریبنده در بازار کار جهان
+    title_en: "A deceptive calm in the world's labour market"
+    date: Feb 2026
+    url: https://alirezach.github.io/persian/posts/2026-02-28-decent-work/
+  - title_fa: سراب توسعۀ علمی
+    title_en: "The mirage of scientific development: PhD students in Iran"
+    date: Feb 2026
+    url: https://alirezach.github.io/persian/posts/2026-02-23-phd-students/
+  - title_fa: ضرورت انتشار داده‌های عمومی در ایران
+    title_en: The case for publishing public data in Iran
+    date: Dec 2025
+    url: https://alirezach.github.io/persian/posts/2025-12-26-public-data-in-iran/
+  - title_fa: مشروح نشست «داده عمومی، کالای عمومی، خیر عمومی»
+    title_en: "Panel report: public data as a public good"
+    date: Feb 2025
+    url: https://alirezach.github.io/persian/posts/2025-02-01-public-data-panel/
+  - title_fa: هوش مصنوعی؛ خیر یا شر؟
+    title_en: "Artificial intelligence: good or evil?"
+    date: Oct 2024
+    url: https://alirezach.github.io/persian/posts/2024-10-09-ai-good-or-evil/
+  - title_fa: استخراج داده‌های جداول از PDF بدون برنامه‌نویسی
+    title_en: Extracting tables from PDFs without code
+    date: Oct 2024
+    url: https://alirezach.github.io/persian/posts/2024-10-05-extract-table-from-pdf/
+  - title_fa: المپیک زیر ذره‌بین
+    title_en: The Olympics under a magnifying glass
+    date: Aug 2024
+    url: https://alirezach.github.io/persian/posts/2024-08-05-Olympic-history/
+  - title_fa: فقر، کلان داده و حریم خصوصی
+    title_en: Poverty, big data and privacy
+    date: Aug 2024
+    url: https://alirezach.github.io/persian/posts/2024-08-03-bigdata-privacy-poverty/
+  - title_fa: به وبلاگ من خوش‌آمدید
+    url: https://alirezach.github.io/persian/posts/2024-07-26-welcome/
+    hide: true

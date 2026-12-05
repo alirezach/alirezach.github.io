@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <!-- The landscape of the home page in 16 by 16 pixels. -->
+  <clipPath id="c"><path d="M1,0H15V1H16V15H15V16H1V15H0V1H1Z"/></clipPath>
+  <g clip-path="url(#c)">
+    <rect width="16" height="16" fill="#0081c0"/>
+    <rect y="6" width="16" height="10" fill="#41a1cf"/>
+    <rect x="3" y="2" width="3" height="3" fill="#ffd75e"/>
+    <path d="M0,16V13H1V13H2V13H3V12H4V12H5V11H6V11H7V11H8V10H9V10H10V9H11V8H12V7H13V6H14V5H15V4H16V16Z" fill="#4f9d5a"/>
+    <path d="M0,13h1v1h-1zM1,13h1v1h-1zM2,13h1v1h-1zM3,12h1v1h-1zM4,12h1v1h-1zM5,11h1v1h-1zM6,11h1v1h-1zM7,11h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM10,9h1v1h-1zM11,8h1v1h-1zM12,7h1v1h-1zM13,6h1v1h-1zM14,5h1v1h-1zM15,4h1v1h-1z" fill="#8fd07a"/>
+  </g>
+</svg>

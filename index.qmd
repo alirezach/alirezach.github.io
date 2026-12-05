@@ -1,26 +1,117 @@
 ---
-title: "Data Analytics by R and else"
-page-layout: full
+title: "Data analyst and social policy researcher"
+description: "Alireza Chamanzar works with household surveys and public statistics on welfare and poverty in Iran, publishes open datasets and tools, and teaches data literacy."
+page-layout: custom
+title-block-style: none
+toc: false
+anchor-sections: false
 ---
 
-:::::: columns
-::: {.column width="40%"}
-![](images/home.jpeg)
+::::: {.hero .wrap}
+::: {.x-scene}
 :::
 
-:::: {.column width="60%"}
-# Welcome
+::: {.hero-avatar}
+![](images/portrait.jpg){fig-alt="Portrait of Alireza Chamanzar" width="704" height="880"}
+:::
 
-Hello! I'm Alireza Chamanzar, a passionate Data Analytics and AI enthusiast with a keen interest in unraveling the complexities of social policy and societal inequality.
+:::: {.hero-main}
+# Alireza Chamanzar
 
-Professionally, I thrive in the dynamic fields of Data Analytics and Business Intelligence. My journey has equipped me with a robust skill set, including expertise in R (my programming language of choice), SQL, and a solid grounding in Python. My love for data doesn't stop there; I am also highly proficient in Microsoft Excel and Google Sheets, and I have hands-on experience with powerful visualization tools like Tableau and Power BI.
+::: {.hero-role}
+Data analyst and social policy researcher
+:::
 
-Curiosity drives me to continuously explore new ways to harness the power of data to create meaningful insights and solutions. Whether I'm diving deep into datasets, developing innovative AI models, or crafting visual stories with data, I am always excited about the next challenge and the potential impact my work can have on making the world a fairer place.
+::: {.hero-lede}
+I work with household surveys and public statistics on welfare and poverty in Iran, publish open datasets and tools that make that data easier to find and check, and teach data literacy to NGOs, journalists and analysts.
+:::
 
-Currently In Social policy field, I'm immersed in academic studies focused on poverty and education, while simultaneously dedicating my research to understanding and addressing inequality in society.
+::: {.hero-actions}
+[CV](cv.qmd){.btn-solid} [Selected projects](#selected-projects){.btn-line .no-external}
+:::
 
-::: social-links
-[![GitHub](images/github.webp){width="32" height="32"}](https://github.com/alirezach) [![LinkedIn](images/linkedin.webp){width="32" height="32"}](https://linkedin.com/in/alirezachamanzar) [![Mastodon](images/mastodon.png){width="32" height="32"}](https://masto.ai/@alirezach) [![X](images/x.webp){width="32" height="32"}](https://x.com/alirezach) [![Email](images/mail.webp){width="32" height="32"}](mailto:alirezach70@gmail.com) [![Blog](images/blog.png){width="32" height="32"}](/blog) [![Persian Blog](images/blog.png){width="32" height="32"}](/persian)
+::: {.hero-links}
+[GitHub](https://github.com/alirezach) [LinkedIn](https://www.linkedin.com/in/alirezachamanzar) [Bluesky](https://bsky.app/profile/alirezach.bsky.social) [Instagram](https://www.instagram.com/alirezach13/) [X](https://x.com/alirezach)
 :::
 ::::
-::::::
+
+:::: {.hero-facts}
+Based in
+:   Tehran, Iran
+
+Works at
+:   Stats Minute, as a data analyst
+
+Teaches at
+:   [D-learn School](https://d-learn.ir)
+
+Edits
+:   [Engare](https://engare.net), the social science magazine I founded
+
+Studied
+:   Social Policy (MA), Allameh Tabataba'i University
+::::
+:::::
+
+::: {.band .wrap}
+## Selected projects
+
+::: {.x-work show="home"}
+:::
+
+::: {.x-usd}
+:::
+
+::: {.more}
+[All projects](projects.qmd)
+:::
+:::
+
+::: {.band .wrap}
+## Teaching
+
+::: {.lead-note}
+Project-based courses and workshops on data literacy, Excel, data management and AI at work, for NGOs, journalists and analysts. Most of them run at [D-learn School](https://d-learn.ir).
+:::
+
+::: {.x-teaching}
+:::
+:::
+
+::: {.band .wrap}
+## Writing
+
+::: {.lead-note}
+Most of my writing is in Persian. The longer pieces are at [Engare](https://engare.net), the social science magazine I founded and edit; shorter notes go on my [Persian blog](https://alirezach.github.io/persian/).
+:::
+
+::: {.x-writing group="engare" limit="4"}
+:::
+
+::: {.more}
+[All writing](blog.qmd)
+:::
+:::
+
+::: {.band .wrap}
+## Currently
+
+::: {.x-now}
+:::
+
+::: {.more}
+[Full CV](cv.qmd) · [About me](about.qmd)
+:::
+:::
+
+::: {.band .wrap}
+## Contact
+
+::: {.lead-note}
+My email address is on the [CV](cv.qmd). You can also find me here:
+:::
+
+::: {.contact-links}
+[GitHub](https://github.com/alirezach) [LinkedIn](https://www.linkedin.com/in/alirezachamanzar) [Bluesky](https://bsky.app/profile/alirezach.bsky.social) [Instagram](https://www.instagram.com/alirezach13/) [X](https://x.com/alirezach)
+:::
+:::
