@@ -36,12 +36,7 @@ engare:
 #   hide: true      keeps a post off this site
 #   pending: true   not published yet: shown only once the feed has the post
 blog_fa:
-  - title_fa: مدرسه غیردولتی گران‌تر از حقوق یک سال کارگر
-    title_en: A private school that costs more than a worker's yearly pay
-    date: Sep 2026
-    url: https://alirezach.github.io/persian/posts/2026-09-26-private-school-fees/
-    pending: true
-  - title_fa: تعداد مدارس غیردولتی در سه دهه‌ی گذشته ۶۴ برابر شد
+  - title_fa: تعداد مدارس غیردولتی در سه دههٔ گذشته ۶۴ برابر شد
     title_en: Private schools multiplied 64-fold in three decades
     date: Sep 2026
     url: https://alirezach.github.io/persian/posts/2026-09-22-private-schools-64-fold/

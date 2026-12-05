@@ -28,7 +28,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The downloads in this step sometimes fail when several runs start
+      # close together, so it gets a second try.
       - name: Set up Quarto and TinyTeX
+        id: setup
+        continue-on-error: true
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.10.19
+          tinytex: true
+
+      - name: Set up Quarto and TinyTeX, second try
+        if: steps.setup.outcome == 'failure'
         uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: 1.10.19
@@ -96,8 +107,10 @@ jobs:
           git checkout -- _quarto.yml
           exit $status
 
+      # A run that a newer push cancelled commits nothing: its docs/ would be
+      # the old ones.
       - name: Report and commit
-        if: always()
+        if: ${{ !cancelled() }}
         env:
           FONTS_OUTCOME: ${{ steps.fonts.outcome }}
           HTML_OUTCOME: ${{ steps.html.outcome }}
@@ -115,7 +128,7 @@ jobs:
             echo "Nothing to commit."
           else
             git commit --quiet -m "CI render for ${GITHUB_SHA::7}"
-            git push origin "HEAD:${GITHUB_REF_NAME}" || { git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; }
+            git push origin "HEAD:${GITHUB_REF_NAME}" || { git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; }
           fi
 
       # Runs started by hand end red when something did not render. Pushes to
