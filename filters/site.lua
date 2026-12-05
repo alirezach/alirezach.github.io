@@ -14,8 +14,10 @@ Components
   x-now          current roles (data/cv.yml, entries that run to "present")
   x-usd          USD to rial chart (data/live.json, written by scripts/refresh-data.ts)
   x-work         project rows (data/projects.yml); show="home" or kind="data|analysis|tools"
+  x-repos        public repositories that are not in data/projects.yml (data/live.json)
   x-teaching     courses and workshops (data/cv.yml: training)
-  x-writing      articles published elsewhere (data/writing.yml); group="dmag|blog_fa"
+  x-writing      writing published elsewhere (data/writing.yml); group="engare|blog_fa",
+                 limit="4" shows the first four
   x-cv-head      CV header with contact links and the PDF button
   x-cv-focus     focus filter buttons for the web CV
   x-cv-timeline  roles and studies on a time axis
@@ -165,6 +167,28 @@ end
 local function month_label(key)
   key = tonumber(key)
   return MONTHS[key % 100] .. ' ' .. math.floor(key / 100)
+end
+
+-- "2024-10-09" -> "Oct 2024"
+local function iso_month(iso)
+  local y, m = tostring(iso):match('^(%d%d%d%d)-(%d%d)')
+  if not y then return '' end
+  return MONTHS[tonumber(m)] .. ' ' .. y
+end
+
+-- An email address is kept in two parts in the data: mail: [name, domain].
+local function mail_address(item)
+  local parts = list(item.mail)
+  if #parts ~= 2 then return nil end
+  return text(parts[1]) .. '@' .. text(parts[2])
+end
+
+-- The address as the web page carries it: its characters in reverse order,
+-- each as two hexadecimal digits. filters/site.js turns it back.
+local function scramble(s)
+  local out = {}
+  for i = #s, 1, -1 do out[#out + 1] = string.format('%02x', s:byte(i)) end
+  return table.concat(out)
 end
 
 -- "2024-10" -> 2024.75 ; "present" -> now
@@ -397,6 +421,42 @@ components['x-work'] = function(div)
   return raw_html(out)
 end
 
+-- Repositories that exist only on GitHub: public, not a fork, not archived,
+-- not one of the projects above and not in the skip list.
+components['x-repos'] = function()
+  local data = load_yaml('data/projects.yml')
+  local live = load_json('data/live.json')
+  local conf = (data and data.github_only) or {}
+  local skip, notes = {}, conf.notes or {}
+  for _, p in ipairs(list(data and data.projects)) do skip[text(p.repo):lower()] = true end
+  for _, name in ipairs(list(conf.skip)) do skip[text(name):lower()] = true end
+
+  local out = { '<ul class="rows" role="list">' }
+  local shown = 0
+  for _, r in ipairs((live and live.repos) or {}) do
+    local name = type(r.name) == 'string' and r.name or ''
+    if name ~= '' and not skip[name:lower()] then
+      local note = notes[name] and html(notes[name]) or esc(type(r.description) == 'string' and r.description or '')
+      local language = (type(r.language) == 'string' and r.language ~= '') and
+        (' <span class="row-lang">' .. esc(r.language) .. '</span>') or ''
+      local sub = ''
+      if note ~= '' or language ~= '' then
+        sub = '<span class="row-sub"><span dir="auto">' .. note .. '</span>' .. language .. '</span>'
+      end
+      out[#out + 1] = '<li class="row"><span class="row-date">' .. esc(tostring(r.pushed or ''):sub(1, 4)) ..
+        '</span><span class="row-main"><span class="row-title"><a href="' .. GITHUB .. esc(name) .. '">' ..
+        esc(name) .. '</a></span>' .. sub .. '</span></li>'
+      shown = shown + 1
+    end
+  end
+  out[#out + 1] = '</ul>'
+  if shown == 0 then
+    -- no list yet (first render without a network connection)
+    return raw_html({ '<p class="usd-fallback">The list appears once the site has been rendered with network access.</p>' })
+  end
+  return raw_html(out)
+end
+
 components['x-teaching'] = function()
   local cv = load_yaml(CV_DATA)
   if not cv then return {} end
@@ -418,16 +478,57 @@ components['x-teaching'] = function()
   return raw_html(out)
 end
 
+-- Address of a blog post without "index.html" and the closing slash, so that
+-- the feed and data/writing.yml agree on it.
+local function post_key(url)
+  return (tostring(url):gsub('index%.html$', ''):gsub('/+$', '')):lower()
+end
+
+-- Rows of one group in data/writing.yml. The Persian blog is read from its
+-- feed when there is one (data/live.json): every post, newest first; the
+-- entries in the file add the English gloss or hide a post.
+local function writing_rows(data, group)
+  local rows = {}
+  local entries = list(data[group])
+  local live = load_json('data/live.json')
+  local feed = group == 'blog_fa' and live and live.blog
+  if feed and #feed > 0 then
+    local known = {}
+    for _, w in ipairs(entries) do known[post_key(text(w.url))] = w end
+    for _, post in ipairs(feed) do
+      local w = known[post_key(post.url)]
+      if not (w and w.hide == true) then
+        rows[#rows + 1] = {
+          url = tostring(post.url), date = esc(iso_month(post.date)),
+          fa = esc(tostring(post.title)), en = w and present(w.title_en) and html(w.title_en) or nil,
+        }
+      end
+    end
+  else
+    for _, w in ipairs(entries) do
+      if not (w.hide == true or w.pending == true) then
+        rows[#rows + 1] = {
+          url = text(w.url), date = html(w.date), fa = html(w.title_fa),
+          en = present(w.title_en) and html(w.title_en) or nil,
+        }
+      end
+    end
+  end
+  return rows
+end
+
 components['x-writing'] = function(div)
   local data = load_yaml('data/writing.yml')
-  local group = div.attributes.group or 'dmag'
+  local group = div.attributes.group or 'engare'
   if not (data and data[group]) then return {} end
+  local limit = tonumber(div.attributes.limit)
   local out = { '<ul class="mirror" role="list">' }
-  for _, w in ipairs(list(data[group])) do
-    out[#out + 1] = '<li><a class="mirror-row" href="' .. esc(text(w.url)) .. '">' ..
-      '<span class="mirror-date">' .. html(w.date) .. '</span>' ..
-      '<span class="mirror-en">' .. html(w.title_en) .. '</span>' ..
-      '<span class="mirror-fa" lang="fa" dir="rtl">' .. html(w.title_fa) .. '</span></a></li>'
+  for i, row in ipairs(writing_rows(data, group)) do
+    if limit and i > limit then break end
+    out[#out + 1] = '<li><a class="mirror-row' .. (row.en and '' or ' is-solo') .. '" href="' .. esc(row.url) .. '">' ..
+      '<span class="mirror-date">' .. row.date .. '</span>' ..
+      (row.en and ('<span class="mirror-en">' .. row.en .. '</span>') or '') ..
+      '<span class="mirror-fa" lang="fa" dir="rtl">' .. row.fa .. '</span></a></li>'
   end
   out[#out + 1] = '</ul>'
   return raw_html(out)
@@ -456,7 +557,13 @@ components['x-cv-head'] = function(_, meta)
   }
   local contact = sidebar_section(cv, 'Contact')
   for _, item in ipairs(list(contact and contact.items)) do
-    if not (item.web == false) then
+    local address = mail_address(item)
+    if address then
+      -- No address in the page source: the link leads to the PDF until
+      -- filters/site.js has seen a person at the page and fills it in.
+      out[#out + 1] = '<li><a class="cv-mail" href="cv.pdf" data-mail="' .. scramble(address) .. '">' ..
+        '<i class="bi bi-envelope" aria-hidden="true"></i><span data-mail-text>Email: see the PDF</span></a></li>'
+    elseif not (item.web == false) then
       local icon = '<i class="bi bi-' .. (ICONS[text(item.icon)] or 'dot') .. '" aria-hidden="true"></i>'
       local label = html(item.text)
       if present(item.href) then
@@ -710,7 +817,8 @@ end
 
 -- Components that only exist on the web page.
 local HTML_ONLY = {
-  ['x-now'] = true, ['x-usd'] = true, ['x-work'] = true, ['x-teaching'] = true, ['x-writing'] = true,
+  ['x-now'] = true, ['x-usd'] = true, ['x-work'] = true, ['x-repos'] = true, ['x-teaching'] = true,
+  ['x-writing'] = true,
   ['x-cv-head'] = true, ['x-cv-focus'] = true, ['x-cv-timeline'] = true, ['x-cv-aside'] = true,
 }
 
@@ -737,6 +845,16 @@ function Pandoc(doc)
   if IS_LATEX and doc.meta['cv-data'] then
     local cv = load_yaml(text(doc.meta['cv-data']))
     if cv then
+      -- the PDF carries the email address in full
+      for _, section in ipairs(list(cv.sidebar and cv.sidebar.sections)) do
+        for _, item in ipairs(list(section.items)) do
+          local address = mail_address(item)
+          if address then
+            item.text = pandoc.MetaInlines({ pandoc.Str(address) })
+            item.href = pandoc.MetaInlines({ pandoc.Str('mailto:' .. address) })
+          end
+        end
+      end
       doc.meta.sidebar = cv.sidebar
       doc.meta['cv-updated'] = cv.updated
     end

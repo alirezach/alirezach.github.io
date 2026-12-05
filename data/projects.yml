@@ -1,4 +1,4 @@
-# Projects on work.html (all of them, in this order) and on the home page.
+# Projects on projects.html (all of them, in this order) and on the home page.
 #
 #   home    position among the project rows on the home page (1 comes first);
 #           "chart" for the project shown as the chart below those rows.
@@ -155,3 +155,19 @@ projects:
     summary: >-
       A status page that checks, from a server outside Iran, whether eight Iranian government
       statistics websites can be reached.
+
+# "Only on GitHub" on projects.html: every public repository of the account
+# that is not a fork, is not archived and is not listed above. The list comes
+# from GitHub when the site is built (data/live.json), newest first, with the
+# description the repository has on GitHub.
+#
+#   skip    repositories that should never appear there
+#   notes   a description to show instead of (or in the absence of) GitHub's
+github_only:
+  skip:
+    - alirezach.github.io   # this site
+    - persian               # the Persian blog, linked from the Writing page
+    - cf-chat-app           # Cloudflare's chat template, deployed unchanged
+  notes:
+    9router-wp-connector: A WordPress plugin that connects a site to a self-hosted 9Router server (an OpenAI-compatible API) and registers it as an AI provider.
+    R-handfully-code: R snippets I keep for reuse.

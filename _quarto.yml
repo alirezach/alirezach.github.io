@@ -1,7 +1,8 @@
 project:
   type: website
   output-dir: docs
-  # Refreshes data/live.json (exchange-rate series, GitHub counts). Never fails
+  # Refreshes data/live.json (exchange-rate series, GitHub repositories, posts on
+  # the Persian blog). Never fails
   # the render: without a network connection the existing file is kept.
   pre-render: scripts/refresh-data.ts
   render:
@@ -34,8 +35,8 @@ website:
   navbar:
     title: "Alireza Chamanzar"
     right:
-      - text: Work
-        href: work.qmd
+      - text: Projects
+        href: projects.qmd
       - text: Writing
         href: blog.qmd
       - text: CV
@@ -52,7 +53,7 @@ website:
     left: "© 2024–2026 Alireza Chamanzar"
     right: "Made with R and [Quarto](https://quarto.org) · [Source](https://github.com/alirezach/alirezach.github.io) · [Report a problem](https://github.com/alirezach/alirezach.github.io/issues)"
 
-# Page components (work index, chart, CV entries) are built by this filter
+# Page components (project rows, chart, CV entries) are built by this filter
 # from the YAML files in data/.
 filters:
   - filters/site.lua

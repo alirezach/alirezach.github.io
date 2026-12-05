@@ -27,9 +27,12 @@ sidebar:
         - icon: phone
           text: "09303302400"
           web: false
+        # The address is written in two parts (name, domain) so that programs
+        # which collect addresses do not find it in this file. The PDF shows it
+        # in full; the web page shows it once a person moves the pointer,
+        # scrolls or presses a key.
         - icon: envelope
-          text: alirezach70@gmail.com
-          href: mailto:alirezach70@gmail.com
+          mail: [alirezach70, gmail.com]
         - icon: linkedin
           text: AlirezaChamanzar
           href: https://www.linkedin.com/in/alirezachamanzar

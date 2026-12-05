@@ -16,7 +16,7 @@ I'm Alireza Chamanzar. I work with household surveys and public statistics on we
 :::
 
 ::: {.hero-actions}
-[Selected work](#selected-work){.btn-solid} [CV](cv.qmd){.btn-line} [alirezach70@gmail.com](mailto:alirezach70@gmail.com){.btn-text}
+[Selected projects](#selected-projects){.btn-solid} [CV](cv.qmd){.btn-line}
 :::
 ::::
 
@@ -26,7 +26,7 @@ I'm Alireza Chamanzar. I work with household surveys and public statistics on we
 :::::
 
 ::: {.band .wrap}
-## Selected work
+## Selected projects
 
 ::: {.x-work show="home"}
 :::
@@ -35,7 +35,7 @@ I'm Alireza Chamanzar. I work with household surveys and public statistics on we
 :::
 
 ::: {.more}
-[All work](work.qmd)
+[All projects](projects.qmd)
 :::
 :::
 
@@ -54,10 +54,10 @@ Project-based courses and workshops on data literacy, Excel, data management and
 ## Writing
 
 ::: {.lead-note}
-Most of my writing is in Persian: analysis for [D-mag](https://d-mag.ir/pauthor/alirezach/), notes on my [Persian blog](https://alirezach.github.io/persian/), and editing at [Engare](https://engare.net), the social science magazine I founded.
+Most of my writing is in Persian. The longer pieces are at [Engare](https://engare.net), the social science magazine I founded and edit; shorter notes go on my [Persian blog](https://alirezach.github.io/persian/).
 :::
 
-::: {.x-writing group="dmag"}
+::: {.x-writing group="engare" limit="4"}
 :::
 
 ::: {.more}
@@ -79,11 +79,11 @@ Most of my writing is in Persian: analysis for [D-mag](https://d-mag.ir/pauthor/
 ::: {.band .wrap}
 ## Contact
 
-::: {.contact-mail}
-[alirezach70@gmail.com](mailto:alirezach70@gmail.com)
+::: {.lead-note}
+My email address is on the [CV](cv.qmd). You can also find me here:
 :::
 
 ::: {.contact-links}
-[GitHub](https://github.com/alirezach) [LinkedIn](https://www.linkedin.com/in/alirezachamanzar) [Mastodon](https://masto.ai/@alirezach){rel="me"} [X](https://x.com/alirezach)
+[GitHub](https://github.com/alirezach) [LinkedIn](https://www.linkedin.com/in/alirezachamanzar) [Bluesky](https://bsky.app/profile/alirezach.bsky.social) [Instagram](https://www.instagram.com/alirezach13/) [X](https://x.com/alirezach)
 :::
 :::

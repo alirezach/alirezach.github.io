@@ -1,0 +1,46 @@
+---
+title: "Projects"
+description: "Open datasets, analysis and tools by Alireza Chamanzar, most of them about public data on Iran."
+page-layout: custom
+title-block-style: none
+toc: false
+anchor-sections: false
+---
+
+::: {.page-head .wrap}
+# Projects
+
+Open datasets, analysis and small tools. Most of it deals with public data on Iran: where to find it, how to check it and what it says. The code for all of it is public on GitHub.
+:::
+
+::: {.band .wrap}
+## Open data
+
+::: {.x-work kind="data"}
+:::
+:::
+
+::: {.band .wrap}
+## Analysis
+
+::: {.x-work kind="analysis"}
+:::
+:::
+
+::: {.band .wrap}
+## Tools
+
+::: {.x-work kind="tools"}
+:::
+:::
+
+::: {.band .wrap}
+## Only on GitHub
+
+::: {.lead-note}
+Smaller repositories that are not described above. The list is read from [my GitHub account](https://github.com/alirezach?tab=repositories) each time the site is built, so a new public repository shows up here by itself.
+:::
+
+::: {.x-repos}
+:::
+:::

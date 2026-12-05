@@ -44,5 +44,5 @@ Built with [Quarto](https://quarto.org) and hosted on GitHub Pages. The [source]
 ::: {.band .wrap}
 ## Contact
 
-Email is the best way to reach me: [alirezach70@gmail.com](mailto:alirezach70@gmail.com). I am also on [GitHub](https://github.com/alirezach), [LinkedIn](https://www.linkedin.com/in/alirezachamanzar), [Mastodon](https://masto.ai/@alirezach) and [X](https://x.com/alirezach). The full record is in the [CV](cv.qmd).
+Email is the best way to reach me; the address is on the [CV](cv.qmd), next to the full record. I am also on [GitHub](https://github.com/alirezach), [LinkedIn](https://www.linkedin.com/in/alirezachamanzar), [Bluesky](https://bsky.app/profile/alirezach.bsky.social), [Instagram](https://www.instagram.com/alirezach13/) and [X](https://x.com/alirezach).
 :::

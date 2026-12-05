@@ -24,22 +24,30 @@ listing:
 ::: {.page-head .wrap}
 # Writing
 
-Most of what I write is in Persian: articles for D-mag and posts on my Persian blog. Notes in English come last.
+Most of what I write is in Persian: longer pieces at Engare and shorter notes on my Persian blog. Notes in English come last.
 :::
 
 ::: {.band .wrap}
-## For D-mag
+## Engare
 
-::: {.x-writing group="dmag"}
+::: {.lead-note}
+[Engare](https://engare.net) (انگاره) is the online social science magazine I founded and still edit. These are the pieces I wrote or translated for it.
+:::
+
+::: {.x-writing group="engare"}
 :::
 
 ::: {.more}
-[All my articles at D-mag](https://d-mag.ir/pauthor/alirezach/)
+[Everything under my name at Engare](https://engare.net/author/a-chamanzar/)
 :::
 :::
 
 ::: {.band .wrap}
 ## Persian blog
+
+::: {.lead-note}
+Notes on data analysis, and short summaries of the articles I publish in other outlets, each with a link to the full text.
+:::
 
 ::: {.x-writing group="blog_fa"}
 :::

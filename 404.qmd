@@ -9,5 +9,5 @@ anchor-sections: false
 ::: {.page-head .wrap}
 # This page does not exist.
 
-It may have moved when the site was rebuilt. Try the [home page](index.qmd), the [work index](work.qmd) or the [CV](cv.qmd).
+It may have moved when the site was rebuilt. Try the [home page](index.qmd), the [projects page](projects.qmd) or the [CV](cv.qmd).
 :::
