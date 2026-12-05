@@ -1,0 +1,92 @@
+/*-- scss:rules --*/
+
+/* Adjustments for Quarto's page shell. They load after site.scss.
+
+   The custom-layout pages (home, Work, Writing, CV, About, 404) have no
+   <main> element, and Quarto pads every direct child of #quarto-content
+   with an ID rule (14px, or 0 on small screens). Components set their top
+   spacing through --pad-top instead. */
+
+#quarto-content.page-layout-custom > * {
+  padding-top: var(--pad-top, 0);
+}
+
+.hero {
+  --pad-top: clamp(2.5rem, 7vw, 6rem);
+}
+
+.band {
+  --pad-top: clamp(2.25rem, 5vw, 4rem);
+}
+
+.page-head {
+  --pad-top: clamp(2.25rem, 6vw, 4.5rem);
+}
+
+.cv {
+  --pad-top: clamp(2rem, 5vw, 4rem);
+}
+
+/* These pages draw their own heading, so the default title block would
+   repeat it. */
+.page-layout-custom #title-block-header {
+  display: none;
+}
+
+#quarto-content :is(h1, h2, h3, h4) {
+  opacity: 1;
+}
+
+#quarto-content h2 {
+  border-bottom: 0;
+}
+
+#quarto-content .cv h2,
+#quarto-content .cv-side h3 {
+  margin: 2.5rem 0 0.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  padding: 0 0 0.6rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+/* The theme sets every link to weight 400. Links take the weight of the
+   text around them instead (project names, row titles). */
+body a {
+  font-weight: inherit;
+}
+
+.hero-actions .btn-text {
+  margin-left: 0;
+}
+
+.work-fa {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .tl-axis span:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .navbar .navbar-brand {
+    font-size: 1.05rem;
+  }
+}
+
+@media print {
+  .cv {
+    --pad-top: 0;
+  }
+
+  #quarto-content .cv h2,
+  #quarto-content .cv-side h3 {
+    margin-top: 1.4rem;
+    break-after: avoid;
+  }
+}
