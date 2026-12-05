@@ -131,7 +131,6 @@
 \usepackage{fancyhdr}    % Custom headers and footers
 % Set up fonts
 \setmainfont{Roboto}
-\newfontface\segemoji{Segoe UI Emoji} % Define a new font face for emojis
 
 % space between header and content
 % \setlength{\headheight}{0pt}
@@ -463,9 +462,9 @@ $endif$
 
 % Set up the fancyhdr package
 \pagestyle{fancy}
-\fancyfoot[L]{\color{gray}\fontsize{8}{8}\selectfont \segemoji Updated: \today}
-\fancyfoot[C]{\color{gray}\fontsize{8}{8}\selectfont \segemoji Made with ❤️ by R}
-\fancyfoot[R]{\color{gray}\fontsize{8}{8}\selectfont \segemoji \thepage}
+\fancyfoot[L]{\color{gray}\fontsize{8}{8}\selectfont Updated: $if(cv-updated)$$cv-updated$$else$\today$endif$}
+\fancyfoot[C]{\color{gray}\fontsize{8}{8}\selectfont $if(cvweb)$Web version: \href{https://$cvweb$}{$cvweb$}$endif$}
+\fancyfoot[R]{\color{gray}\fontsize{8}{8}\selectfont \thepage}
 \footskip= 0.2cm
 \renewcommand{\headrulewidth}{0pt}
 

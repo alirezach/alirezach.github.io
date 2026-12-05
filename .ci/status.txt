@@ -1,4 +1,57 @@
-outcome: failure
-sha: ddf6c37ce7967874198832df2b944ca6da3fa9dc
+workflow: v2
+commit: 66bc6c4e1df58e73d0204cc184aaac45bc73bc98
+run: 47453494145, attempt 1, push on redesign-2026
+when: 2026-12-05 00:20 UTC
 quarto: 1.10.19
-date: 2026-12-04T23:43:02Z
+html: success | retry without the data refresh: skipped
+pdf: success
+
+prepare:
+  portraits: created portrait.jpg, profile-cv.jpg
+  template: made portable (font line, footer L, footer C, footer R)
+  removed: styles/english.scss, cv-updated-date.tex, _freeze/cv/, _freeze/about/
+
+site:
+  docs: 43 files | .nojekyll 404.html about.html blog-all.xml blog.html blog.xml blog/ cv.html cv.pdf images/ index.html listings.json robots.txt search.json site_libs/ sitemap.xml work.html
+  index.html: 52667 chars | title: Data analyst and social policy researcher – Alireza Chamanzar | h1: Data analyst and social policy researcher
+    marks: hero=1 band=5 work-row=5 row=6 mirror-row=3 now-row=5 chip=2 navbar-logo=2 quarto-color-scheme-toggle=1
+    placeholders left: none | site.js: yes | chart: yes | svg: 0 | img: 3
+    nav: Work / Writing / CV / About / وبلاگ فارسی
+    css: site_libs/quarto-html/tippy.css site_libs/quarto-html/quarto-syntax-highlighting-c431a61cb85a8b1190e765303034a1dd.css site_libs/quarto-html/quarto-syntax-highlighting-dark-1bde689a0bc5c1e7cae5983fd474ca90.css site_libs/quarto-html/quarto-syntax-highlighting-c431a61cb85a8b1190e765303034a1dd.css site_libs/bootstrap/bootstrap-icons.css site_libs/bootstrap/bootstrap-c0d130453fb1265754623efc9e2b1cbc.mi
+  work.html: 40370 chars | title: Work – Alireza Chamanzar | h1: Work
+    marks: band=3 page-head=1 work-row=9 navbar-logo=2 quarto-color-scheme-toggle=1
+    placeholders left: none | site.js: yes | chart: no | svg: 0 | img: 2
+  blog.html: 37256 chars | title: Writing – Alireza Chamanzar | h1: Writing
+    marks: band=3 page-head=1 mirror-row=7 quarto-post=1 navbar-logo=2 quarto-color-scheme-toggle=1
+    placeholders left: none | site.js: yes | chart: no | svg: 0 | img: 2
+  about.html: 33844 chars | title: About – Alireza Chamanzar | h1: About
+    marks: band=5 page-head=1 navbar-logo=2 quarto-color-scheme-toggle=1
+    placeholders left: none | site.js: no | chart: no | svg: 0 | img: 2
+  cv.html: 50816 chars | title: CV – Alireza Chamanzar | h1: CV
+    marks: cv-item=20 tl-row=10 cv-cert=7 chip=5 navbar-logo=2 quarto-color-scheme-toggle=1
+    placeholders left: none | site.js: yes | chart: no | svg: 0 | img: 2
+  404.html: 31122 chars | title: Page not found – Alireza Chamanzar | h1: Page not found
+    marks: page-head=1 navbar-logo=2 quarto-color-scheme-toggle=1
+    placeholders left: none | site.js: no | chart: no | svg: 0 | img: 2
+  blog/2024-07-26-welcome/index.html: 32565 chars | title: Welcome to my blog – Alireza Chamanzar | h1: Welcome to my blog
+    marks: navbar-logo=2 quarto-color-scheme-toggle=1
+    placeholders left: none | site.js: no | chart: no | svg: 0 | img: 3
+
+styles:
+  bootstrap-44318c6a09b9a6324b23de494eb6f636.min.css: 525422 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=yes signal colour=yes dark paper=yes
+  bootstrap-c0d130453fb1265754623efc9e2b1cbc.min.css: 520297 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=yes signal colour=yes dark paper=yes
+  bootstrap-dark-7bf8fb6b54f15354471f82bf61b10654.min.css: 520422 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=yes signal colour=yes dark paper=yes
+  bootstrap-dark-7ca2152a15381cb86fdc4531b5a0656a.min.css: 525579 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=yes signal colour=yes dark paper=yes
+  bootstrap-icons.css: 99464 chars | components=no cv=no Vazirmatn=no Roboto Mono=no font import=no signal colour=no dark paper=no
+
+cv pdf:
+  docs/cv.pdf: 219492 bytes | new | pages: 3 | text: 7404 chars, see .ci/cv-pdf.txt
+
+data:
+  data/live.json: 8969 bytes
+    {usd: {rows: 13153, first: {3 keys}, latest: {3 keys}, previous: {3 keys}, sources: [2 items, first ["bourseview"], last ["tgju"]], monthly: [544 items, first [[198109, 270]], last [[202612, 2969000]]]}, github: {9router-wp-connector: {2 keys}, alirezach.github.io: {2 keys}, awesome-iran-opendata: {2 keys}, bio-link-middle-server: {2 keys}, bio-link-wp-plugin: {2 keys}, cf-chat-app: {2 keys}, dataviz-asistant: {2 keys}, glossary-of-design: {2 keys}, Google-Dashboards: {2 keys}, iran-health-atlas: {2 keys}, persian: {2 keys}, Persian-Journalism-skills-for-AI: {2 keys}, R-handfully-code: {2 keys}, TrueCost: {2 keys}}, opendata: {government: 65, international: 21, independent: 10, platforms: 9, research: 7, datasets: 3}, generated: "2026-12-05T00:19:51.520Z"}
+    changed in this run: yes
+
+logs:
+  .ci/html.log: 13 lines | .ci/pdf.log: 87 lines
+  [pdf]   luaotfload | db : Font names database not found, generating new one.

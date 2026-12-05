@@ -1,0 +1,13 @@
+== quarto render --to html: 12 lines, last 12 kept
+Running script 'scripts/refresh-data.ts'
+live data: USD series refreshed
+live data: GitHub counts refreshed
+live data: open data lists refreshed
+[1/7] 404.qmd
+[2/7] about.qmd
+[3/7] blog.qmd
+[4/7] blog/2024-07-26-welcome/index.qmd
+[5/7] cv.qmd
+[6/7] index.qmd
+[7/7] work.qmd
+Output created: docs/index.html
