@@ -1,7 +1,7 @@
 workflow: v2
-commit: a75bb1dffeeaf288ec66b2617d582f534158d53f
-run: 47498341662, attempt 1, push on redesign-2026
-when: 2026-12-05 08:18 UTC
+commit: 9b57aa3727f242c3f07c0a81fb6e3c9c7201a4f3
+run: 47506846245, attempt 1, push on redesign-2026
+when: 2026-12-05 09:58 UTC
 quarto: 1.10.19
 html: success | retry without the data refresh: skipped
 pdf: success
@@ -11,13 +11,13 @@ prepare:
   template: already portable
 
 site:
-  docs: 50 files | .nojekyll 404.html about.html blog-all.xml blog.html blog.xml blog/ cv.html cv.pdf fonts/ images/ index.html listings.json projects.html robots.txt search.json site_libs/ sitemap.xml
-  index.html: 52158 chars | title: Data analyst and social policy researcher – Alireza Chamanzar | h1: Data analyst and social policy researcher
+  docs: 51 files | .nojekyll 404.html about.html blog-all.xml blog.html blog.xml blog/ cv.html cv.pdf fonts/ images/ index.html listings.json projects.html robots.txt search.json site_libs/ sitemap.xml
+  index.html: 57923 chars | title: Data analyst and social policy researcher – Alireza Chamanzar | h1: Data analyst and social policy researcher
     marks: hero=1 band=5 work-row=5 row=6 mirror-row=4 now-row=5 chip=2 quarto-color-scheme-toggle=1
-    placeholders left: none | site.js: yes | chart: yes | svg: 0 | img: 1
+    placeholders left: none | site.js: yes | chart: yes | svg: 1 | img: 1
     loads from other sites: nothing
     nav: Projects / Writing / CV / About / وبلاگ فارسی
-    css: site_libs/quarto-html/tippy.css site_libs/quarto-html/quarto-syntax-highlighting-c431a61cb85a8b1190e765303034a1dd.css site_libs/quarto-html/quarto-syntax-highlighting-dark-1bde689a0bc5c1e7cae5983fd474ca90.css site_libs/quarto-html/quarto-syntax-highlighting-c431a61cb85a8b1190e765303034a1dd.css site_libs/bootstrap/bootstrap-icons.css site_libs/bootstrap/bootstrap-888a39a6b49a26b54bec2b3f65ec5c40.mi
+    css: site_libs/quarto-html/tippy.css site_libs/quarto-html/quarto-syntax-highlighting-c431a61cb85a8b1190e765303034a1dd.css site_libs/quarto-html/quarto-syntax-highlighting-dark-1bde689a0bc5c1e7cae5983fd474ca90.css site_libs/quarto-html/quarto-syntax-highlighting-c431a61cb85a8b1190e765303034a1dd.css site_libs/bootstrap/bootstrap-icons.css site_libs/bootstrap/bootstrap-39feb98d8776bc6314fc01ec6e27eacd.mi
   projects.html: 41760 chars | title: Projects – Alireza Chamanzar | h1: Projects
     marks: band=4 page-head=1 work-row=9 row=4 quarto-color-scheme-toggle=1
     placeholders left: none | site.js: yes | chart: no | svg: 0 | img: 0
@@ -26,7 +26,7 @@ site:
     marks: band=3 page-head=1 mirror-row=20 quarto-post=1 quarto-color-scheme-toggle=1
     placeholders left: none | site.js: yes | chart: no | svg: 0 | img: 0
     loads from other sites: nothing
-  about.html: 33366 chars | title: About – Alireza Chamanzar | h1: About
+  about.html: 33406 chars | title: About – Alireza Chamanzar | h1: About
     marks: band=5 page-head=1 quarto-color-scheme-toggle=1
     placeholders left: none | site.js: no | chart: no | svg: 0 | img: 0
     loads from other sites: nothing
@@ -45,10 +45,10 @@ site:
   email addresses readable in the pages: none
 
 styles:
-  bootstrap-888a39a6b49a26b54bec2b3f65ec5c40.min.css: 524766 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no signal colour=yes dark paper=yes | own font files: 5, missing: none
-  bootstrap-8b42b0b78ce3c1cc89d957125b0aa96a.min.css: 529891 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no signal colour=yes dark paper=yes | own font files: 5, missing: none
-  bootstrap-dark-0cbb21360e1607aa0807fb2599659088.min.css: 524891 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no signal colour=yes dark paper=yes | own font files: 5, missing: none
-  bootstrap-dark-23e32b1c5eefec1f2348f66e92cd4513.min.css: 530048 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no signal colour=yes dark paper=yes | own font files: 5, missing: none
+  bootstrap-39feb98d8776bc6314fc01ec6e27eacd.min.css: 530271 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no signal colour=yes dark paper=yes | own font files: 5, missing: none
+  bootstrap-7dd2195c6a4ded7a60994738e6f1bbd8.min.css: 535396 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no signal colour=yes dark paper=yes | own font files: 5, missing: none
+  bootstrap-dark-a44db8a9c7492a9da4cc9d6b8768f99a.min.css: 535554 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no signal colour=yes dark paper=yes | own font files: 5, missing: none
+  bootstrap-dark-cc522b90c63ce0f23cc89e685d70055a.min.css: 530410 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no signal colour=yes dark paper=yes | own font files: 5, missing: none
   bootstrap-icons.css: 99464 chars | components=no cv=no Vazirmatn=no Roboto Mono=no font import=no signal colour=no dark paper=no | own font files: 0, missing: none
 
 fonts:
@@ -64,7 +64,7 @@ cv pdf:
 
 data:
   data/live.json: 14981 bytes
-    {usd: {rows: 13154, first: {3 keys}, latest: {3 keys}, previous: {3 keys}, sources: [2 items, first ["bourseview"], last ["tgju"]], monthly: [544 items, first [[198109, 270]], last [[202612, 2953118]]]}, github: {9router-wp-connector: {2 keys}, alirezach.github.io: {2 keys}, awesome-iran-opendata: {2 keys}, bio-link-middle-server: {2 keys}, bio-link-wp-plugin: {2 keys}, cf-chat-app: {2 keys}, dataviz-asistant: {2 keys}, glossary-of-design: {2 keys}, Google-Dashboards: {2 keys}, iran-health-atlas: {2 keys}, persian: {2 keys}, Persian-Journalism-skills-for-AI: {2 keys}, R-handfully-code: {2 keys}, TrueCost: {2 keys}}, opendata: {government: 65, international: 21, independent: 10, platforms: 9, research: 7, datasets: 3}, generated: "2026-12-05T08:18:05.912Z", repos: [16 items, first [{"name": "alirezach.github.io", "description": "personal website and , last [{"name": "R-handfully-code", "description": "", "language": "R", "pus], blog: [15 items, first [{"title": "تعداد مدارس غیردولتی در سه دههٔ گذشته ۶۴ برابر شد", "url":, last [{"title": "به وبلاگ من خوش‌آمدید", "url": "https://alirezach.github.i]}
+    {usd: {rows: 13154, first: {3 keys}, latest: {3 keys}, previous: {3 keys}, sources: [2 items, first ["bourseview"], last ["tgju"]], monthly: [544 items, first [[198109, 270]], last [[202612, 2953118]]]}, github: {9router-wp-connector: {2 keys}, alirezach.github.io: {2 keys}, awesome-iran-opendata: {2 keys}, bio-link-middle-server: {2 keys}, bio-link-wp-plugin: {2 keys}, cf-chat-app: {2 keys}, dataviz-asistant: {2 keys}, glossary-of-design: {2 keys}, Google-Dashboards: {2 keys}, iran-health-atlas: {2 keys}, persian: {2 keys}, Persian-Journalism-skills-for-AI: {2 keys}, R-handfully-code: {2 keys}, TrueCost: {2 keys}}, opendata: {government: 65, international: 21, independent: 10, platforms: 9, research: 7, datasets: 3}, generated: "2026-12-05T09:57:47.738Z", repos: [16 items, first [{"name": "alirezach.github.io", "description": "personal website and , last [{"name": "R-handfully-code", "description": "", "language": "R", "pus], blog: [15 items, first [{"title": "تعداد مدارس غیردولتی در سه دههٔ گذشته ۶۴ برابر شد", "url":, last [{"title": "به وبلاگ من خوش‌آمدید", "url": "https://alirezach.github.i]}
     changed in this run: yes
 
 logs:
