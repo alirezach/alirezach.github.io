@@ -315,20 +315,13 @@ footer.footer a {
   margin-bottom: 0.5rem;
 }
 
-/* The chart below the project rows (home page). There it sits in a div
-   with an id, the target of the link under the landscape. */
-.work + .feature,
-.work + div > .feature {
+/* The chart below the project rows (home page). */
+.work + .feature {
   margin-top: 2.75rem;
 }
 
-.work + .feature .usd,
-.work + div > .feature .usd {
+.work + .feature .usd {
   margin-bottom: 0;
-}
-
-#dollar {
-  scroll-margin-top: 5rem;
 }
 
 .feature-head {
