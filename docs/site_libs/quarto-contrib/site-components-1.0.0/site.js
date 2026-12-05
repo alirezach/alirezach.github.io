@@ -327,9 +327,35 @@
     });
   }
 
+  /* ---------------------------------------------------------------- */
+  /* Email address: not in the page source. The link carries it in     */
+  /* scrambled form (see scramble() in filters/site.lua) and shows it  */
+  /* once someone moves the pointer, touches, scrolls or presses a key. */
+  /* ---------------------------------------------------------------- */
+
+  function initMail(link) {
+    const code = link.dataset.mail || "";
+    if (!/^([0-9a-f]{2})+$/.test(code)) return;
+    const signs = ["pointermove", "pointerdown", "touchstart", "keydown", "scroll", "focusin"];
+    const options = { capture: true, passive: true };
+    const reveal = () => {
+      for (const sign of signs) window.removeEventListener(sign, reveal, options);
+      let address = "";
+      for (let i = code.length - 2; i >= 0; i -= 2) {
+        address += String.fromCharCode(parseInt(code.slice(i, i + 2), 16));
+      }
+      link.href = "mailto:" + address;
+      link.removeAttribute("data-mail");
+      const label = link.querySelector("[data-mail-text]");
+      if (label) label.textContent = address;
+    };
+    for (const sign of signs) window.addEventListener(sign, reveal, options);
+  }
+
   const start = () => {
     document.querySelectorAll("[data-usd]").forEach(initUsd);
     document.querySelectorAll(".cv").forEach(initCv);
+    document.querySelectorAll("[data-mail]").forEach(initMail);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();

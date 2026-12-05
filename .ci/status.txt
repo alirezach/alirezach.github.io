@@ -1,7 +1,7 @@
 workflow: v2
-commit: b4eaad082be014f7cff0141731ca150d66928016
-run: 47486777131, attempt 1, push on redesign-2026
-when: 2026-12-05 06:02 UTC
+commit: 52edbc48124115c693dca50e83061bd79362d32b
+run: 47494962351, attempt 1, push on redesign-2026
+when: 2026-12-05 07:38 UTC
 quarto: 1.10.19
 html: success | retry without the data refresh: skipped
 pdf: success
@@ -17,11 +17,8 @@ site:
     placeholders left: none | site.js: yes | chart: yes | svg: 0 | img: 1
     loads from other sites: nothing
     nav: Work / Writing / CV / About / وبلاگ فارسی
-    css: site_libs/quarto-html/tippy.css site_libs/quarto-html/quarto-syntax-highlighting-c431a61cb85a8b1190e765303034a1dd.css site_libs/quarto-html/quarto-syntax-highlighting-dark-1bde689a0bc5c1e7cae5983fd474ca90.css site_libs/quarto-html/quarto-syntax-highlighting-c431a61cb85a8b1190e765303034a1dd.css site_libs/bootstrap/bootstrap-icons.css site_libs/bootstrap/bootstrap-600e07756e76ebae7339c97868bdbd60.mi
-  work.html: 39847 chars | title: Work – Alireza Chamanzar | h1: Work
-    marks: band=3 page-head=1 work-row=9 quarto-color-scheme-toggle=1
-    placeholders left: none | site.js: yes | chart: no | svg: 0 | img: 0
-    loads from other sites: nothing
+    css: site_libs/quarto-html/tippy.css site_libs/quarto-html/quarto-syntax-highlighting-c431a61cb85a8b1190e765303034a1dd.css site_libs/quarto-html/quarto-syntax-highlighting-dark-1bde689a0bc5c1e7cae5983fd474ca90.css site_libs/quarto-html/quarto-syntax-highlighting-c431a61cb85a8b1190e765303034a1dd.css site_libs/bootstrap/bootstrap-icons.css site_libs/bootstrap/bootstrap-888a39a6b49a26b54bec2b3f65ec5c40.mi
+  projects.html: MISSING
   blog.html: 35869 chars | title: Writing – Alireza Chamanzar | h1: Writing
     marks: band=3 page-head=1 mirror-row=7 quarto-post=1 quarto-color-scheme-toggle=1
     placeholders left: none | site.js: yes | chart: no | svg: 0 | img: 0
@@ -42,12 +39,13 @@ site:
     marks: quarto-color-scheme-toggle=1
     placeholders left: none | site.js: no | chart: no | svg: 0 | img: 1
     loads from other sites: nothing
+  email addresses readable in the pages: index.html (1), cv.html (1), search.json (2), about.html (1)
 
 styles:
-  bootstrap-600e07756e76ebae7339c97868bdbd60.min.css: 524525 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no signal colour=yes dark paper=yes | own font files: 5, missing: none
-  bootstrap-a9c6f89ec13be081bd4f677ae6c41025.min.css: 529650 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no signal colour=yes dark paper=yes | own font files: 5, missing: none
-  bootstrap-dark-3a445088dcef5d83e5623ccc2c896dc4.min.css: 524650 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no signal colour=yes dark paper=yes | own font files: 5, missing: none
-  bootstrap-dark-809d6d3ffe59c5645ec8feb583aac652.min.css: 529807 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no signal colour=yes dark paper=yes | own font files: 5, missing: none
+  bootstrap-888a39a6b49a26b54bec2b3f65ec5c40.min.css: 524766 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no signal colour=yes dark paper=yes | own font files: 5, missing: none
+  bootstrap-8b42b0b78ce3c1cc89d957125b0aa96a.min.css: 529891 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no signal colour=yes dark paper=yes | own font files: 5, missing: none
+  bootstrap-dark-0cbb21360e1607aa0807fb2599659088.min.css: 524891 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no signal colour=yes dark paper=yes | own font files: 5, missing: none
+  bootstrap-dark-23e32b1c5eefec1f2348f66e92cd4513.min.css: 530048 chars | components=yes cv=yes Vazirmatn=yes Roboto Mono=yes font import=no signal colour=yes dark paper=yes | own font files: 5, missing: none
   bootstrap-icons.css: 99464 chars | components=no cv=no Vazirmatn=no Roboto Mono=no font import=no signal colour=no dark paper=no | own font files: 0, missing: none
 
 fonts:
@@ -59,13 +57,13 @@ fonts:
   docs/fonts: OFL-roboto-mono.txt 4395, OFL-vazirmatn.txt 4391
 
 cv pdf:
-  docs/cv.pdf: 219998 bytes | new | pages: 3 | text: 7404 chars, see .ci/cv-pdf.txt
+  docs/cv.pdf: 219998 bytes | new | pages: 3 | text: 7390 chars, see .ci/cv-pdf.txt
 
 data:
-  data/live.json: 8969 bytes
-    {usd: {rows: 13154, first: {3 keys}, latest: {3 keys}, previous: {3 keys}, sources: [2 items, first ["bourseview"], last ["tgju"]], monthly: [544 items, first [[198109, 270]], last [[202612, 2953118]]]}, github: {9router-wp-connector: {2 keys}, alirezach.github.io: {2 keys}, awesome-iran-opendata: {2 keys}, bio-link-middle-server: {2 keys}, bio-link-wp-plugin: {2 keys}, cf-chat-app: {2 keys}, dataviz-asistant: {2 keys}, glossary-of-design: {2 keys}, Google-Dashboards: {2 keys}, iran-health-atlas: {2 keys}, persian: {2 keys}, Persian-Journalism-skills-for-AI: {2 keys}, R-handfully-code: {2 keys}, TrueCost: {2 keys}}, opendata: {government: 65, international: 21, independent: 10, platforms: 9, research: 7, datasets: 3}, generated: "2026-12-05T06:02:04.394Z"}
+  data/live.json: 13177 bytes
+    {usd: {rows: 13154, first: {3 keys}, latest: {3 keys}, previous: {3 keys}, sources: [2 items, first ["bourseview"], last ["tgju"]], monthly: [544 items, first [[198109, 270]], last [[202612, 2953118]]]}, github: {9router-wp-connector: {2 keys}, alirezach.github.io: {2 keys}, awesome-iran-opendata: {2 keys}, bio-link-middle-server: {2 keys}, bio-link-wp-plugin: {2 keys}, cf-chat-app: {2 keys}, dataviz-asistant: {2 keys}, glossary-of-design: {2 keys}, Google-Dashboards: {2 keys}, iran-health-atlas: {2 keys}, persian: {2 keys}, Persian-Journalism-skills-for-AI: {2 keys}, R-handfully-code: {2 keys}, TrueCost: {2 keys}}, opendata: {government: 65, international: 21, independent: 10, platforms: 9, research: 7, datasets: 3}, generated: "2026-12-05T07:37:39.992Z", repos: [16 items, first [{"name": "alirezach.github.io", "description": "personal website and , last [{"name": "R-handfully-code", "description": "", "language": "R", "pus], blog: [5 items, first [{"title": "هوش مصنوعی؛ خیر یا شر؟", "url": "https://alirezach.github., last [{"title": "به وبلاگ من خوش‌آمدید", "url": "https://alirezach.github.i]}
     changed in this run: yes
 
 logs:
-  .ci/html.log: 14 lines | .ci/pdf.log: 87 lines
+  .ci/html.log: 15 lines | .ci/pdf.log: 87 lines
   [pdf]   luaotfload | db : Font names database not found, generating new one.

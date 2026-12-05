@@ -5,7 +5,7 @@ Caret-right Tehran
 Caret-right Completed Military Service
 Contact
 Phone [number]
-Envelope alirezach70@gmail.com
+Envelope [email]
 LINKEDIN AlirezaChamanzar
 HOME alirezach.github.io
 Github alirezach
