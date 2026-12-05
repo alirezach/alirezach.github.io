@@ -1,9 +1,9 @@
 /* pixel.js: the pixel art on the home page.
 
-   1. The landscape. Its hill is a chart: every column is a stretch of months,
-      as high as the price of one US dollar in rials (log scale). The numbers
-      are in the page, written by filters/pixel.lua from data/live.json.
-      Moving the pointer across the hill, or the arrow keys, reads a month.
+   1. The landscape: a hill with flowers under a sky, by day in the light
+      theme and by night in the dark one. Clouds drift and a breath of wind
+      bends the flowers. It is decoration; filters/pixel.lua writes its
+      frame and the outline of the hill.
    2. The portrait, redrawn in a few shades of blue. The photo shows through
       when the pointer rests on it (styles/home.scss).
 
@@ -12,8 +12,6 @@
 (() => {
   "use strict";
 
-  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const number = new Intl.NumberFormat("en-US");
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -34,8 +32,6 @@
     stem: "#2e6a49",
     petals: ["#ffd23f", "#ff9ec4", "#ff7a59"],
     hearts: ["#e2711d", "#ffd23f", "#ffd23f"],
-    mark: "#fefffc",
-    markHeart: "#ffd23f",
   });
   const NIGHT = colours({
     sky: ["#1f1f29", "#282834", "#2f3653", "#3d4b72"],
@@ -47,8 +43,6 @@
     stem: "#3f8a72",
     petals: ["#f2c14e", "#f08fb4", "#f0805f"],
     hearts: ["#c9601a", "#f2c14e", "#f2c14e"],
-    mark: "#fefffc",
-    markHeart: "#f2c14e",
     star: "#fefffc",
     starDim: "#8c95b8",
   });
@@ -65,7 +59,6 @@
     [1, 0, 1, 1, 2, 1, 0, 1, 0],
     [0, 0, 0, 0, 1, 0, 0, 1, 0],
   ];
-  const PLUS = HEADS[0];
 
   // Ordered dither: flat bands of colour with a speckled edge between them.
   const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -90,53 +83,29 @@
   /* ---------------------------------------------------------------- */
 
   function initScene(root) {
-    const view = root.querySelector("[data-scene-view]");
+    const frame = root.querySelector(".scene-frame");
     const canvas = root.querySelector("canvas");
-    if (!view || !canvas || !canvas.getContext) return;
+    if (!frame || !canvas || !canvas.getContext) return;
     const ctx = canvas.getContext("2d");
-    const valueEl = root.querySelector("[data-scene-value]");
-    const whenEl = root.querySelector("[data-scene-when]");
 
-    // Monthly values, the first month as YYYYMM. 0 marks a month without a rate.
-    let values = null;
-    let firstMonth = 0;
-    try {
-      const data = JSON.parse(root.querySelector("[data-scene-json]").textContent);
-      if (Array.isArray(data.values) && data.values.filter((v) => v > 0).length > 1) {
-        values = data.values;
-        firstMonth = Math.floor(data.first / 100) * 12 + (data.first % 100) - 1;
-      }
-    } catch (err) {
-      values = null;
-    }
-    const known = values ? values.filter((v) => v > 0) : [];
-    const logMin = values ? Math.log(Math.min(...known)) : 0;
-    const logSpan = values ? Math.log(Math.max(...known)) - logMin : 1;
-    const last = values ? values.length - 1 : 0;
+    // Outline of the hill from left to right, written by filters/pixel.lua:
+    // heights in percent, 0 at the foot of the hill and 100 at its top.
+    const outline = (root.dataset.hill || "")
+      .split(",")
+      .map(Number)
+      .filter((height) => height >= 0 && height <= 100);
+    if (outline.length < 2) return;
 
     let cols = 0;
     let rows = 0;
     let cell = 8;
     let heights = [];
     let flowers = [];
-    let month = last;
-    let reading = false;
     let tick = 0;
 
-    // Column -> the last month of its stretch, and back.
-    const monthAt = (x) => Math.max(0, Math.min(last, Math.floor(((x + 1) * values.length) / cols) - 1));
-    const columnOf = (m) => Math.min(cols - 1, Math.floor((m * cols) / values.length));
-    // The rate of a month, or the nearest earlier one that has a rate.
-    const rate = (m) => {
-      let i = m;
-      while (i > 0 && !(values[i] > 0)) i--;
-      return values[i] > 0 ? values[i] : known[0];
-    };
-    const label = (m) => MONTHS[(firstMonth + m) % 12] + " " + Math.floor((firstMonth + m) / 12);
-
     function layout() {
-      const width = view.clientWidth;
-      const height = view.clientHeight;
+      const width = frame.clientWidth;
+      const height = frame.clientHeight;
       if (!width || !height) return;
       cell = width < 560 ? 6 : 8;
       cols = Math.ceil(width / cell);
@@ -147,14 +116,15 @@
       canvas.style.height = rows * cell + "px";
 
       // The hill takes the band from 12% to 78% of the height, as the still
-      // outline from pixel.lua does.
+      // outline from pixel.lua does. Between two points of the outline the
+      // ground runs straight.
       const low = Math.round(rows * 0.12);
       const high = Math.round(rows * 0.78);
       heights = [];
       for (let x = 0; x < cols; x++) {
-        const share = values
-          ? (Math.log(rate(monthAt(x))) - logMin) / logSpan
-          : 0.3 * (x / cols) + 0.04 * Math.sin(x / 6); // no data: a slope that claims nothing
+        const at = (x / Math.max(1, cols - 1)) * (outline.length - 1);
+        const i = Math.min(outline.length - 2, Math.floor(at));
+        const share = (outline[i] + (outline[i + 1] - outline[i]) * (at - i)) / 100;
         heights.push(low + Math.round((high - low) * share));
       }
 
@@ -190,11 +160,6 @@
           for (let dx = -half; dx <= half; dx++) plot(cx + dx, cy + dy);
         }
       };
-      const head = (shape, x, y, petal, heart) => {
-        for (let j = 0; j < 9; j++) {
-          if (shape[j]) put(x - 1 + (j % 3), y + Math.floor(j / 3), shape[j] === 2 ? heart : petal);
-        }
-      };
 
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) put(x, y, sky(x, y));
@@ -212,7 +177,7 @@
       }
 
       // Sun, or a moon with a bite out of it.
-      const cx = Math.round(cols * (cols < 80 ? 0.72 : 0.52));
+      const cx = Math.round(cols * 0.52);
       const cy = Math.round(rows * 0.27);
       const r = cell === 8 ? 5 : 4;
       disc(cx, cy, r, (x, y) => put(x, y, P.disc));
@@ -244,58 +209,19 @@
       flowers.forEach((f) => {
         const base = rows - heights[f.x] - 1;
         const lean = Math.abs(f.x - wind) < 3 ? 1 : 0;
+        const shape = HEADS[f.kind];
         for (let k = 0; k < f.tall; k++) put(f.x, base - k, P.stem);
-        head(HEADS[f.kind], f.x + lean, base - f.tall - 2, P.petals[f.colour], P.hearts[f.colour]);
+        for (let j = 0; j < 9; j++) {
+          if (!shape[j]) continue;
+          put(f.x + lean - 1 + (j % 3), base - f.tall - 2 + Math.floor(j / 3), shape[j] === 2 ? P.hearts[f.colour] : P.petals[f.colour]);
+        }
       });
-
-      // The month being read: a white flower, with a dotted line while reading.
-      if (values) {
-        const x = Math.max(1, Math.min(cols - 3, columnOf(month)));
-        const base = rows - heights[x] - 1;
-        if (reading) for (let y = base - 7; y > 0; y -= 2) put(x, y, P.mark);
-        put(x, base, P.mark);
-        put(x, base - 1, P.mark);
-        head(PLUS, x, base - 4, P.mark, P.markHeart);
-      }
 
       ctx.putImageData(image, 0, 0);
     }
 
-    function read(m, active) {
-      month = Math.max(0, Math.min(last, m));
-      reading = active;
-      const has = values[month] > 0;
-      const text = has ? number.format(values[month]) : "no rate";
-      if (valueEl) valueEl.textContent = text;
-      if (whenEl) whenEl.textContent = label(month);
-      view.setAttribute("aria-valuenow", String(month));
-      view.setAttribute("aria-valuetext", label(month) + ": " + text + (has ? " rials for one US dollar" : ""));
-      draw();
-    }
-
-    if (values) {
-      const columnAt = (event) => {
-        const box = canvas.getBoundingClientRect();
-        return Math.max(0, Math.min(cols - 1, Math.floor((event.clientX - box.left) / cell)));
-      };
-      view.addEventListener("pointermove", (event) => read(monthAt(columnAt(event)), true));
-      view.addEventListener("pointerdown", (event) => read(monthAt(columnAt(event)), true));
-      view.addEventListener("pointerleave", (event) => {
-        if (event.pointerType === "mouse") read(last, false);
-      });
-      view.addEventListener("blur", () => read(last, false));
-      view.addEventListener("keydown", (event) => {
-        const jump = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -12, PageUp: 12 }[event.key];
-        if (jump) read(month + jump, true);
-        else if (event.key === "Home") read(0, true);
-        else if (event.key === "End") read(last, true);
-        else return;
-        event.preventDefault();
-      });
-    }
-
     layout();
-    if ("ResizeObserver" in window) new ResizeObserver(layout).observe(view);
+    if ("ResizeObserver" in window) new ResizeObserver(layout).observe(frame);
     else window.addEventListener("resize", layout);
 
     // Day turns to night when the colour scheme changes.
@@ -321,7 +247,7 @@
         new IntersectionObserver((entries) => {
           onScreen = entries.some((entry) => entry.isIntersecting);
           run();
-        }).observe(view);
+        }).observe(frame);
       }
       document.addEventListener("visibilitychange", run);
       run();

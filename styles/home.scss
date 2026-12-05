@@ -52,9 +52,11 @@
 
 /* ---------------------------------------------------------- landscape -- */
 
+/* The portrait hangs over the lower edge of the landscape; the margin below
+   leaves room for its lower half. */
 .scene {
   grid-column: 1 / -1;
-  margin: 0;
+  margin: 0 0 calc(var(--avatar) / 2 + var(--avatar-edge) + 0.5rem);
 }
 
 .scene-frame {
@@ -67,19 +69,6 @@
 
 body.quarto-dark .scene-frame {
   background: #1f1f29;
-}
-
-.scene-view {
-  position: absolute;
-  inset: 0;
-  cursor: crosshair;
-  touch-action: pan-y;
-}
-
-.scene-view:focus-visible {
-  outline: 2px solid var(--signal);
-  outline-offset: -10px;
-  border-radius: 0;
 }
 
 /* The outline of the hill, shown until the script has drawn the picture. */
@@ -103,85 +92,6 @@ body.quarto-dark .scene-still {
   display: block;
   max-width: none;
   image-rendering: pixelated;
-}
-
-/* The reading: which month, how many rials. */
-.scene-hud {
-  --step: 4px;
-  position: absolute;
-  top: 24px;
-  left: 24px;
-  display: grid;
-  gap: 0.1rem;
-  margin: 0;
-  padding: 0.6rem 0.9rem 0.65rem;
-  background: #1f1f29;
-  color: #fefffc;
-  font: 400 0.72rem/1.4 var(--mono);
-  pointer-events: none;
-  clip-path: polygon(
-    0 var(--step),
-    var(--step) var(--step),
-    var(--step) 0,
-    calc(100% - var(--step)) 0,
-    calc(100% - var(--step)) var(--step),
-    100% var(--step),
-    100% calc(100% - var(--step)),
-    calc(100% - var(--step)) calc(100% - var(--step)),
-    calc(100% - var(--step)) 100%,
-    var(--step) 100%,
-    var(--step) calc(100% - var(--step)),
-    0 calc(100% - var(--step))
-  );
-}
-
-.scene-hud-label {
-  color: #b9def0;
-  font-size: 0.66rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.scene-hud-value {
-  font-size: 0.8rem;
-}
-
-.scene-hud-value b {
-  font-size: 1.15rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-}
-
-.scene-hud-when {
-  color: #dee2de;
-}
-
-body.quarto-dark .scene-hud {
-  background: #fefffc;
-  color: #1f1f29;
-}
-
-body.quarto-dark .scene-hud-label {
-  color: #0074ad;
-}
-
-body.quarto-dark .scene-hud-when {
-  color: #444141;
-}
-
-/* The caption sits beside the lower half of the portrait. */
-.scene-note {
-  min-height: calc(var(--avatar) / 2 + var(--avatar-edge) + 0.5rem);
-  margin: 0;
-  padding: 0.7rem 0 0 calc(var(--avatar-left) + var(--avatar) + 2 * var(--avatar-edge) + 1.25rem);
-  color: var(--muted);
-  font: 400 0.72rem/1.6 var(--mono);
-}
-
-.scene-note a {
-  color: var(--ink-soft);
-  white-space: nowrap;
 }
 
 /* ----------------------------------------------------------- portrait -- */
@@ -355,21 +265,6 @@ body.quarto-dark .scene-hud-when {
   .hero-avatar,
   .hero-avatar p {
     --step: 4px;
-  }
-
-  .scene-hud {
-    top: 18px;
-    left: 18px;
-    padding: 0.45rem 0.7rem 0.5rem;
-  }
-
-  .scene-hud-value b {
-    font-size: 1rem;
-  }
-
-  .scene-note {
-    padding-left: calc(var(--avatar-left) + var(--avatar) + 2 * var(--avatar-edge) + 0.9rem);
-    font-size: 0.68rem;
   }
 }
 
