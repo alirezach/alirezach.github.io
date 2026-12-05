@@ -9,11 +9,6 @@
 <link>https://alirezach.github.io/blog.html</link>
 <atom:link href="https://alirezach.github.io/blog.xml" rel="self" type="application/rss+xml"/>
 <description>Notes and articles by Alireza Chamanzar, in English and Persian.</description>
-<image>
-<url>https://alirezach.github.io/images/portrait.jpg</url>
-<title>Alireza Chamanzar</title>
-<link>https://alirezach.github.io/blog.html</link>
-</image>
 <generator>quarto-1.10.19</generator>
 <lastBuildDate>Fri, 26 Jul 2024 00:00:00 GMT</lastBuildDate>
 <item>
