@@ -1,24 +1,31 @@
 [
   {
-    "objectID": "work.html#open-data",
-    "href": "work.html#open-data",
-    "title": "Work",
+    "objectID": "projects.html#open-data",
+    "href": "projects.html#open-data",
+    "title": "Projects",
     "section": "Open data",
     "text": "Open data\n\n\n2024 –\n\nAwesome Iran Open Data\nA Persian-language catalogue of places to find data on Iran: government\nbodies, research centres, international organisations, independent\nprojects and data platforms. Built for journalists and researchers.\nGovernment65International21Independent10Platforms9Research7\nOpen dataCSVPythonGitHub Actions76 stars\n\n112 sources listed\nCode\n\n\n2025 –\n\nUSD to rial archive\nThe free-market US dollar rate in Iran for every recorded day since 29\nSeptember 1981, in rials. A scheduled job adds the latest rate each day\nand publishes the series as CSV and JSON.\n\nOpen dataPythonGitHub Actions\n\n13,154 daily rates\nDownload pageCode\n\n\n2025\n\nStatistics website monitor\nA status page that checks, from a server outside Iran, whether eight\nIranian government statistics websites can be reached.\n\nOpen dataJavaScript\n\n8 sites watched\nLive siteCode"
   },
   {
-    "objectID": "work.html#analysis",
-    "href": "work.html#analysis",
-    "title": "Work",
+    "objectID": "projects.html#analysis",
+    "href": "projects.html#analysis",
+    "title": "Projects",
     "section": "Analysis",
     "text": "Analysis\n\n\n2026\n\nIran Health Accessibility Atlas In progress\nA reproducible R pipeline and Quarto dashboard that estimates the drive\ntime from every populated 1 km cell in Iran to the nearest hospital,\nusing OpenStreetMap roads, WorldPop population and geoBoundaries.\nNational results are not published yet.\n\nAnalysisRtargetsQuarto\n\n1 km grid cells\nLive siteCode\n\n\n2024\n\nGoogle removal requests dashboard\nA Quarto dashboard in R on government requests to remove content from\nGoogle products, by country, product and reason, with the data available\nto download.\n\nAnalysisRQuarto\n\n\nLive siteCode"
   },
   {
-    "objectID": "work.html#tools",
-    "href": "work.html#tools",
-    "title": "Work",
+    "objectID": "projects.html#tools",
+    "href": "projects.html#tools",
+    "title": "Projects",
     "section": "Tools",
     "text": "Tools\n\n\n2026\n\nGlossary of Design واژه‌نامهٔ طراحی\nA Persian-first visual directory for writing image and video prompts:\n531 visual styles with sample images and English prompt keywords, plus\n247 design terms explained in Persian.\n\nToolsHTMLCSSJavaScript\n\n531 visual styles\nLive siteCode\n\n\n2026\n\nTrueCost\nA Chrome extension that shows prices on Iranian shopping sites as hours,\ndays or months of work at your own wage. At the 1405 minimum wage,\n800,000 tomans is about ten and a half hours of work.\n\nToolsJavaScriptChrome extension\n\n12 shopping sites\nChrome Web StoreCode\n\n\n2026\n\nPersian journalism skills for AI\nReusable instruction sets that teach AI assistants to edit Persian text,\ntranslate humanities writing, check sources and facts, and work with\ndata. Four of the ten planned skills are out as experimental releases.\n\nToolsMarkdownPython\n\n4 of 10 skills released\nCode\n\n\n2026\n\nDataViz Assistant\nA browser tool for building colour palettes for charts and maps. It\nsimulates four types of colour-vision deficiency and previews each\npalette on five chart types.\n\nToolsReactTypeScript\n\n5 chart previews\nLive siteCode"
+  },
+  {
+    "objectID": "projects.html#only-on-github",
+    "href": "projects.html#only-on-github",
+    "title": "Projects",
+    "section": "Only on GitHub",
+    "text": "Only on GitHub\n\nSmaller repositories that are not described above. The list is read from my GitHub account each time the site is built, so a new public repository shows up here by itself.\n\n\n20269router-wp-connectorA WordPress plugin that connects a site to a self-hosted 9Router server\n(an OpenAI-compatible API) and registers it as an AI provider. PHP\n2026bio-link-middle-serverMiddle server for Bio Link WP plugin (image proxy + DM automation) JavaScript\n2026bio-link-wp-pluginInstagram-style bio-link WordPress plugin with image proxy and DM automation PHP\n2024R-handfully-codeR snippets I keep for reuse. R"
   },
   {
     "objectID": "cv.html#summary",
@@ -63,18 +70,18 @@
     "text": "Writing and Publications\nI write and publish articles on data analysis on my blog.\n\n\nPolicy and administrative reports on cooperative development2020\nMENTA, Iran Cooperative Innovation and Development Center (MCLS)\n\n\n\nEvaluation of the performance of NGOs during the 2019 Nowruz floods2019\nSocial Security Organization Research Institute\n\n\n\nMeasuring and monitoring customer satisfaction and rights compliance in\nthe Social Security Organization2018\nSocial Security Organization Research Institute\n\n\n\nThe lack of social policy discourse in universities2018\nSocial Symposium, Scientific Association’s union of social sciences"
   },
   {
-    "objectID": "blog.html#for-d-mag",
-    "href": "blog.html#for-d-mag",
+    "objectID": "blog.html#engare",
+    "href": "blog.html#engare",
     "title": "Writing",
-    "section": "For D-mag",
-    "text": "For D-mag\n\nSep 2026A private school that costs more than a worker’s yearly payمدرسه غیردولتی گران‌تر از حقوق یک سال کارگر\nDec 2025The case for publishing public data in Iranضرورت انتشار داده‌های عمومی در ایران\nFeb 2025Panel report: public data as a public goodمشروح نشست «داده عمومی، کالای عمومی، خیر عمومی»\n\n\nAll my articles at D-mag"
+    "section": "Engare",
+    "text": "Engare\n\nEngare (انگاره) is the online social science magazine I founded and still edit. These are the pieces I wrote or translated for it.\n\n\nMay 2026Techwashing and fascist politics (translation)سفیدشویی تکنولوژیک و سیاست فاشیستی\nOct 2022The lost citizenshipشهروندیِ گمشده\nMar 2020The university as a marketبازارِ دانشگاه\nAug 2019Populism: a primerپوپولیسم (عوام‌گرایی)\nNov 2018What is social policy?سیاست‌گذاری اجتماعی چیست؟\nAug 2018Fascist nationalists: why nationalist movements turn fascistناسیونالیست‌های فاشیست\n\n\nEverything under my name at Engare"
   },
   {
     "objectID": "blog.html#persian-blog",
     "href": "blog.html#persian-blog",
     "title": "Writing",
     "section": "Persian blog",
-    "text": "Persian blog\n\nOct 2024Artificial intelligence: good or evil?هوش مصنوعی؛ خیر یا شر؟\nOct 2024Extracting tables from PDFs without codeاستخراج داده‌های جداول از PDF بدون برنامه‌نویسی\nSep 2024The Olympics under a magnifying glassالمپیک زیر ذره‌بین\nAug 2024Poverty, big data and privacyفقر، کلان داده و حریم خصوصی\n\n\nOpen the Persian blog"
+    "text": "Persian blog\n\nNotes on data analysis, and short summaries of the articles I publish in other outlets, each with a link to the full text.\n\n\nOct 2024Artificial intelligence: good or evil?هوش مصنوعی؛ خیر یا شر؟\nOct 2024Extracting tables from PDFs without codeاستخراج داده‌های جداول از PDF بدون برنامه‌نویسی\nSep 2024The Olympics under a magnifying glassالمپیک زیر ذره‌بین\nAug 2024Poverty, big data and privacyفقر، کلان داده و حریم خصوصی\n\n\nOpen the Persian blog"
   },
   {
     "objectID": "blog.html#in-english",
@@ -116,7 +123,7 @@
     "href": "about.html#contact",
     "title": "About",
     "section": "Contact",
-    "text": "Contact\nEmail is the best way to reach me: alirezach70@gmail.com. I am also on GitHub, LinkedIn, Mastodon and X. The full record is in the CV."
+    "text": "Contact\nEmail is the best way to reach me; the address is on the CV, next to the full record. I am also on GitHub, LinkedIn, Bluesky, Instagram and X."
   },
   {
     "objectID": "blog/2024-07-26-welcome/index.html",
@@ -126,11 +133,11 @@
     "text": "This is the first (and, of course, automated) post on my R and Quarto blog. Welcome!"
   },
   {
-    "objectID": "index.html#selected-work",
-    "href": "index.html#selected-work",
+    "objectID": "index.html#selected-projects",
+    "href": "index.html#selected-projects",
     "title": "Data analyst and social policy researcher",
-    "section": "Selected work",
-    "text": "Selected work\n\n\n2024 –\n\nAwesome Iran Open Data\nA Persian-language catalogue of places to find data on Iran: government\nbodies, research centres, international organisations, independent\nprojects and data platforms. Built for journalists and researchers.\nGovernment65International21Independent10Platforms9Research7\nOpen dataCSVPythonGitHub Actions76 stars\n\n112 sources listed\nCode\n\n\n2026\n\nTrueCost\nA Chrome extension that shows prices on Iranian shopping sites as hours,\ndays or months of work at your own wage. At the 1405 minimum wage,\n800,000 tomans is about ten and a half hours of work.\n\nToolsJavaScriptChrome extension\n\n12 shopping sites\nChrome Web StoreCode\n\n\n2026\n\nGlossary of Design واژه‌نامهٔ طراحی\nA Persian-first visual directory for writing image and video prompts:\n531 visual styles with sample images and English prompt keywords, plus\n247 design terms explained in Persian.\n\nToolsHTMLCSSJavaScript\n\n531 visual styles\nLive siteCode\n\n\n2026\n\nDataViz Assistant\nA browser tool for building colour palettes for charts and maps. It\nsimulates four types of colour-vision deficiency and previews each\npalette on five chart types.\n\nToolsReactTypeScript\n\n5 chart previews\nLive siteCode\n\n\n2026\n\nPersian journalism skills for AI\nReusable instruction sets that teach AI assistants to edit Persian text,\ntranslate humanities writing, check sources and facts, and work with\ndata. Four of the ten planned skills are out as experimental releases.\n\nToolsMarkdownPython\n\n4 of 10 skills released\nCode\n\n\n\n\nUSD to rial archive\nThe free-market US dollar rate in Iran for every recorded day since 29\nSeptember 1981, in rials. A scheduled job adds the latest rate each day\nand publishes the series as CSV and JSON.\nDownload pageCode and data\n\n\n\n2,940,250 rials for one US dollar 3 Dec 2026\n\nLog scale\nLinear\n\n\n\nMonthly average of the free-market rate, Sep 1981 to Dec 2026. From 270 to 2,940,250 rials: about 11,000 times the first recorded rate. Data: USD to rial archive, 13,154 daily rates; sources: Bourseview, TGJU.\n\n\n\n\nAll work"
+    "section": "Selected projects",
+    "text": "Selected projects\n\n\n2024 –\n\nAwesome Iran Open Data\nA Persian-language catalogue of places to find data on Iran: government\nbodies, research centres, international organisations, independent\nprojects and data platforms. Built for journalists and researchers.\nGovernment65International21Independent10Platforms9Research7\nOpen dataCSVPythonGitHub Actions76 stars\n\n112 sources listed\nCode\n\n\n2026\n\nTrueCost\nA Chrome extension that shows prices on Iranian shopping sites as hours,\ndays or months of work at your own wage. At the 1405 minimum wage,\n800,000 tomans is about ten and a half hours of work.\n\nToolsJavaScriptChrome extension\n\n12 shopping sites\nChrome Web StoreCode\n\n\n2026\n\nGlossary of Design واژه‌نامهٔ طراحی\nA Persian-first visual directory for writing image and video prompts:\n531 visual styles with sample images and English prompt keywords, plus\n247 design terms explained in Persian.\n\nToolsHTMLCSSJavaScript\n\n531 visual styles\nLive siteCode\n\n\n2026\n\nDataViz Assistant\nA browser tool for building colour palettes for charts and maps. It\nsimulates four types of colour-vision deficiency and previews each\npalette on five chart types.\n\nToolsReactTypeScript\n\n5 chart previews\nLive siteCode\n\n\n2026\n\nPersian journalism skills for AI\nReusable instruction sets that teach AI assistants to edit Persian text,\ntranslate humanities writing, check sources and facts, and work with\ndata. Four of the ten planned skills are out as experimental releases.\n\nToolsMarkdownPython\n\n4 of 10 skills released\nCode\n\n\n\n\nUSD to rial archive\nThe free-market US dollar rate in Iran for every recorded day since 29\nSeptember 1981, in rials. A scheduled job adds the latest rate each day\nand publishes the series as CSV and JSON.\nDownload pageCode and data\n\n\n\n2,940,250 rials for one US dollar 3 Dec 2026\n\nLog scale\nLinear\n\n\n\nMonthly average of the free-market rate, Sep 1981 to Dec 2026. From 270 to 2,940,250 rials: about 11,000 times the first recorded rate. Data: USD to rial archive, 13,154 daily rates; sources: Bourseview, TGJU.\n\n\n\n\nAll projects"
   },
   {
     "objectID": "index.html#teaching",
@@ -144,7 +151,7 @@
     "href": "index.html#writing",
     "title": "Data analyst and social policy researcher",
     "section": "Writing",
-    "text": "Writing\n\nMost of my writing is in Persian: analysis for D-mag, notes on my Persian blog, and editing at Engare, the social science magazine I founded.\n\n\nSep 2026A private school that costs more than a worker’s yearly payمدرسه غیردولتی گران‌تر از حقوق یک سال کارگر\nDec 2025The case for publishing public data in Iranضرورت انتشار داده‌های عمومی در ایران\nFeb 2025Panel report: public data as a public goodمشروح نشست «داده عمومی، کالای عمومی، خیر عمومی»\n\n\nAll writing"
+    "text": "Writing\n\nMost of my writing is in Persian. The longer pieces are at Engare, the social science magazine I founded and edit; shorter notes go on my Persian blog.\n\n\nMay 2026Techwashing and fascist politics (translation)سفیدشویی تکنولوژیک و سیاست فاشیستی\nOct 2022The lost citizenshipشهروندیِ گمشده\nMar 2020The university as a marketبازارِ دانشگاه\nAug 2019Populism: a primerپوپولیسم (عوام‌گرایی)\n\n\nAll writing"
   },
   {
     "objectID": "index.html#currently",
@@ -158,6 +165,6 @@
     "href": "index.html#contact",
     "title": "Data analyst and social policy researcher",
     "section": "Contact",
-    "text": "Contact\n\nalirezach70@gmail.com\n\n\nGitHub LinkedIn Mastodon X"
+    "text": "Contact\n\nMy email address is on the CV. You can also find me here:\n\n\nGitHub LinkedIn Bluesky Instagram X"
   }
 ]
