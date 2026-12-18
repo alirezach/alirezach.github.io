@@ -59,9 +59,6 @@ Studied
 ::: {.x-work show="home"}
 :::
 
-::: {.x-usd}
-:::
-
 ::: {.more}
 [All projects](projects.qmd)
 :::
